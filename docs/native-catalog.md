@@ -253,6 +253,6 @@ node tools/cli/index.mjs catalog --releases ./products --input ./dist/release-as
 
 ## 初始正式集合
 
-根 `catalog.json` 与产品历史使用 `wonderlab-library-v0.0.1`，41 个现有产品均为 `0.0.1`。上传、配套软件与旧工程边界见[初始正式库基线](releases/wonderlab-library-v0.0.1.md)。旧实验目录和发行说明已退役，远端实验资产由维护者决定删除；删除前保留仍需恢复的准确版本 ZIP。
+根 `catalog.json` 与产品历史使用 `wonderlab-library-v0.0.1`，49 个现有产品均为 `0.0.1`。上传、配套软件与旧工程边界见[初始正式库基线](releases/wonderlab-library-v0.0.1.md)。旧实验目录和发行说明已退役，远端实验资产由维护者决定删除；删除前保留仍需恢复的准确版本 ZIP。
 
 正常维护继续追加产品历史，不清空已发行版本。下载、显式加载和原版本工程恢复分别验证，安装新版不静默升级当前工程。

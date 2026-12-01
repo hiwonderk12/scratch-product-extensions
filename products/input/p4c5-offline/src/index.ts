@@ -501,16 +501,6 @@ export default class P4C5Offline implements NativeExtension {
                         }
                     ]
                 },
-                "p4c5offline_face_id_result": {
-                    "acceptReporters": false,
-                    "items": [
-                            { "text": this.context.t("menu.p4c5offline_color_result.1"), "value": "x" },
-                            { "text": this.context.t("menu.p4c5offline_color_result.2"), "value": "y" },
-                            { "text": this.context.t("menu.p4c5offline_color_result.3"), "value": "width" },
-                            { "text": this.context.t("menu.p4c5offline_color_result.4"), "value": "height" },
-                            { "text": this.context.t("menu.p4c5offline_face_id_result.confidence"), "value": "confidence" }
-                    ]
-                },
                 "p4c5offline_cat_dog_list": {
                     "acceptReporters": false,
                     "items": [
@@ -1371,55 +1361,6 @@ export default class P4C5Offline implements NativeExtension {
                     }
                 },
                 {
-                    "subCategory": this.context.t("group.face_id")
-                },
-                {
-                    opcode: "p4c5_offline_face_id_update",
-                    "blockType": "command",
-                    "text": this.context.t("block.p4c5_offline_face_id_update"),
-                    "arguments": {}
-                },
-                {
-                    opcode: "p4c5_offline_is_detect_learned_face",
-                    "blockType": "Boolean",
-                    "text": this.context.t("block.p4c5_offline_is_detect_learned_face"),
-                    "isEdgeActivated": false,
-                    "disableMonitor": true,
-                    "arguments": {}
-                },
-                {
-                    opcode: "p4c5_offline_get_learned_face_count",
-                    "blockType": "reporter",
-                    "text": this.context.t("block.p4c5_offline_get_learned_face_count"),
-                    "disableMonitor": true,
-                    "arguments": {}
-                },
-                {
-                    opcode: "p4c5_offline_is_detect_face_id",
-                    "blockType": "Boolean",
-                    "text": this.context.t("block.p4c5_offline_is_detect_face_id"),
-                    "isEdgeActivated": false,
-                    "disableMonitor": true,
-                    "arguments": {
-                        ID: { "type": "number", "defaultValue": 1 }
-                    }
-                },
-                {
-                    opcode: "p4c5_offline_get_face_id_result",
-                    "blockType": "reporter",
-                    "text": this.context.t("block.p4c5_offline_get_face_id_result"),
-                    "disableMonitor": true,
-                    "arguments": {
-                        ID: { "type": "number", "defaultValue": 1 },
-                        PARAM: {
-                            "type": "string",
-                            "defaultValue": "x",
-                            "menu": "p4c5offline_face_id_result",
-                            "literal": true
-                        }
-                    }
-                },
-                {
                     "subCategory": this.context.t("group.cat_dog")
                 },
                 {
@@ -1850,21 +1791,6 @@ export default class P4C5Offline implements NativeExtension {
             },
             "p4c5_offline_get_center_face_result": {
                 "template": "P4C5offline.getResultNearCenter(\"face\",\"{PARAM}\")"
-            },
-            "p4c5_offline_face_id_update": {
-                "template": "P4C5offline.update(\"face_id\")"
-            },
-            "p4c5_offline_is_detect_learned_face": {
-                "template": "any(face.get(\"id\", -1) != -1 for face in (P4C5offline.get_face_id_result() or []))"
-            },
-            "p4c5_offline_get_learned_face_count": {
-                "template": "sum(1 for face in (P4C5offline.get_face_id_result() or []) if face.get(\"id\", -1) != -1)"
-            },
-            "p4c5_offline_is_detect_face_id": {
-                "template": "(P4C5offline.getResultAssign(\"face_id\", \"id\", {ID}) is not None)"
-            },
-            "p4c5_offline_get_face_id_result": {
-                "template": "P4C5offline.getResultAssignKey(\"face_id\", \"id\", {ID}, \"{PARAM}\")"
             },
             "p4c5_offline_cat_dog_update": {
                 "template": "P4C5offline.update(\"cat\")\nP4C5offline.update(\"dog\")"
