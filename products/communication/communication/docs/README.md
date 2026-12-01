@@ -6,7 +6,7 @@
 
 ## 主控与初始化
 
-使用 ps3 适配、communication 前缀，工具箱子分类为“PS3手柄”。当前公开支持 aimech、aimecanum、aiquadruped、aiquadrupedpro、aihexa、aidoggy；minihexa 未开放。未知适配应明确拒绝，不静默套用其他驱动。
+使用 ps3 适配、communication 前缀，工具箱子分类为“PS3手柄”。当前公开支持 aiblocksboard、aimech、aimecanum、aiquadruped、aiquadrupedpro、aihexa、aidoggy；minihexa 未开放。未知适配应明确拒绝，不静默套用其他驱动。
 
 只有 ps3_init 收集 import PS3 并输出 PS3.init(STR)。读取、断开、LED 与震动积木不会自动导入或连接手柄；课程须显式安排初始化。STR 是普通字符串，生成器负责转义和加引号，不能把 MAC 地址当 Python 标识符。
 

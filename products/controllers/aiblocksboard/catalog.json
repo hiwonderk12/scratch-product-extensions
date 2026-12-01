@@ -1,8 +1,8 @@
 {
   "formatVersion": 2,
   "profile": "wonderlab",
-  "status": "published",
   "moduleId": "controllers/aiblocksboard",
+  "status": "published",
   "packages": [
     {
       "moduleId": "controllers/aiblocksboard",
@@ -11,6 +11,15 @@
       "status": "published",
       "asset": "aiblocksboard-0.0.1.zip",
       "downloadUrl": "https://github.com/hiwonderk12/scratch-product-extensions/releases/download/wonderlab-library-v0.0.1/aiblocksboard-0.0.1.zip",
+      "tag": "wonderlab-library-v0.0.1"
+    },
+    {
+      "moduleId": "controllers/aiblocksboard",
+      "version": "0.0.2",
+      "libraryVersion": "0.0.2",
+      "status": "published",
+      "asset": "aiblocksboard-0.0.2.zip",
+      "downloadUrl": "https://github.com/hiwonderk12/scratch-product-extensions/releases/download/wonderlab-library-v0.0.1/aiblocksboard-0.0.2.zip",
       "tag": "wonderlab-library-v0.0.1"
     }
   ]

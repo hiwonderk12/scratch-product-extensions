@@ -1,0 +1,12 @@
+{
+    "product.name": "두뇌 제어",
+    "group.brain": "두뇌 제어",
+    "block.brain_init": "두뇌 제어 초기화, 전송 속도는 [VALUE]입니다.",
+    "block.brain_oriention": "[ORIENTION]으로 뇌 제어 명령을 얻습니다.",
+    "menu.up": "위로",
+    "menu.down": "아래로",
+    "menu.left": "왼쪽",
+    "menu.right": "맞아",
+    "menu.launch": "발사하다",
+    "menu.stop": "중지"
+}
