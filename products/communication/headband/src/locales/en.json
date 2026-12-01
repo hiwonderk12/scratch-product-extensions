@@ -1,0 +1,9 @@
+{
+    "product.name": "HeadBand",
+    "group.headband": "headband",
+    "block.headband_init": "Initialize the headband",
+    "block.headband_status": "Concentration [STATUS]",
+    "menu.low": "low",
+    "menu.medium": "in",
+    "menu.high": "high"
+}

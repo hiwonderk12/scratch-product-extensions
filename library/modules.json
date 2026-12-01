@@ -3,8 +3,18 @@
   "profile": "wonderlab",
   "modules": [
     {
+      "moduleId": "communication/brain",
+      "metadata": "products/communication/brain/metadata.json",
+      "sourceState": "native-source"
+    },
+    {
       "moduleId": "communication/communication",
       "metadata": "products/communication/communication/metadata.json",
+      "sourceState": "native-source"
+    },
+    {
+      "moduleId": "communication/headband",
+      "metadata": "products/communication/headband/metadata.json",
       "sourceState": "native-source"
     },
     {

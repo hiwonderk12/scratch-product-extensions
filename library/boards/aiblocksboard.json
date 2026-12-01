@@ -75,6 +75,9 @@
     },
     "power/long-motor": {"variant": "hiwonder-direct", "legacyNamespaces": ["actuator"], "portGroups": {}},
     "power/servo-180": {"variant": "hiwonder-direct", "legacyNamespaces": ["actuator"], "portGroups": {}},
-    "power/servo-360": {"variant": "hiwonder-direct", "legacyNamespaces": ["actuator"], "portGroups": {}}
+    "power/servo-360": {"variant": "hiwonder-direct", "legacyNamespaces": ["actuator"], "portGroups": {}},
+    "communication/communication": {"variant": "ps3", "legacyNamespaces": ["communication"], "portGroups": {}},
+    "communication/headband": {"variant": "headband", "legacyNamespaces": ["communication"], "portGroups": {}},
+    "communication/brain": {"variant": "brain", "legacyNamespaces": ["communication"], "portGroups": {}}
   }
 }

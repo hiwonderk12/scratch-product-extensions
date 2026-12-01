@@ -1,0 +1,9 @@
+{
+    "product.name": "头环",
+    "group.headband": "头环",
+    "block.headband_init": "初始化头环",
+    "block.headband_status": "专注度 [STATUS]",
+    "menu.low": "低",
+    "menu.medium": "中",
+    "menu.high": "高"
+}
