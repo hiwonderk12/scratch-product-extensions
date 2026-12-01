@@ -4,8 +4,16 @@
   "status": "published",
   "products": [
     {
+      "moduleId": "communication/brain",
+      "catalog": "products/communication/brain/catalog.json"
+    },
+    {
       "moduleId": "communication/communication",
       "catalog": "products/communication/communication/catalog.json"
+    },
+    {
+      "moduleId": "communication/headband",
+      "catalog": "products/communication/headband/catalog.json"
     },
     {
       "moduleId": "controllers/aiblocksboard",

@@ -1,0 +1,12 @@
+{
+    "product.name": "Brain control",
+    "group.brain": "Brain control",
+    "block.brain_init": "Initialize brain control, baud rate is [VALUE]",
+    "block.brain_oriention": "Obtain the brain control command as [ORIENTION]",
+    "menu.up": "up",
+    "menu.down": "down",
+    "menu.left": "left",
+    "menu.right": "right",
+    "menu.launch": "launch",
+    "menu.stop": "stop"
+}

@@ -1,0 +1,12 @@
+{
+    "product.name": "脑控",
+    "group.brain": "脑控",
+    "block.brain_init": "初始化脑控,波特率为 [VALUE]",
+    "block.brain_oriention": "获取脑控指令为 [ORIENTION]",
+    "menu.up": "向上",
+    "menu.down": "向下",
+    "menu.left": "向左",
+    "menu.right": "向右",
+    "menu.launch": "发射",
+    "menu.stop": "停止"
+}

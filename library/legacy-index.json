@@ -1246,6 +1246,22 @@
       "module": "robots/aiquadrupedpro",
       "source": "src/index.ts"
     },
+    "communication_brain_init": {
+      "module": "communication/brain",
+      "source": "src/index.ts"
+    },
+    "communication_brain_oriention": {
+      "module": "communication/brain",
+      "source": "src/index.ts"
+    },
+    "communication_headband_init": {
+      "module": "communication/headband",
+      "source": "src/index.ts"
+    },
+    "communication_headband_status": {
+      "module": "communication/headband",
+      "source": "src/index.ts"
+    },
     "communication_ps3_disconnect": {
       "module": "communication/communication",
       "source": "src/index.ts"
