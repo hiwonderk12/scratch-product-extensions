@@ -2813,6 +2813,10 @@
       "module": "input/p4c5-offline",
       "source": "src/index.ts"
     },
+    "sensor_p4c5_offline_face_id_update": {
+      "module": "input/p4c5-offline",
+      "source": "src/index.ts"
+    },
     "sensor_p4c5_offline_face_update": {
       "module": "input/p4c5-offline",
       "source": "src/index.ts"
@@ -2893,6 +2897,14 @@
       "module": "input/p4c5-offline",
       "source": "src/index.ts"
     },
+    "sensor_p4c5_offline_get_face_id_result": {
+      "module": "input/p4c5-offline",
+      "source": "src/index.ts"
+    },
+    "sensor_p4c5_offline_get_learned_face_count": {
+      "module": "input/p4c5-offline",
+      "source": "src/index.ts"
+    },
     "sensor_p4c5_offline_get_qrcode_data": {
       "module": "input/p4c5-offline",
       "source": "src/index.ts"
@@ -2933,11 +2945,19 @@
       "module": "input/p4c5-offline",
       "source": "src/index.ts"
     },
+    "sensor_p4c5_offline_is_detect_face_id": {
+      "module": "input/p4c5-offline",
+      "source": "src/index.ts"
+    },
     "sensor_p4c5_offline_is_detect_gesture": {
       "module": "input/p4c5-offline",
       "source": "src/index.ts"
     },
     "sensor_p4c5_offline_is_detect_gesture_name": {
+      "module": "input/p4c5-offline",
+      "source": "src/index.ts"
+    },
+    "sensor_p4c5_offline_is_detect_learned_face": {
       "module": "input/p4c5-offline",
       "source": "src/index.ts"
     },
