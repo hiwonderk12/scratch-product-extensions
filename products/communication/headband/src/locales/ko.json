@@ -1,0 +1,9 @@
+{
+    "product.name": "머리띠",
+    "group.headband": "머리띠",
+    "block.headband_init": "헤드밴드 초기화",
+    "block.headband_status": "농도 [STATUS]",
+    "menu.low": "낮음",
+    "menu.medium": "안으로",
+    "menu.high": "높다"
+}
