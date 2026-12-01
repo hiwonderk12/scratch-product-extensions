@@ -8,6 +8,10 @@
       "catalog": "products/communication/communication/catalog.json"
     },
     {
+      "moduleId": "controllers/aiblocksboard",
+      "catalog": "products/controllers/aiblocksboard/catalog.json"
+    },
+    {
       "moduleId": "input/button-module",
       "catalog": "products/input/button-module/catalog.json"
     },
@@ -56,6 +60,14 @@
       "catalog": "products/input/line-8/catalog.json"
     },
     {
+      "moduleId": "input/p4c5",
+      "catalog": "products/input/p4c5/catalog.json"
+    },
+    {
+      "moduleId": "input/p4c5-offline",
+      "catalog": "products/input/p4c5-offline/catalog.json"
+    },
+    {
       "moduleId": "input/rain-sensor",
       "catalog": "products/input/rain-sensor/catalog.json"
     },
@@ -86,6 +98,10 @@
     {
       "moduleId": "input/wonder-lens",
       "catalog": "products/input/wonder-lens/catalog.json"
+    },
+    {
+      "moduleId": "input/wonder-mind",
+      "catalog": "products/input/wonder-mind/catalog.json"
     },
     {
       "moduleId": "output/digit-display",
@@ -126,6 +142,22 @@
     {
       "moduleId": "power/iic-pwm",
       "catalog": "products/power/iic-pwm/catalog.json"
+    },
+    {
+      "moduleId": "power/long-motor",
+      "catalog": "products/power/long-motor/catalog.json"
+    },
+    {
+      "moduleId": "power/servo-180",
+      "catalog": "products/power/servo-180/catalog.json"
+    },
+    {
+      "moduleId": "power/servo-270",
+      "catalog": "products/power/servo-270/catalog.json"
+    },
+    {
+      "moduleId": "power/servo-360",
+      "catalog": "products/power/servo-360/catalog.json"
     },
     {
       "moduleId": "power/xarm",

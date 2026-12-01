@@ -1,0 +1,17 @@
+{
+  "formatVersion": 2,
+  "profile": "wonderlab",
+  "status": "published",
+  "moduleId": "power/long-motor",
+  "packages": [
+    {
+      "moduleId": "power/long-motor",
+      "version": "0.0.1",
+      "libraryVersion": "0.0.1",
+      "status": "published",
+      "asset": "long-motor-0.0.1.zip",
+      "downloadUrl": "https://github.com/hiwonderk12/scratch-product-extensions/releases/download/wonderlab-library-v0.0.1/long-motor-0.0.1.zip",
+      "tag": "wonderlab-library-v0.0.1"
+    }
+  ]
+}
