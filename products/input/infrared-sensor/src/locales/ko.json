@@ -1,4 +1,4 @@
 {
-    "product.name": "적외선 장애물 감지 센서",
-    "block.aimech_get_avoid_value": "포트 [PORT] 적외선 센서가 장애물을 감지했는가?"
+    "product.name": "장애물 회피 센서",
+    "block.aimech_get_avoid_value": "장애물 회피 센서 포트 [PORT] 에 장애물이 감지되었는가?"
 }

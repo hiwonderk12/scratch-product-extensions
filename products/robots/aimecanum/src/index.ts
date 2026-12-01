@@ -525,12 +525,12 @@ export default class AimecanumBlocks implements NativeExtension {
                     acceptReporters: false,
                     items: [
                         {
-                            text: this.context.t("menu.linedot2.== 0"),
-                            value: "== 0"
+                            text: this.context.t("menu.linedot2.0"),
+                            value: "0"
                         },
                         {
-                            text: this.context.t("menu.linedot2.> 0"),
-                            value: "> 0"
+                            text: this.context.t("menu.linedot2.1"),
+                            value: "1"
                         }
                     ]
                 },
@@ -561,10 +561,6 @@ export default class AimecanumBlocks implements NativeExtension {
                         {
                             text: "2",
                             value: "2"
-                        },
-                        {
-                            text: "3",
-                            value: "3"
                         }
                     ]
                 },
@@ -633,6 +629,7 @@ export default class AimecanumBlocks implements NativeExtension {
                 },
                 {
                     opcode: "wait_seconds",
+                    hideFromPalette: true,
                     blockType: "command",
                     text: this.context.t("block.wait_seconds"),
                     arguments: {
@@ -729,12 +726,6 @@ export default class AimecanumBlocks implements NativeExtension {
                     blockType: "command",
                     text: this.context.t("block.set_led_color"),
                     arguments: {
-                        NUMS: {
-                            type: "string",
-                            defaultValue: "0",
-                            menu: "nums",
-                            literal: true
-                        },
                         COLOR: {
                             type: "square_color",
                             defaultValue: "#ffbf00"
@@ -787,14 +778,7 @@ export default class AimecanumBlocks implements NativeExtension {
                     opcode: "close_led",
                     blockType: "command",
                     text: this.context.t("block.close_led"),
-                    arguments: {
-                        NUMS: {
-                            type: "string",
-                            defaultValue: "0",
-                            menu: "nums",
-                            literal: true
-                        }
-                    }
+                    arguments: {}
                 },
                 {
                     subCategory: this.context.t("group.3")
@@ -1026,7 +1010,7 @@ export default class AimecanumBlocks implements NativeExtension {
                     arguments: {
                         SPEED: {
                             type: "slider",
-                            defaultValue: 60
+                            defaultValue: 30
                         },
                         ORIENTION: {
                             type: "string",
@@ -1043,7 +1027,7 @@ export default class AimecanumBlocks implements NativeExtension {
                     arguments: {
                         SPEED: {
                             type: "slider",
-                            defaultValue: 60
+                            defaultValue: 30
                         },
                         ORIENTION: {
                             type: "slider180",
@@ -1058,7 +1042,7 @@ export default class AimecanumBlocks implements NativeExtension {
                     arguments: {
                         SPEED: {
                             type: "slider",
-                            defaultValue: 60
+                            defaultValue: 30
                         },
                         ORIENTION: {
                             type: "string",
@@ -1137,19 +1121,19 @@ export default class AimecanumBlocks implements NativeExtension {
                         },
                         SPEED: {
                             type: "number",
-                            defaultValue: 40
+                            defaultValue: 50
                         },
                         MAXSPEED: {
                             type: "number",
-                            defaultValue: 80
+                            defaultValue: 150
                         },
                         KP: {
                             type: "number",
-                            defaultValue: 0.3
+                            defaultValue: 20
                         },
                         KD: {
                             type: "number",
-                            defaultValue: 0.1
+                            defaultValue: 10
                         },
                         ORIENTION: {
                             type: "string",
@@ -1211,7 +1195,7 @@ export default class AimecanumBlocks implements NativeExtension {
                         },
                         LINE: {
                             type: "string",
-                            defaultValue: "> 0",
+                            defaultValue: "0",
                             menu: "linedot2",
                             literal: true
                         }
@@ -1396,7 +1380,7 @@ export default class AimecanumBlocks implements NativeExtension {
                         },
                         NAME: {
                             type: "string",
-                            defaultValue: "Hiwonder"
+                            defaultValue: "aimech"
                         }
                     }
                 },
@@ -1422,7 +1406,7 @@ export default class AimecanumBlocks implements NativeExtension {
                     arguments: {
                         VALUE: {
                             type: "string",
-                            defaultValue: "OK"
+                            defaultValue: "CMD"
                         }
                     }
                 },
@@ -1441,7 +1425,7 @@ export default class AimecanumBlocks implements NativeExtension {
                     arguments: {
                         DATA: {
                             type: "string",
-                            defaultValue: "data"
+                            defaultValue: "0"
                         }
                     }
                 },
@@ -1453,7 +1437,7 @@ export default class AimecanumBlocks implements NativeExtension {
                     arguments: {
                         DATA: {
                             type: "string",
-                            defaultValue: "data"
+                            defaultValue: "0"
                         },
                         NUM: {
                             type: "number",
@@ -1468,7 +1452,7 @@ export default class AimecanumBlocks implements NativeExtension {
                     arguments: {
                         DATA: {
                             type: "string",
-                            defaultValue: "Hello"
+                            defaultValue: "CMD"
                         }
                     }
                 }
@@ -1553,7 +1537,7 @@ export default class AimecanumBlocks implements NativeExtension {
                 ]
             },
             set_led_color: {
-                template: "rgb.setRGB({NUMS}, {COLOR.rgb})",
+                template: "rgb.setRGB(0, {COLOR.rgb})",
                 imports: [
                     "import Hiwonder"
                 ],
@@ -1589,7 +1573,7 @@ export default class AimecanumBlocks implements NativeExtension {
                 ]
             },
             close_led: {
-                template: "rgb.setRGB({NUMS},0,0,0)",
+                template: "rgb.setRGB(0,0,0)",
                 imports: [
                     "import Hiwonder"
                 ],
@@ -1846,7 +1830,14 @@ time.sleep(0.05)`,
                 ]
             },
             linefollower6_one_status: {
-                template: "(mecanumCar.{SENSOR}.get_result_data() & {NUM}) {LINE}",
+                template: "(mecanumCar.{SENSOR}.get_result_data() & {NUM}) == 0",
+                templateSelector: {
+                    argument: "LINE",
+                    cases: {
+                        "0": "(mecanumCar.{SENSOR}.get_result_data() & {NUM}) == 0",
+                        "1": "(mecanumCar.{SENSOR}.get_result_data() & {NUM}) > 0"
+                    }
+                },
                 imports: [
                     "import Hiwonder_DEV"
                 ],

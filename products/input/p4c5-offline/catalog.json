@@ -1,8 +1,8 @@
 {
   "formatVersion": 2,
   "profile": "wonderlab",
-  "status": "published",
   "moduleId": "input/p4c5-offline",
+  "status": "published",
   "packages": [
     {
       "moduleId": "input/p4c5-offline",
@@ -12,6 +12,15 @@
       "asset": "p4c5-offline-0.0.1.zip",
       "downloadUrl": "https://github.com/hiwonderk12/scratch-product-extensions/releases/download/wonderlab-library-v0.0.1/p4c5-offline-0.0.1.zip",
       "tag": "wonderlab-library-v0.0.1"
+    },
+    {
+      "moduleId": "input/p4c5-offline",
+      "version": "0.0.2",
+      "libraryVersion": "0.0.3",
+      "status": "published",
+      "asset": "p4c5-offline-0.0.2.zip",
+      "downloadUrl": "https://github.com/hiwonderk12/scratch-product-extensions/releases/download/wonderlab-library-v0.0.3/p4c5-offline-0.0.2.zip",
+      "tag": "wonderlab-library-v0.0.3"
     }
   ]
 }

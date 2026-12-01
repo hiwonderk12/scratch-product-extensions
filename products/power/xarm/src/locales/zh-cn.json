@@ -1,6 +1,6 @@
 {
     "product.name": "AI机甲机械臂",
-    "group.arm": "机械臂",
+    "group.arm": "机械臂控制",
     "block.aimech_set_arm_id": "将机械臂舵机ID设置为 [SERVO]",
     "block.aimech_set_claw_id": "将机械爪舵机ID设置为 [SERVO]",
     "block.aimech_servo_enable": "将 [ARM] 舵机上电",

@@ -1,4 +1,4 @@
 {
-    "product.name": "Button module",
-    "block.aimech_key_is_pressed": "Port [PORT] button pressed"
+    "product.name": "Key module",
+    "block.aimech_key_is_pressed": "port [PORT] key pressed"
 }

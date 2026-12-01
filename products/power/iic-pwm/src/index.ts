@@ -18,12 +18,16 @@ export const product = {name: 'product.name', supportedLocales: ['zh-cn', 'en', 
 export default class IicPwmBlocks implements NativeExtension {
     constructor (private readonly context: ExtensionContext) {}
 
-    private checkVariant (): void {
-        if (this.context.variant !== 'hiwonder-dev-port') throw new Error('power/iic-pwm: 未支持的主控适配 ' + this.context.variant);
+    private usesIicDriver (): boolean {
+        if (this.context.variant === 'hiwonder-iic') return true;
+        if (this.context.variant === 'hiwonder-dev-port') return false;
+        throw new Error('power/iic-pwm: 未支持的主控适配 ' + this.context.variant);
     }
 
     getInfo (): ExtensionInfo {
-        this.checkVariant();
+        const usesIic = this.usesIicDriver();
+        const portMenu = usesIic ? 'aiblocks_iicport' : 'aimech_iicport';
+        const initOpcode = usesIic ? 'aiblocks_iicpwm_init' : 'aimecha_iicpwm_init';
         return {
             id: "actuator",
             name: this.context.t(product.name),
@@ -31,7 +35,15 @@ export default class IicPwmBlocks implements NativeExtension {
             color2: "#2D87C9",
             color3: "#2D87C9",
             menus: {
-                aimech_iicport: {
+                [portMenu]: usesIic ? {
+                    acceptReporters: false,
+                    items: [
+                        {text: 'A', value: '1'},
+                        {text: 'B', value: '2'},
+                        {text: 'C', value: '3'},
+                        {text: 'D', value: '4'}
+                    ]
+                } : {
                     acceptReporters: false,
                     items: [
                         {text: 'A', value: '1'},
@@ -55,15 +67,27 @@ export default class IicPwmBlocks implements NativeExtension {
                 {
                     subCategory: this.context.t(product.name)
                 },
-                {
+                usesIic ? {
+                    opcode: "aiblocks_iicpwm_init",
+                    blockType: "command",
+                    text: this.context.t('block.aimecha_iicpwm_init'),
+                    arguments: {
+                        PORT: {
+                            type: "string",
+                            defaultValue: this.context.defaultPort(initOpcode, 'PORT'),
+                            menu: portMenu,
+                            literal: true
+                        }
+                    }
+                } : {
                     opcode: "aimecha_iicpwm_init",
                     blockType: "command",
                     text: this.context.t('block.aimecha_iicpwm_init'),
                     arguments: {
                         PORT: {
                             type: "string",
-                            defaultValue: this.context.defaultPort('aimecha_iicpwm_init', 'PORT'),
-                            menu: "aimech_iicport",
+                            defaultValue: this.context.defaultPort(initOpcode, 'PORT'),
+                            menu: portMenu,
                             literal: true
                         }
                     }
@@ -112,17 +136,30 @@ export default class IicPwmBlocks implements NativeExtension {
 
     // 仅初始化积木声明驱动对象，后续控制不自动补初始化。
     getPython (): Record<string, PythonTemplate> {
-        this.checkVariant();
+        const usesIic = this.usesIicDriver();
         return {
-            aimecha_iicpwm_init: {
-                template: "",
-                imports: [
-                    "import Hiwonder_DEV"
-                ],
-                variables: [
-                    "iicpwm = Hiwonder_DEV.DEV_PWMModule(Hiwonder_DEV.Port({PORT}))"
-                ]
-            },
+            ...(usesIic ? {
+                aiblocks_iicpwm_init: {
+                    template: "",
+                    imports: [
+                        "import Hiwonder_IIC"
+                    ],
+                    variables: [
+                        "iic = Hiwonder_IIC.IIC()",
+                        "iicpwm = Hiwonder_IIC.DEV_PWMModule(iic,{PORT})"
+                    ]
+                }
+            } : {
+                aimecha_iicpwm_init: {
+                    template: "",
+                    imports: [
+                        "import Hiwonder_DEV"
+                    ],
+                    variables: [
+                        "iicpwm = Hiwonder_DEV.DEV_PWMModule(Hiwonder_DEV.Port({PORT}))"
+                    ]
+                }
+            }),
             iicpwm_set_pos: {
                 template: "iicpwm.set_angle({NUM},{ANGLE},{TIME},180)"
             },

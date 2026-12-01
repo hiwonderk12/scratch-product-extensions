@@ -923,6 +923,19 @@ export default class K230VisionBlocks implements NativeExtension {
                     }
                 ]
             },
+            apriltag_menu: {
+                acceptReporters: false,
+                items: [
+                    {
+                        text: this.context.t("menu.apriltag_menu.0"),
+                        value: "0"
+                    },
+                    {
+                        text: this.context.t("menu.apriltag_menu.1"),
+                        value: "1"
+                    }
+                ]
+            },
             obj_menu: {
                 acceptReporters: false,
                 items: [
@@ -3439,7 +3452,7 @@ export default class K230VisionBlocks implements NativeExtension {
                         POS: {
                             type: "string",
                             defaultValue: "0",
-                            menu: "name_confidence",
+                            menu: "apriltag_menu",
                             literal: true
                         }
                     }

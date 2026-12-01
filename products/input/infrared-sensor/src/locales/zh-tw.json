@@ -1,4 +1,4 @@
 {
-    "product.name": "紅外線偵測感測器",
-    "block.aimech_get_avoid_value": "介面 [PORT] 紅外線偵測感測器偵測到障礙物？"
+    "product.name": "紅外避障感測器",
+    "block.aimech_get_avoid_value": "接口 [PORT]紅外感測器檢測到障礙物？"
 }

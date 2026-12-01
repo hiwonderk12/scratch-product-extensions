@@ -18,6 +18,15 @@ export const product = {
 } as const;
 
 const PORT_MENUS: Record<string, {acceptReporters: boolean; items: Array<{text: string; value: string}>}> = {
+    aidoggy_iicport: {
+        acceptReporters: false,
+        items: [
+            {text: 'A', value: '1'},
+            {text: 'B', value: '2'},
+            {text: 'C', value: '3'},
+            {text: 'D', value: '4'}
+        ]
+    },
     aiblocks_iicport: {
         acceptReporters: false,
         items: [
@@ -46,13 +55,14 @@ export default class FanIicBlocks implements NativeExtension {
 
     private usesIicDriver (): boolean {
         if (this.context.variant === 'hiwonder-iic') return true;
-        if (this.context.variant === 'hiwonder-dev-port') return false;
+        if (this.context.variant === 'hiwonder-dev-port' || this.context.variant === 'hiwonder-dev-port-aidoggy') return false;
         throw new Error('fan-iic: 未支持的主控适配 ' + this.context.variant);
     }
 
     getInfo (): ExtensionInfo {
         const usesIic = this.usesIicDriver();
-        const menu = usesIic ? 'aiblocks_iicport' : 'aimech_iicport';
+        const menu = usesIic ? 'aiblocks_iicport' :
+            (this.context.variant === 'hiwonder-dev-port-aidoggy' ? 'aidoggy_iicport' : 'aimech_iicport');
         return {
             id: 'display',
             name: this.context.t(product.name),
@@ -80,7 +90,7 @@ export default class FanIicBlocks implements NativeExtension {
                     text: this.context.t('block.aimech_fan_iic_set_module_speed'),
                     blockIconURI: this.context.asset('assets/fan.svg'),
                     arguments: {
-                        PORT: {type: 'string', menu: 'aimech_iicport', literal: true,
+                        PORT: {type: 'string', menu, literal: true,
                             defaultValue: this.context.defaultPort('aimech_fan_iic_set_module_speed', 'PORT')},
                         SPEED: {type: 'slider100', defaultValue: 80}
                     }

@@ -512,12 +512,6 @@ export default class AiquadrupedBlocks implements NativeExtension {
                     blockType: "command",
                     text: this.context.t("block.set_led_color"),
                     arguments: {
-                        NUMS: {
-                            type: "string",
-                            defaultValue: "0",
-                            menu: "nums",
-                            literal: true
-                        },
                         COLOR: {
                             type: "square_color",
                             defaultValue: "#ff0000"
@@ -529,12 +523,6 @@ export default class AiquadrupedBlocks implements NativeExtension {
                     blockType: "command",
                     text: this.context.t("block.set_led_color_arg"),
                     arguments: {
-                        NUMS: {
-                            type: "string",
-                            defaultValue: "0",
-                            menu: "nums",
-                            literal: true
-                        },
                         RED: {
                             type: "slider255",
                             defaultValue: 255
@@ -576,14 +564,7 @@ export default class AiquadrupedBlocks implements NativeExtension {
                     opcode: "close_led",
                     blockType: "command",
                     text: this.context.t("block.close_led"),
-                    arguments: {
-                        NUMS: {
-                            type: "string",
-                            defaultValue: "0",
-                            menu: "nums",
-                            literal: true
-                        }
-                    }
+                    arguments: {}
                 },
                 {
                     subCategory: this.context.t("group.3")
@@ -1032,7 +1013,7 @@ export default class AiquadrupedBlocks implements NativeExtension {
                 ]
             },
             set_led_color: {
-                template: "rgb.setRGB({NUMS},{COLOR.rgb})",
+                template: "rgb.setRGB(0,{COLOR.rgb})",
                 imports: [
                     "import Hiwonder"
                 ],
@@ -1041,7 +1022,7 @@ export default class AiquadrupedBlocks implements NativeExtension {
                 ]
             },
             set_led_color_arg: {
-                template: "rgb.setRGB({NUMS},{RED},{GREEN},{BLUE})",
+                template: "rgb.setRGB(0,{RED},{GREEN},{BLUE})",
                 imports: [
                     "import Hiwonder"
                 ],
@@ -1068,7 +1049,7 @@ export default class AiquadrupedBlocks implements NativeExtension {
                 ]
             },
             close_led: {
-                template: "rgb.setRGB({NUMS},0,0,0)"
+                template: "rgb.setRGB(0,0,0)"
             },
             print_str: {
                 template: `print({STR})

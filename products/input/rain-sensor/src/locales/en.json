@@ -1,4 +1,4 @@
 {
-    "product.name": "Rain sensor",
-    "block.aimech_get_rain_drop_value": "Port [PORT] rain analog value (0~100)"
+    "product.name": "Rain drop sensor",
+    "block.aimech_get_rain_drop_value": "port [PORT] raindrop simulation value (0~100)"
 }

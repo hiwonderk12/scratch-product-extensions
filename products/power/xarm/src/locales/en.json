@@ -1,13 +1,13 @@
 {
-    "product.name": "AI Mech Robot Arm",
-    "group.arm": "Robot arm",
-    "block.aimech_set_arm_id": "Set robot arm servo ID to [SERVO]",
-    "block.aimech_set_claw_id": "Set gripper servo ID to [SERVO]",
-    "block.aimech_servo_enable": "Power on [ARM] servo",
-    "block.aimech_servo_disable": "Power off [ARM] servo",
-    "block.aimech_set_servo_pose_time": "Set [ARM] servo position (0~1000) [POS] duration [TIME] ms",
+    "product.name": "AiMecha Robot arm",
+    "group.arm": "Robot arm control",
+    "block.aimech_set_arm_id": "Set the robot arm servo ID to [SERVO]",
+    "block.aimech_set_claw_id": "Set the claw servo ID to [SERVO]",
+    "block.aimech_servo_enable": "Power on the [ARM] servo",
+    "block.aimech_servo_disable": "Power off the [ARM] servo",
+    "block.aimech_set_servo_pose_time": "Set [ARM] servo position (0~1000) [POS] running time [TIME] ms",
     "block.aimech_get_angle": "Get [ARM] servo position",
-    "block.aimech_set_servo_stop": "Stop servo [ARM]",
-    "menu.arm.0": "Robot arm",
-    "menu.arm.1": "Gripper"
+    "block.aimech_set_servo_stop": "Stop servo [ARM] from running",
+    "menu.arm.0": "Robotic arm",
+    "menu.arm.1": "Mechanical claw"
 }

@@ -150,6 +150,37 @@
         }
       }
     },
+    "output/fan-iic": {
+      "variant": "hiwonder-dev-port-aidoggy",
+      "legacyNamespaces": [
+        "display"
+      ],
+      "portGroups": {
+        "display.aidoggy_iicport": {
+          "bindings": {
+            "display_aimech_fan_iic_set_module_speed.PORT": "1"
+          }
+        }
+      }
+    },
+    "output/dot-matrix-io": {
+      "variant": "hiwonder-dev-io-aidoggy",
+      "legacyNamespaces": [
+        "display"
+      ],
+      "portGroups": {
+        "display.aidoggy_io_port": {
+          "bindings": {
+            "display_aidoggy_matrixLed_brightness.PORT": "5",
+            "display_aidoggy_matrixLed_show_num.PORT": "5",
+            "display_aidoggy_matrixLed_show_str.PORT": "5",
+            "display_aidoggy_matrixLed_pos_onoff.PORT": "5",
+            "display_aidoggy_matrix_led.PORT": "5",
+            "display_aidoggy_clear_matrix_led.PORT": "5"
+          }
+        }
+      }
+    },
     "power/xarm-series": {
       "variant": "hiwonder-actuator",
       "legacyNamespaces": [

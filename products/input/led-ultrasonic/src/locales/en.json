@@ -1,15 +1,15 @@
 {
-    "product.name": "LED ultrasonic sensor",
-    "block.minihexa_led_ultrasonic_init": "Initialize LED ultrasonic sensor onboard IIC interface",
+    "product.name": "Ultrasonic sensor",
+    "block.minihexa_led_ultrasonic_init": "Initialize led ultrasonic sensor at IIC port",
     "menu.nums.0": "All",
-    "menu.rgb.0": "Red",
-    "menu.rgb.1": "Green",
-    "menu.rgb.2": "Blue",
-    "block.aimech_led_ultrasonic_init": "Initialize LED ultrasonic sensor port [PORT]",
-    "block.aimech_get_led_ultrasonic_distance": "LED ultrasonic obstacle distance (cm)",
-    "block.aimech_set_led_ultrasonic_color": "LED ultrasonic light [NUMS] color [COLOR]",
-    "block.aimech_set_led_ultrasonic_color_arg": "LED ultrasonic light [NUMS] red [RED] green [GREEN] blue [BLUE]",
-    "block.aimech_close_led_ultrasonic": "Turn off LED ultrasonic light [NUMS]",
-    "block.aimech_set_led_ultrasonic_breath": "LED ultrasonic light [NUM] [RGB] breathing period [TIME] seconds",
-    "block.aimech_set_led_ultrasonic_random": "Start LED ultrasonic random color mode"
+    "menu.rgb.0": "red",
+    "menu.rgb.1": "green",
+    "menu.rgb.2": "blue",
+    "block.aimech_led_ultrasonic_init": "Initialize led ultrasonic sensor at port [PORT]",
+    "block.aimech_get_led_ultrasonic_distance": "Distance to obstacle (cm)",
+    "block.aimech_set_led_ultrasonic_color": "Set sensor led num [NUMS] color [COLOR]",
+    "block.aimech_set_led_ultrasonic_color_arg": "Set sensor led num [NUMS] red [RED] green [GREEN] blue [BLUE]",
+    "block.aimech_close_led_ultrasonic": "Close sensor led num [NUMS]",
+    "block.aimech_set_led_ultrasonic_breath": "Set sensor led num [NUM] [RGB] period [TIME] seconds",
+    "block.aimech_set_led_ultrasonic_random": "Set sensor enter random color mode"
 }

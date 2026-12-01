@@ -73,12 +73,12 @@
     "group.8": "Gimbal control",
     "block.gimbal_set_position": "Set gimbal servo position (300 head down, 500 head up) [VALUE] duration (ms) [DURATION]",
     "group.7": "Bluetooth",
-    "block.set_ble_mode": "Set bluetooth to [MODE] mode ,name [NAME] ",
+    "block.set_ble_mode": "Set bluetooth to [MODE] mode ,name [NAME]",
     "block.ble_is_connected": "Is bluetooth connected ?",
     "block.get_ble_mac": "Get bluetooth mac address ?",
     "block.ble_wait_end": "Bluetooth receiving data contains [VALUE] ?",
     "block.read_ble_data": "Get received Bluetooth data",
-    "block.get_ble_cmd": "Parse Bluetooth data [DATA] and get command ",
-    "block.get_ble_args": "Parse Bluetooth data [DATA] and get parameter [NUM] ",
-    "block.ble_write": "Bluetooth sends data [DATA] "
+    "block.get_ble_cmd": "Parse Bluetooth data [DATA] and get command",
+    "block.get_ble_args": "Parse Bluetooth data [DATA] and get parameter [NUM]",
+    "block.ble_write": "Bluetooth sends data [DATA]"
 }

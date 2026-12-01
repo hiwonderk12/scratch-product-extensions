@@ -1,7 +1,7 @@
 {
-    "product.name": "회전 노브형 4채널 라인 추적 센서",
-    "block.linefollower4_init": "회전 노브형 4채널 라인 추적 센서 IIC 포트 [PORT] 초기화",
-    "block.linefollower4_one_status": "4채널 라인 추적 센서 채널 [NUM] 에서 [LINE] 감지",
-    "block.linefollower4_status_result": "4채널 라인 추적 센서 채널 상태 [VALUE] 감지",
-    "block.linefollower4_read_offset": "4채널 라인 추적 센서 편차 읽기"
+    "product.name": "노브형 4채널 라인 트레이싱 센서",
+    "block.linefollower4_init": "초기화 손잡이 4방향 라인 추적 센서 IIC 인터페이스 [PORT]",
+    "block.linefollower4_one_status": "라인 순찰 센서 채널 4개 [NUM] 인식됨 [LINE]",
+    "block.linefollower4_status_result": "4개의 라인 순찰 센서 채널이 식별되었습니다 [VALUE]",
+    "block.linefollower4_read_offset": "4방향 라인 추적 센서의 편차 값을 가져옵니다."
 }

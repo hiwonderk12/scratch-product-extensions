@@ -1,4 +1,4 @@
 {
     "product.name": "Sound sensor",
-    "block.aimech_read_sound": "Port [PORT] sound analog value (0~100)"
+    "block.aimech_read_sound": "port [PORT] volume analog value (0~100)"
 }

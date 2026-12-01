@@ -1,0 +1,22 @@
+{
+  "product": "robots/aimechax",
+  "extends": "library/support/ai-series.json",
+  "modules": {
+    "output/fan": null,
+    "power/aimechax-arm": {
+      "variant": "aimechax",
+      "legacyNamespaces": ["actuator"],
+      "portGroups": {}
+    },
+    "power/aimechax-cannon": {
+      "variant": "aimechax",
+      "legacyNamespaces": ["actuator"],
+      "portGroups": {}
+    },
+    "power/aimechax-shovel": {
+      "variant": "aimechax",
+      "legacyNamespaces": ["actuator"],
+      "portGroups": {}
+    }
+  }
+}

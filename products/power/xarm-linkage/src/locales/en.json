@@ -1,9 +1,9 @@
 {
-    "product.name": "AI Mech Linkage Arm",
-    "group.arm": "Linkage arm",
+    "product.name": "AIMech Connect Arm",
+    "group.arm": "Linkage Arm",
     "block.aimech_rod_arm_init": "Initialize linkage arm",
-    "block.aimech_rod_reach_detect": "Check if Y [VALUE1] mm, Z [VALUE2] mm is reachable",
-    "block.aimech_rod_arm_move": "Move arm to Y (forward/backward) [VALUE1] mm, Z (up/down) [VALUE2] mm, duration [VALUE3] ms [VALUE4]",
-    "menu.delay_select.0": "Do not wait",
-    "menu.delay_select.1": "Wait"
+    "block.aimech_rod_reach_detect": "Detect if coordinate Y [VALUE1] mm, Z [VALUE2] mm is reachable",
+    "block.aimech_rod_arm_move": "Control arm to move to Y-axis (forward/backward) [VALUE1] mm, Z-axis (up/down) [VALUE2] mm, duration [VALUE3] ms, [VALUE4] wait",
+    "menu.delay_select.0": "no delay",
+    "menu.delay_select.1": "delay"
 }

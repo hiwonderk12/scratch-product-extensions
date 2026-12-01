@@ -1,8 +1,8 @@
 {
   "formatVersion": 2,
   "profile": "wonderlab",
-  "status": "published",
   "moduleId": "power/bus-servo",
+  "status": "published",
   "packages": [
     {
       "moduleId": "power/bus-servo",
@@ -12,6 +12,15 @@
       "asset": "bus-servo-0.0.1.zip",
       "downloadUrl": "https://github.com/hiwonderk12/scratch-product-extensions/releases/download/wonderlab-library-v0.0.1/bus-servo-0.0.1.zip",
       "tag": "wonderlab-library-v0.0.1"
+    },
+    {
+      "moduleId": "power/bus-servo",
+      "version": "0.0.2",
+      "libraryVersion": "0.0.3",
+      "status": "published",
+      "asset": "bus-servo-0.0.2.zip",
+      "downloadUrl": "https://github.com/hiwonderk12/scratch-product-extensions/releases/download/wonderlab-library-v0.0.3/bus-servo-0.0.2.zip",
+      "tag": "wonderlab-library-v0.0.3"
     }
   ]
 }

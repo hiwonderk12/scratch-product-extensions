@@ -1,0 +1,17 @@
+{
+  "formatVersion": 2,
+  "profile": "wonderlab",
+  "moduleId": "power/aimechax-arm",
+  "status": "published",
+  "packages": [
+    {
+      "moduleId": "power/aimechax-arm",
+      "version": "0.0.1",
+      "libraryVersion": "0.0.3",
+      "status": "published",
+      "asset": "aimechax-arm-0.0.1.zip",
+      "downloadUrl": "https://github.com/hiwonderk12/scratch-product-extensions/releases/download/wonderlab-library-v0.0.3/aimechax-arm-0.0.1.zip",
+      "tag": "wonderlab-library-v0.0.3"
+    }
+  ]
+}

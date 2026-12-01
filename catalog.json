@@ -120,6 +120,10 @@
       "catalog": "products/output/dot-matrix/catalog.json"
     },
     {
+      "moduleId": "output/dot-matrix-io",
+      "catalog": "products/output/dot-matrix-io/catalog.json"
+    },
+    {
       "moduleId": "output/fan",
       "catalog": "products/output/fan/catalog.json"
     },
@@ -144,6 +148,18 @@
       "catalog": "products/output/rgb-module/catalog.json"
     },
     {
+      "moduleId": "power/aimechax-arm",
+      "catalog": "products/power/aimechax-arm/catalog.json"
+    },
+    {
+      "moduleId": "power/aimechax-cannon",
+      "catalog": "products/power/aimechax-cannon/catalog.json"
+    },
+    {
+      "moduleId": "power/aimechax-shovel",
+      "catalog": "products/power/aimechax-shovel/catalog.json"
+    },
+    {
       "moduleId": "power/bus-servo",
       "catalog": "products/power/bus-servo/catalog.json"
     },
@@ -154,6 +170,10 @@
     {
       "moduleId": "power/long-motor",
       "catalog": "products/power/long-motor/catalog.json"
+    },
+    {
+      "moduleId": "power/motor-360",
+      "catalog": "products/power/motor-360/catalog.json"
     },
     {
       "moduleId": "power/servo-180",
@@ -194,6 +214,10 @@
     {
       "moduleId": "robots/aimech",
       "catalog": "products/robots/aimech/catalog.json"
+    },
+    {
+      "moduleId": "robots/aimechax",
+      "catalog": "products/robots/aimechax/catalog.json"
     },
     {
       "moduleId": "robots/aiquadruped",

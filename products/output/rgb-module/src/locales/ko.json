@@ -1,15 +1,15 @@
 {
     "product.name": "RGB 모듈",
-    "block.aimech_rgb_module_color_set": "포트 [PORT] RGB 모듈 빨강 [RED] 초록 [GREEN] 파랑 [BLUE] 설정",
-    "block.aimech_rgb_module_color_select": "포트 [PORT] RGB 모듈 색상 [COLOR] 설정",
-    "block.aimech_rgb_module_breath_one": "포트 [PORT] RGB 모듈 숨쉬기 모드 색상 [COLOR] 주기(0.5~20) [CYCLE] 초 설정",
-    "block.aimech_rgb_module_breath": "포트 [PORT] RGB 모듈 무지개 모드 설정",
-    "block.aimech_rgb_module_close": "포트 [PORT] RGB 모듈 끄기",
-    "menu.light_colors.0": "빨강",
-    "menu.light_colors.1": "초록",
-    "menu.light_colors.2": "파랑",
-    "menu.light_colors.3": "노랑",
-    "menu.light_colors.4": "보라",
-    "menu.light_colors.5": "청록",
-    "menu.light_colors.6": "하양"
+    "block.aimech_rgb_module_color_set": "RGB 모듈 인터페이스 설정 [PORT] 빨간색 값 [RED] 녹색 값 [GREEN] 파란색 값 [BLUE]",
+    "block.aimech_rgb_module_color_select": "RGB 모듈 인터페이스 [PORT] 색상 [COLOR] 설정",
+    "block.aimech_rgb_module_breath_one": "RGB 모듈 인터페이스 [PORT] 호흡광 모드, 색상 [COLOR] 변경 주기(0.5~20) [CYCLE] 초 설정",
+    "block.aimech_rgb_module_breath": "RGB 모듈 인터페이스 [PORT] 다채로운 모드 설정",
+    "block.aimech_rgb_module_close": "RGB 모듈 인터페이스 [PORT] 표시등을 끄십시오.",
+    "menu.light_colors.0": "빨간색",
+    "menu.light_colors.1": "녹색",
+    "menu.light_colors.2": "파란색",
+    "menu.light_colors.3": "노란색",
+    "menu.light_colors.4": "보라색",
+    "menu.light_colors.5": "녹색",
+    "menu.light_colors.6": "흰색"
 }

@@ -1,5 +1,5 @@
 {
-    "product.name": "RGB模块",
+    "product.name": "RGB灯模块",
     "block.aimech_rgb_module_color_set": "设置RGB模块接口 [PORT] 红色值 [RED] 绿色值 [GREEN] 蓝色值 [BLUE]",
     "block.aimech_rgb_module_color_select": "设置RGB模块接口 [PORT] 颜色 [COLOR]",
     "block.aimech_rgb_module_breath_one": "设置RGB模块接口 [PORT] 呼吸灯模式,颜色 [COLOR] 变化周期(0.5~20) [CYCLE] 秒",

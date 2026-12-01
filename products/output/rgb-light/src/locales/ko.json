@@ -1,7 +1,7 @@
 {
     "product.name": "RGB LED 스트립",
-    "block.rgb_color_set": "RGB 스트립 포트 [PORT] LED [NUMS] 빨강 [RED] 초록 [GREEN] 파랑 [BLUE] 설정하기",
-    "block.led_color_select": "RGB 스트립 포트 [PORT] LED [NUMS] 색상을 [COLOR] 로 설정하기",
-    "block.led_close": "RGB 스트립 포트 [PORT] LED [NUMS] 끄기",
+    "block.rgb_color_set": "RGB 라이트 스트립 포트 설정 [PORT] [NUMS] 빨간색 [RED] 녹색 [GREEN] 파란색 [BLUE]",
+    "block.led_color_select": "RGB 라이트 스트립 포트 [PORT] [NUMS] 를 [COLOR] 로 설정하고",
+    "block.led_close": "RGB 라이트 스트립 포트 [PORT] [NUMS] 를 닫기",
     "menu.nums.all": "전체"
 }

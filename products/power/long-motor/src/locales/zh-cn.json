@@ -1,5 +1,5 @@
 {
-    "product.name": "长电机",
+    "product.name": "360°积木长电机",
     "group.1": "电机模式",
     "block.long_motor_set_speed": "设置电机 [MOTOR] 以 [SPEED] % 的速度 [ORIENTION] 启动",
     "block.long_motor_set_control": "设置电机 [MOTOR] 以 [SPEED] % 的速度 [ORIENTION] 运行 [VALUE] [RUNMODE] [DELAY]",
@@ -19,8 +19,8 @@
     "block.long_motor_set_car_rotate_bias": "设置转弯偏差系数 [VALUE] 范围0.5~1.5",
     "menu.oriention.0": "顺时针",
     "menu.oriention.1": "逆时针",
-    "menu.delay.0": "自动等待",
-    "menu.delay.1": "不等待",
+    "menu.delay.0": "自动延时",
+    "menu.delay.1": "不延时",
     "menu.oriention_all2.0": "前进",
     "menu.oriention_all2.1": "后退",
     "menu.oriention5.0": "顺时针",
@@ -31,8 +31,8 @@
     "menu.runmode2.0": "厘米",
     "menu.runmode2.1": "圈",
     "menu.runmode2.2": "秒",
-    "menu.turn.0": "左转",
-    "menu.turn.1": "右转",
-    "menu.movemode.0": "模式一",
-    "menu.movemode.1": "模式二"
+    "menu.turn.0": "原地左转",
+    "menu.turn.1": "原地右转",
+    "menu.movemode.0": "模式1",
+    "menu.movemode.1": "模式2"
 }

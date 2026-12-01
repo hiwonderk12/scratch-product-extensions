@@ -1,11 +1,11 @@
 {
-    "product.name": "4채널 라인 추적 센서",
-    "block.aimech_linefollower_init": "4채널 라인 추적 센서 IIC 포트 [PORT] 초기화",
-    "block.linefollower_one_status": "4채널 라인 추적 센서 채널 [NUM] 에서 [LINE] 감지",
-    "block.linefollower_status": "4채널 라인 추적 센서 [LINE] 감지",
-    "block.linefollower_status_result": "4채널 라인 추적 센서 채널 상태 [VALUE] 감지",
-    "block.linefollower_read_offset": "4채널 라인 추적 센서 편차 읽기",
-    "block.aiblocks_linefollower_init": "4채널 라인 추적 센서 IIC 포트 [PORT] 초기화",
-    "block.linefollower_set_threshold": "4채널 라인 센서 임계값 비율(범위 1~9)을 [VALUE]로 설정",
-    "block.linefollower_get_value": "4채널 라인 센서 채널 [NUM]의 회색조 값(0~100)"
+    "product.name": "4채널 라인 트레이싱 센서",
+    "block.aimech_linefollower_init": "4방향 라인 순찰 센서 IIC 인터페이스 [PORT] 초기화",
+    "block.linefollower_one_status": "라인 순찰 센서 채널 4개 [NUM] 인식됨 [LINE]",
+    "block.linefollower_status": "4방향 라인 순찰 센서가 [LINE]을(를) 인식했습니다.",
+    "block.linefollower_status_result": "4개의 라인 순찰 센서 채널이 식별되었습니다 [VALUE]",
+    "block.linefollower_read_offset": "4방향 라인 추적 센서의 편차 값을 가져옵니다.",
+    "block.aiblocks_linefollower_init": "4방향 라인 순찰 센서 IIC 인터페이스 [PORT] 초기화",
+    "block.linefollower_set_threshold": "4개의 라인 추종 센서의 임계값 비율(범위 1~9)을 [VALUE]로 설정합니다.",
+    "block.linefollower_get_value": "센서 채널을 따르는 4개의 라인 [NUM] 그레이스케일 값(0~100)"
 }

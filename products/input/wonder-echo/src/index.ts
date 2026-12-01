@@ -66,95 +66,95 @@ export default class WonderEchoBlocks implements NativeExtension {
                     acceptReporters: false,
                     items: [
                         {
-                            text: this.context.t('menu.moving-forward'),
+                            text: this.context.t('menu.mechdog_speech_cmd_word.1'),
                             value: "1"
                         },
                         {
-                            text: this.context.t('menu.moving-backward'),
+                            text: this.context.t('menu.mechdog_speech_cmd_word.2'),
                             value: "2"
                         },
                         {
-                            text: this.context.t('menu.turning-left'),
+                            text: this.context.t('menu.mechdog_speech_cmd_word.3'),
                             value: "3"
                         },
                         {
-                            text: this.context.t('menu.turning-right'),
+                            text: this.context.t('menu.mechdog_speech_cmd_word.4'),
                             value: "4"
                         },
                         {
-                            text: this.context.t('menu.lean-forward'),
+                            text: this.context.t('menu.mechdog_speech_cmd_word.5'),
                             value: "5"
                         },
                         {
-                            text: this.context.t('menu.lean-backward'),
+                            text: this.context.t('menu.mechdog_speech_cmd_word.6'),
                             value: "6"
                         },
                         {
-                            text: this.context.t('menu.lean-left'),
+                            text: this.context.t('menu.mechdog_speech_cmd_word.7'),
                             value: "7"
                         },
                         {
-                            text: this.context.t('menu.lean-right'),
+                            text: this.context.t('menu.mechdog_speech_cmd_word.8'),
                             value: "8"
                         },
                         {
-                            text: this.context.t('menu.received'),
+                            text: this.context.t('menu.mechdog_speech_cmd_word.9'),
                             value: "9"
                         },
                         {
-                            text: this.context.t('menu.received'),
+                            text: this.context.t('menu.mechdog_speech_cmd_word.0xd'),
                             value: "0xd"
                         },
                         {
-                            text: this.context.t('menu.received'),
+                            text: this.context.t('menu.mechdog_speech_cmd_word.0xe'),
                             value: "0xe"
                         },
                         {
-                            text: this.context.t('menu.turning-light-on'),
+                            text: this.context.t('menu.mechdog_speech_cmd_word.0x12'),
                             value: "0x12"
                         },
                         {
-                            text: this.context.t('menu.turning-light-off'),
+                            text: this.context.t('menu.mechdog_speech_cmd_word.0x13'),
                             value: "0x13"
                         },
                         {
-                            text: this.context.t('menu.door-opened'),
+                            text: this.context.t('menu.mechdog_speech_cmd_word.0x14'),
                             value: "0x14"
                         },
                         {
-                            text: this.context.t('menu.door-closed'),
+                            text: this.context.t('menu.mechdog_speech_cmd_word.0x15'),
                             value: "0x15"
                         },
                         {
-                            text: this.context.t('menu.turning-pump-on'),
+                            text: this.context.t('menu.mechdog_speech_cmd_word.0x16'),
                             value: "0x16"
                         },
                         {
-                            text: this.context.t('menu.turning-pump-off'),
+                            text: this.context.t('menu.mechdog_speech_cmd_word.0x17'),
                             value: "0x17"
                         },
                         {
-                            text: this.context.t('menu.received'),
+                            text: this.context.t('menu.mechdog_speech_cmd_word.0x18'),
                             value: "0x18"
                         },
                         {
-                            text: this.context.t('menu.received'),
+                            text: this.context.t('menu.mechdog_speech_cmd_word.0x19'),
                             value: "0x19"
                         },
                         {
-                            text: this.context.t('menu.hello'),
+                            text: this.context.t('menu.mechdog_speech_cmd_word.0x1A'),
                             value: "0x1A"
                         },
                         {
-                            text: this.context.t('menu.introduction'),
+                            text: this.context.t('menu.mechdog_speech_cmd_word.0x1B'),
                             value: "0x1B"
                         },
                         {
-                            text: this.context.t('menu.watch-this'),
+                            text: this.context.t('menu.mechdog_speech_cmd_word.0x1C'),
                             value: "0x1C"
                         },
                         {
-                            text: this.context.t('menu.received'),
+                            text: this.context.t('menu.mechdog_speech_cmd_word.0x62'),
                             value: "0x62"
                         }
                     ]
@@ -163,75 +163,75 @@ export default class WonderEchoBlocks implements NativeExtension {
                     acceptReporters: false,
                     items: [
                         {
-                            text: this.context.t('menu.recyclables'),
+                            text: this.context.t('menu.mechdog_speech_play_word.1'),
                             value: "1"
                         },
                         {
-                            text: this.context.t('menu.food-waste'),
+                            text: this.context.t('menu.mechdog_speech_play_word.2'),
                             value: "2"
                         },
                         {
-                            text: this.context.t('menu.hazardous-waste'),
+                            text: this.context.t('menu.mechdog_speech_play_word.3'),
                             value: "3"
                         },
                         {
-                            text: this.context.t('menu.other-waste'),
+                            text: this.context.t('menu.mechdog_speech_play_word.4'),
                             value: "4"
                         },
                         {
-                            text: this.context.t('menu.obstacle-ahead'),
+                            text: this.context.t('menu.mechdog_speech_play_word.5'),
                             value: "5"
                         },
                         {
-                            text: this.context.t('menu.parking-complete'),
+                            text: this.context.t('menu.mechdog_speech_play_word.6'),
                             value: "6"
                         },
                         {
-                            text: this.context.t('menu.resume-travel'),
+                            text: this.context.t('menu.mechdog_speech_play_word.7'),
                             value: "7"
                         },
                         {
-                            text: this.context.t('menu.left-turn-detected'),
+                            text: this.context.t('menu.mechdog_speech_play_word.8'),
                             value: "8"
                         },
                         {
-                            text: this.context.t('menu.right-turn-detected'),
+                            text: this.context.t('menu.mechdog_speech_play_word.9'),
                             value: "9"
                         },
                         {
-                            text: this.context.t('menu.stop-detected'),
+                            text: this.context.t('menu.mechdog_speech_play_word.0xA'),
                             value: "0xA"
                         },
                         {
-                            text: this.context.t('menu.red-light-detected'),
+                            text: this.context.t('menu.mechdog_speech_play_word.0xB'),
                             value: "0xB"
                         },
                         {
-                            text: this.context.t('menu.green-light-detected'),
+                            text: this.context.t('menu.mechdog_speech_play_word.0xC'),
                             value: "0xC"
                         },
                         {
-                            text: this.context.t('menu.u-turn-detected'),
+                            text: this.context.t('menu.mechdog_speech_play_word.0xD'),
                             value: "0xD"
                         },
                         {
-                            text: this.context.t('menu.turn-detected'),
+                            text: this.context.t('menu.mechdog_speech_play_word.0xE'),
                             value: "0xE"
                         },
                         {
-                            text: this.context.t('menu.welcome'),
+                            text: this.context.t('menu.mechdog_speech_play_word.0xF'),
                             value: "0xF"
                         },
                         {
-                            text: this.context.t('menu.grabbing-object'),
+                            text: this.context.t('menu.mechdog_speech_play_word.0x10'),
                             value: "0x10"
                         },
                         {
-                            text: this.context.t('menu.object-out-of-range'),
+                            text: this.context.t('menu.mechdog_speech_play_word.0x11'),
                             value: "0x11"
                         },
                         {
-                            text: this.context.t('menu.grabbing-complete'),
+                            text: this.context.t('menu.mechdog_speech_play_word.0x12'),
                             value: "0x12"
                         }
                     ]
@@ -240,279 +240,279 @@ export default class WonderEchoBlocks implements NativeExtension {
                     acceptReporters: false,
                     items: [
                         {
-                            text: this.context.t('menu.forward'),
+                            text: this.context.t('menu.mechdog_word.1'),
                             value: "1"
                         },
                         {
-                            text: this.context.t('menu.backward'),
+                            text: this.context.t('menu.mechdog_word.2'),
                             value: "2"
                         },
                         {
-                            text: this.context.t('menu.left'),
+                            text: this.context.t('menu.mechdog_word.3'),
                             value: "3"
                         },
                         {
-                            text: this.context.t('menu.right'),
+                            text: this.context.t('menu.mechdog_word.4'),
                             value: "4"
                         },
                         {
-                            text: this.context.t('menu.lean-forward'),
+                            text: this.context.t('menu.mechdog_word.5'),
                             value: "5"
                         },
                         {
-                            text: this.context.t('menu.lean-backward'),
+                            text: this.context.t('menu.mechdog_word.6'),
                             value: "6"
                         },
                         {
-                            text: this.context.t('menu.lean-left'),
+                            text: this.context.t('menu.mechdog_word.7'),
                             value: "7"
                         },
                         {
-                            text: this.context.t('menu.lean-right'),
+                            text: this.context.t('menu.mechdog_word.8'),
                             value: "8"
                         },
                         {
-                            text: this.context.t('menu.stop'),
+                            text: this.context.t('menu.mechdog_word.9'),
                             value: "9"
                         },
                         {
-                            text: this.context.t('menu.attention'),
+                            text: this.context.t('menu.mechdog_word.0xA'),
                             value: "0xA"
                         },
                         {
-                            text: this.context.t('menu.lie-down'),
+                            text: this.context.t('menu.mechdog_word.0xB'),
                             value: "0xB"
                         },
                         {
-                            text: this.context.t('menu.sit'),
+                            text: this.context.t('menu.mechdog_word.0xC'),
                             value: "0xC"
                         },
                         {
-                            text: this.context.t('menu.speed-up'),
+                            text: this.context.t('menu.mechdog_word.0xD'),
                             value: "0xD"
                         },
                         {
-                            text: this.context.t('menu.slow-down'),
+                            text: this.context.t('menu.mechdog_word.0xE'),
                             value: "0xE"
                         },
                         {
-                            text: this.context.t('menu.raise-body'),
+                            text: this.context.t('menu.mechdog_word.0xF'),
                             value: "0xF"
                         },
                         {
-                            text: this.context.t('menu.lower-body'),
+                            text: this.context.t('menu.mechdog_word.0x10'),
                             value: "0x10"
                         },
                         {
-                            text: this.context.t('menu.make-sound'),
+                            text: this.context.t('menu.mechdog_word.0x11'),
                             value: "0x11"
                         },
                         {
-                            text: this.context.t('menu.light-on'),
+                            text: this.context.t('menu.mechdog_word.0x12'),
                             value: "0x12"
                         },
                         {
-                            text: this.context.t('menu.light-off'),
+                            text: this.context.t('menu.mechdog_word.0x13'),
                             value: "0x13"
                         },
                         {
-                            text: this.context.t('menu.open-door'),
+                            text: this.context.t('menu.mechdog_word.0x14'),
                             value: "0x14"
                         },
                         {
-                            text: this.context.t('menu.close-door'),
+                            text: this.context.t('menu.mechdog_word.0x15'),
                             value: "0x15"
                         },
                         {
-                            text: this.context.t('menu.pump-on'),
+                            text: this.context.t('menu.mechdog_word.0x16'),
                             value: "0x16"
                         },
                         {
-                            text: this.context.t('menu.pump-off'),
+                            text: this.context.t('menu.mechdog_word.0x17'),
                             value: "0x17"
                         },
                         {
-                            text: this.context.t('menu.extend-rack'),
+                            text: this.context.t('menu.mechdog_word.0x18'),
                             value: "0x18"
                         },
                         {
-                            text: this.context.t('menu.retract-rack'),
+                            text: this.context.t('menu.mechdog_word.0x19'),
                             value: "0x19"
                         },
                         {
-                            text: this.context.t('menu.hello'),
+                            text: this.context.t('menu.mechdog_word.0x1A'),
                             value: "0x1A"
                         },
                         {
-                            text: this.context.t('menu.introduce-yourself'),
+                            text: this.context.t('menu.mechdog_word.0x1B'),
                             value: "0x1B"
                         },
                         {
-                            text: this.context.t('menu.show-skills'),
+                            text: this.context.t('menu.mechdog_word.0x1C'),
                             value: "0x1C"
                         },
                         {
-                            text: this.context.t('menu.march-in-place'),
+                            text: this.context.t('menu.mechdog_word.0x1D'),
                             value: "0x1D"
                         },
                         {
-                            text: this.context.t('menu.shake-head'),
+                            text: this.context.t('menu.mechdog_word.0x1E'),
                             value: "0x1E"
                         },
                         {
-                            text: this.context.t('menu.lunge-forward'),
+                            text: this.context.t('menu.mechdog_word.0x1F'),
                             value: "0x1F"
                         },
                         {
-                            text: this.context.t('menu.lunge-backward'),
+                            text: this.context.t('menu.mechdog_word.0x20'),
                             value: "0x20"
                         },
                         {
-                            text: this.context.t('menu.combat-mode'),
+                            text: this.context.t('menu.mechdog_word.0x21'),
                             value: "0x21"
                         },
                         {
-                            text: this.context.t('menu.crouch'),
+                            text: this.context.t('menu.mechdog_word.0x22'),
                             value: "0x22"
                         },
                         {
-                            text: this.context.t('menu.shake-body'),
+                            text: this.context.t('menu.mechdog_word.0x23'),
                             value: "0x23"
                         },
                         {
-                            text: this.context.t('menu.fan-on'),
+                            text: this.context.t('menu.mechdog_word.0x24'),
                             value: "0x24"
                         },
                         {
-                            text: this.context.t('menu.fan-off'),
+                            text: this.context.t('menu.mechdog_word.0x25'),
                             value: "0x25"
                         },
                         {
-                            text: this.context.t('menu.rotate-servo'),
+                            text: this.context.t('menu.mechdog_word.0x26'),
                             value: "0x26"
                         },
                         {
-                            text: this.context.t('menu.red-light-on'),
+                            text: this.context.t('menu.mechdog_word.0x27'),
                             value: "0x27"
                         },
                         {
-                            text: this.context.t('menu.green-light-on'),
+                            text: this.context.t('menu.mechdog_word.0x28'),
                             value: "0x28"
                         },
                         {
-                            text: this.context.t('menu.blue-light-on'),
+                            text: this.context.t('menu.mechdog_word.0x29'),
                             value: "0x29"
                         },
                         {
-                            text: this.context.t('menu.smile'),
+                            text: this.context.t('menu.mechdog_word.0x2A'),
                             value: "0x2A"
                         },
                         {
-                            text: this.context.t('menu.cry'),
+                            text: this.context.t('menu.mechdog_word.0x2B'),
                             value: "0x2B"
                         },
                         {
-                            text: this.context.t('menu.face-recognition'),
+                            text: this.context.t('menu.mechdog_word.0x62'),
                             value: "0x62"
                         },
                         {
-                            text: this.context.t('menu.tag-recognition'),
+                            text: this.context.t('menu.mechdog_word.0x63'),
                             value: "0x63"
                         },
                         {
-                            text: this.context.t('menu.waste-sorting'),
+                            text: this.context.t('menu.mechdog_word.0x64'),
                             value: "0x64"
                         },
                         {
-                            text: this.context.t('menu.color-recognition'),
+                            text: this.context.t('menu.mechdog_word.0x65'),
                             value: "0x65"
                         },
                         {
-                            text: this.context.t('menu.line-following'),
+                            text: this.context.t('menu.mechdog_word.0x66'),
                             value: "0x66"
                         },
                         {
-                            text: this.context.t('menu.color-tracking'),
+                            text: this.context.t('menu.mechdog_word.0x67'),
                             value: "0x67"
                         },
                         {
-                            text: this.context.t('menu.obstacle-avoidance'),
+                            text: this.context.t('menu.mechdog_word.0x68'),
                             value: "0x68"
                         },
                         {
-                            text: this.context.t('menu.sort-red'),
+                            text: this.context.t('menu.mechdog_word.0x69'),
                             value: "0x69"
                         },
                         {
-                            text: this.context.t('menu.sort-green'),
+                            text: this.context.t('menu.mechdog_word.0x6A'),
                             value: "0x6A"
                         },
                         {
-                            text: this.context.t('menu.sort-blue'),
+                            text: this.context.t('menu.mechdog_word.0x6B'),
                             value: "0x6B"
                         },
                         {
-                            text: this.context.t('menu.dance'),
+                            text: this.context.t('menu.mechdog_word.0x6C'),
                             value: "0x6C"
                         },
                         {
-                            text: this.context.t('menu.push-ups'),
+                            text: this.context.t('menu.mechdog_word.0x6D'),
                             value: "0x6D"
                         },
                         {
-                            text: this.context.t('menu.kick-left'),
+                            text: this.context.t('menu.mechdog_word.0x6E'),
                             value: "0x6E"
                         },
                         {
-                            text: this.context.t('menu.kick-right'),
+                            text: this.context.t('menu.mechdog_word.0x6F'),
                             value: "0x6F"
                         },
                         {
-                            text: this.context.t('menu.twist-body'),
+                            text: this.context.t('menu.mechdog_word.0x71'),
                             value: "0x71"
                         },
                         {
-                            text: this.context.t('menu.sit-ups'),
+                            text: this.context.t('menu.mechdog_word.0x72'),
                             value: "0x72"
                         },
                         {
-                            text: this.context.t('menu.bow'),
+                            text: this.context.t('menu.mechdog_word.0x73'),
                             value: "0x73"
                         },
                         {
-                            text: this.context.t('menu.spread-hands'),
+                            text: this.context.t('menu.mechdog_word.0x74'),
                             value: "0x74"
                         },
                         {
-                            text: this.context.t('menu.wave'),
+                            text: this.context.t('menu.mechdog_word.0x75'),
                             value: "0x75"
                         },
                         {
-                            text: this.context.t('menu.march-in-place'),
+                            text: this.context.t('menu.mechdog_word.0x76'),
                             value: "0x76"
                         },
                         {
-                            text: this.context.t('menu.stand-after-fall'),
+                            text: this.context.t('menu.mechdog_word.0x77'),
                             value: "0x77"
                         },
                         {
-                            text: this.context.t('menu.stride'),
+                            text: this.context.t('menu.mechdog_word.0x78'),
                             value: "0x78"
                         },
                         {
-                            text: this.context.t('menu.hook-left'),
+                            text: this.context.t('menu.mechdog_word.0x79'),
                             value: "0x79"
                         },
                         {
-                            text: this.context.t('menu.hook-right'),
+                            text: this.context.t('menu.mechdog_word.0x7A'),
                             value: "0x7A"
                         },
                         {
-                            text: this.context.t('menu.stop-playback-detected'),
+                            text: this.context.t('menu.mechdog_word.0x7B'),
                             value: "0x7B"
                         },
                         {
-                            text: this.context.t('menu.sort-yellow'),
+                            text: this.context.t('menu.mechdog_word.0x7C'),
                             value: "0x7C"
                         }
                     ]

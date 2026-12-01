@@ -1,10 +1,10 @@
 {
-    "product.name": "6-channel line follower sensor",
-    "block.aimech_linefollower6_init": "Initialize 6-channel line follower IIC port [PORT]",
-    "block.linefollower6_one_status": "6-channel line follower channel [NUM] detects [LINE]",
-    "block.linefollower6_status": "6-channel line follower channels detect [LINE]",
-    "block.linefollower6_set_threshold": "Set 6-channel line follower threshold ratio (1~9) to [VALUE]",
-    "block.linefollower6_get_value": "6-channel line follower channel [NUM] grayscale (0~100)",
-    "block.linefollower6_read_offset": "Get 6-channel line follower offset",
-    "block.aiblocksboard_linefollower6_init": "Initialize 6-channel line follower IIC port [PORT]"
+    "product.name": "6 Line follow sensor",
+    "block.aimech_linefollower6_init": "Initialize the six line follower sensor at IIC [PORT]",
+    "block.linefollower6_one_status": "Six line follower sensor channel [NUM] detects [LINE]",
+    "block.linefollower6_status": "Six line follower sensor channel detects [LINE]",
+    "block.linefollower6_set_threshold": "Set the threshold ratio of the six line follower sensor (range 1~9) to [VALUE]",
+    "block.linefollower6_get_value": "Six line follower sensor channel [NUM] gray value (0~100)",
+    "block.linefollower6_read_offset": "Get the offset value of the six line follower sensor",
+    "block.aiblocksboard_linefollower6_init": "Initialize the six line follower sensor at IIC [PORT]"
 }

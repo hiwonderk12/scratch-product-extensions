@@ -1,13 +1,13 @@
 {
-    "product.name": "LED matrix",
-    "block.brightness": "Set LED matrix port [PORT] brightness [BRIGHT] (1-8)",
-    "block.number": "LED matrix port [PORT] show number [DATA]",
-    "block.text": "LED matrix port [PORT] at x [XPOS] y [YPOS] show text [STR] [SCROLL]",
-    "block.pixel": "LED matrix port [PORT] pixel x [XPOS] y [YPOS] [LEDSTATUS]",
-    "block.bitmap": "LED matrix port [PORT] draw [MATRIX]",
-    "block.clear": "LED matrix port [PORT] clear display",
-    "menu.pixel.on": "on",
-    "menu.pixel.off": "off",
-    "menu.scroll.no": "no scrolling",
+    "product.name": "Dot matrix module (IIC)",
+    "block.brightness": "Set port [PORT] [BRIGHT] (1-8)",
+    "block.number": "Port [PORT] show number：[DATA]",
+    "block.text": "Port [PORT] position x: [XPOS] y: [YPOS] show string: [STR] show [SCROLL]",
+    "block.pixel": "Port [PORT] position x: [XPOS] y: [YPOS] [LEDSTATUS]",
+    "block.bitmap": "Port [PORT] draw: [MATRIX]",
+    "block.clear": "port [PORT] Clear display",
+    "menu.pixel.on": "Light on",
+    "menu.pixel.off": "Light off",
+    "menu.scroll.no": "No scrolling",
     "menu.scroll.yes": "scroll"
 }

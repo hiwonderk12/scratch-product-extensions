@@ -1,10 +1,10 @@
 {
     "product.name": "360° 서보",
-    "block.set_servo360_angle_time": "서보 [SERVO] 를 [SPEED] % 속도로 [ANGLE] 도로 이동 [DELAY]",
-    "block.set_servo360_run": "서보 [SERVO] 를 [SPEED] % 속도로 [ORIENTION] 으로 [ANGLE] 도 회전 [DELAY]",
-    "block.set_servo360_stop": "서보 [SERVO] 정지",
-    "menu.oriention.0": "시계 방향",
-    "menu.oriention.1": "반시계 방향",
-    "menu.delay.0": "완료까지 대기",
-    "menu.delay.1": "대기 안 함"
+    "block.set_servo360_angle_time": "[SERVO] 속도에서 서보 [SPEED] % 을 [ANGLE] 각도 [DELAY]로 설정",
+    "block.set_servo360_run": "[SERVO] % 속도 [SPEED] 각도 [ORIENTION] 각도 [ANGLE]로 회전하도록 서보 [DELAY] 설정",
+    "block.set_servo360_stop": "서보 [SERVO] 작동 중지",
+    "menu.oriention.0": "시계방향으로",
+    "menu.oriention.1": "시계 반대방향",
+    "menu.delay.0": "자동 지연",
+    "menu.delay.1": "지연 없음"
 }

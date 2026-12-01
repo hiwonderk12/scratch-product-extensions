@@ -74,8 +74,57 @@
       "portGroups": {"sensor.aiblocks_iicport": {"bindings": {"sensor_aiblocksboard_get_soil_moisture_value.PORT": "1"}}}
     },
     "power/long-motor": {"variant": "hiwonder-direct", "legacyNamespaces": ["actuator"], "portGroups": {}},
+    "power/motor-360": {"variant": "hiwonder-direct", "legacyNamespaces": ["actuator"], "portGroups": {}},
     "power/servo-180": {"variant": "hiwonder-direct", "legacyNamespaces": ["actuator"], "portGroups": {}},
     "power/servo-360": {"variant": "hiwonder-direct", "legacyNamespaces": ["actuator"], "portGroups": {}},
+    "power/iic-pwm": {
+      "variant": "hiwonder-iic", "legacyNamespaces": ["actuator"],
+      "portGroups": {
+        "actuator.aiblocks_iicport": {"bindings": {"actuator_aiblocks_iicpwm_init.PORT": "1"}},
+        "actuator.iic_pwm_port": {"bindings": {"actuator_iicpwm_set_pos.NUM": "1", "actuator_iicpwm_set_speed.NUM": "1"}}
+      }
+    },
+    "output/digit-display": {
+      "variant": "hiwonder-iic", "legacyNamespaces": ["display"],
+      "portGroups": {"display.aiblocks_iicport": {"bindings": {"display_aiblocksboard_digit_show_num.PORT": "1"}}}
+    },
+    "output/dot-matrix": {
+      "variant": "hiwonder-iic", "legacyNamespaces": ["display"],
+      "portGroups": {
+        "display.aiblocks_iicport": {
+          "bindings": {
+            "display_aiblocksboard_matrixLed_brightness.PORT": "1",
+            "display_aiblocksboard_matrixLed_show_num.PORT": "1",
+            "display_aiblocksboard_matrixLed_show_str.PORT": "1",
+            "display_aiblocksboard_matrixLed_pos_onoff.PORT": "1",
+            "display_aiblocksboard_matrix_led.PORT": "1",
+            "display_aiblocksboard_clear_matrix_led.PORT": "1"
+          }
+        }
+      }
+    },
+    "output/fan-iic": {
+      "variant": "hiwonder-iic", "legacyNamespaces": ["display"],
+      "portGroups": {"display.aiblocks_iicport": {"bindings": {"display_aiblocks_fan_iic_set_module_speed.PORT": "1"}}}
+    },
+    "output/oled": {
+      "variant": "hiwonder-iic", "legacyNamespaces": ["display"],
+      "portGroups": {"display.aiblocks_iicport": {"bindings": {"display_aiblocks_oled_init.PORT": "1"}}}
+    },
+    "output/rgb-module": {
+      "variant": "hiwonder-iic", "legacyNamespaces": ["display"],
+      "portGroups": {
+        "display.aiblocks_iicport": {
+          "bindings": {
+            "display_aiblocksboard_rgb_module_color_set.PORT": "1",
+            "display_aiblocksboard_rgb_module_color_select.PORT": "1",
+            "display_aiblocksboard_rgb_module_breath_one.PORT": "1",
+            "display_aiblocksboard_rgb_module_breath.PORT": "1",
+            "display_aiblocksboard_rgb_module_close.PORT": "1"
+          }
+        }
+      }
+    },
     "communication/communication": {"variant": "ps3", "legacyNamespaces": ["communication"], "portGroups": {}},
     "communication/headband": {"variant": "headband", "legacyNamespaces": ["communication"], "portGroups": {}},
     "communication/brain": {"variant": "brain", "legacyNamespaces": ["communication"], "portGroups": {}}

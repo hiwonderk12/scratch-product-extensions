@@ -2,6 +2,10 @@
   "formatVersion": 1,
   "profile": "wonderlab",
   "blocks": {
+    "actuator_aiblocks_iicpwm_init": {
+      "module": "power/iic-pwm",
+      "source": "src/index.ts"
+    },
     "actuator_aidoggy_set_servo270_angle_time": {
       "module": "power/servo-270",
       "source": "src/index.ts"
@@ -32,6 +36,30 @@
     },
     "actuator_aimecha_iicpwm_init": {
       "module": "power/iic-pwm",
+      "source": "src/index.ts"
+    },
+    "actuator_aimechax_arm_claw": {
+      "module": "power/aimechax-arm",
+      "source": "src/index.ts"
+    },
+    "actuator_aimechax_arm_lift": {
+      "module": "power/aimechax-arm",
+      "source": "src/index.ts"
+    },
+    "actuator_aimechax_cannon_fire": {
+      "module": "power/aimechax-cannon",
+      "source": "src/index.ts"
+    },
+    "actuator_aimechax_cannon_lift": {
+      "module": "power/aimechax-cannon",
+      "source": "src/index.ts"
+    },
+    "actuator_aimechax_shovel_hook": {
+      "module": "power/aimechax-shovel",
+      "source": "src/index.ts"
+    },
+    "actuator_aimechax_shovel_lift": {
+      "module": "power/aimechax-shovel",
       "source": "src/index.ts"
     },
     "actuator_get_bus_servo_pos": {
@@ -116,6 +144,18 @@
     },
     "actuator_set_servo_angle_time": {
       "module": "power/servo-180",
+      "source": "src/index.ts"
+    },
+    "actuator_set_servo_motor_speed": {
+      "module": "power/motor-360",
+      "source": "src/index.ts"
+    },
+    "actuator_set_servo_motor_speed_arg": {
+      "module": "power/motor-360",
+      "source": "src/index.ts"
+    },
+    "actuator_set_servo_motor_stop": {
+      "module": "power/motor-360",
       "source": "src/index.ts"
     },
     "actuator_set_servo_run": {
@@ -918,6 +958,178 @@
       "module": "robots/aimech",
       "source": "src/index.ts"
     },
+    "aimechax_ble_is_connected": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_ble_wait_end": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_ble_write": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_buzzer_tone_set": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_buzzer_tone_set_arg": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_buzzer_tone_set_volume": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_close_buzzer": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_close_led": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_close_lowpower_warning": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_get_battery_level": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_get_ble_args": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_get_ble_cmd": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_get_ble_mac": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_get_euler_angle_element_value": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_get_servo_run_angle": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_gimbal_set_position": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_imu_cali": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_imu_init": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_key_is_pressed": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_motor_speed_set": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_pd_set_pd_line": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_print_number": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_print_str": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_read_ble_data": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_reset_run_angle": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_rgb_module_breath": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_rgb_module_breath_one": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_set_ble_mode": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_set_led_color": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_set_led_color_arg": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_set_motor_run_angle": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_set_motor_run_distance": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_set_motor_run_oriention_angle": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_set_motor_run_speed": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_set_motor_run_two_wheel": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_set_motor_run_two_wheel_percent": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_set_motor_stop": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_set_rotate_bias": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_set_wheel_params": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_start_run_thread": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_start_thread": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_when_key_click_thread": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
+    "aimechax_when_key_longclick_thread": {
+      "module": "robots/aimechax",
+      "source": "src/index.ts"
+    },
     "aiquadruped_ble_is_connected": {
       "module": "robots/aiquadruped",
       "source": "src/index.ts"
@@ -1332,6 +1544,50 @@
     },
     "display_aiblocksboard_matrixLed_show_str": {
       "module": "output/dot-matrix",
+      "source": "src/index.ts"
+    },
+    "display_aiblocksboard_rgb_module_breath": {
+      "module": "output/rgb-module",
+      "source": "src/index.ts"
+    },
+    "display_aiblocksboard_rgb_module_breath_one": {
+      "module": "output/rgb-module",
+      "source": "src/index.ts"
+    },
+    "display_aiblocksboard_rgb_module_close": {
+      "module": "output/rgb-module",
+      "source": "src/index.ts"
+    },
+    "display_aiblocksboard_rgb_module_color_select": {
+      "module": "output/rgb-module",
+      "source": "src/index.ts"
+    },
+    "display_aiblocksboard_rgb_module_color_set": {
+      "module": "output/rgb-module",
+      "source": "src/index.ts"
+    },
+    "display_aidoggy_clear_matrix_led": {
+      "module": "output/dot-matrix-io",
+      "source": "src/index.ts"
+    },
+    "display_aidoggy_matrix_led": {
+      "module": "output/dot-matrix-io",
+      "source": "src/index.ts"
+    },
+    "display_aidoggy_matrixLed_brightness": {
+      "module": "output/dot-matrix-io",
+      "source": "src/index.ts"
+    },
+    "display_aidoggy_matrixLed_pos_onoff": {
+      "module": "output/dot-matrix-io",
+      "source": "src/index.ts"
+    },
+    "display_aidoggy_matrixLed_show_num": {
+      "module": "output/dot-matrix-io",
+      "source": "src/index.ts"
+    },
+    "display_aidoggy_matrixLed_show_str": {
+      "module": "output/dot-matrix-io",
       "source": "src/index.ts"
     },
     "display_aimech_clear_matrix_led": {

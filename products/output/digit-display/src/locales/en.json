@@ -1,5 +1,5 @@
 {
-    "product.name": "Digit display",
-    "block.aimech_digit_show_num": "Digit display port [PORT] show number [NUM]",
-    "block.aiblocksboard_digit_show_num": "Digit display port [PORT] show number [NUM]"
+    "product.name": "Digit display module",
+    "block.aimech_digit_show_num": "Digital tube port [PORT] Display numbers [NUM]",
+    "block.aiblocksboard_digit_show_num": "Digital tube port [PORT] Display numbers [NUM]"
 }

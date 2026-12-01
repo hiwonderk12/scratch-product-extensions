@@ -125,7 +125,7 @@ export default class LinkageArmBlocks implements NativeExtension {
             },
             blocks: [
                 {
-                    subCategory: this.context.t(product.name)
+                    subCategory: this.context.t('group.arm')
                 },
                 {
                     opcode: "aimech_rod_arm_init",

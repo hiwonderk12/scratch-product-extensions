@@ -148,6 +148,11 @@
       "sourceState": "native-source"
     },
     {
+      "moduleId": "output/dot-matrix-io",
+      "metadata": "products/output/dot-matrix-io/metadata.json",
+      "sourceState": "native-source"
+    },
+    {
       "moduleId": "output/fan",
       "metadata": "products/output/fan/metadata.json",
       "sourceState": "native-source"
@@ -178,6 +183,21 @@
       "sourceState": "native-source"
     },
     {
+      "moduleId": "power/aimechax-arm",
+      "metadata": "products/power/aimechax-arm/metadata.json",
+      "sourceState": "native-source"
+    },
+    {
+      "moduleId": "power/aimechax-cannon",
+      "metadata": "products/power/aimechax-cannon/metadata.json",
+      "sourceState": "native-source"
+    },
+    {
+      "moduleId": "power/aimechax-shovel",
+      "metadata": "products/power/aimechax-shovel/metadata.json",
+      "sourceState": "native-source"
+    },
+    {
       "moduleId": "power/bus-servo",
       "metadata": "products/power/bus-servo/metadata.json",
       "sourceState": "native-source"
@@ -190,6 +210,11 @@
     {
       "moduleId": "power/long-motor",
       "metadata": "products/power/long-motor/metadata.json",
+      "sourceState": "native-source"
+    },
+    {
+      "moduleId": "power/motor-360",
+      "metadata": "products/power/motor-360/metadata.json",
       "sourceState": "native-source"
     },
     {
@@ -240,6 +265,11 @@
     {
       "moduleId": "robots/aimech",
       "metadata": "products/robots/aimech/metadata.json",
+      "sourceState": "native-source"
+    },
+    {
+      "moduleId": "robots/aimechax",
+      "metadata": "products/robots/aimechax/metadata.json",
       "sourceState": "native-source"
     },
     {

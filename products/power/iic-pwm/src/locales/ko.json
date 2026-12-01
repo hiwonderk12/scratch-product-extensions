@@ -1,6 +1,6 @@
 {
-    "product.name": "IIC-PWM 제어 모듈",
-    "block.aimecha_iicpwm_init": "IIC-PWM 모듈 IIC 포트 [PORT] 초기화하기",
-    "block.iicpwm_set_pos": "180° 서보 [NUM] 각도 [ANGLE] ° 동작 시간(ms) [TIME] 설정하기",
-    "block.iicpwm_set_speed": "모터 [NUM] 속도 [SPEED] 설정하기"
+    "product.name": "IIC-PWM 제어모듈",
+    "block.aimecha_iicpwm_init": "I2C 포트 [PORT]에서 I2C to PWM 모듈 초기화",
+    "block.iicpwm_set_pos": "180° 서보 번호 [NUM]를 각도 [ANGLE]°로 설정, 실행 시간(ms) [TIME]",
+    "block.iicpwm_set_speed": "모터 번호 [NUM] 속도 [SPEED] 설정"
 }

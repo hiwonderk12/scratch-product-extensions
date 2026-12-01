@@ -1,4 +1,4 @@
 {
     "product.name": "초음파 센서",
-    "block.get_ultrasonic_distance": "포트 [ULTRA_PORT] 초음파 센서 장애물 거리(cm)"
+    "block.get_ultrasonic_distance": "초음파 센서 포트 [ULTRA_PORT] 에서 장애물과의 거리 값"
 }

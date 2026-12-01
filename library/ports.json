@@ -199,5 +199,15 @@
   "display.fanport": [
     {"label": "6", "value": "6"},
     {"label": "8", "value": "8"}
+  ],
+  "actuator.aiblocks_iicport": [
+    {"label": "A", "value": "1"},
+    {"label": "B", "value": "2"},
+    {"label": "C", "value": "3"},
+    {"label": "D", "value": "4"}
+  ],
+  "display.aidoggy_io_port": [
+    {"label": "E", "value": "5"},
+    {"label": "F", "value": "6"}
   ]
 }

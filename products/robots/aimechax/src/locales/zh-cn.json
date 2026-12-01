@@ -73,12 +73,12 @@
     "group.8": "云台控制",
     "block.gimbal_set_position": "设置云台舵机位置(低头为300,抬头为500) [VALUE] 运行时间(ms) [DURATION]",
     "group.7": "蓝牙通信",
-    "block.set_ble_mode": "设置蓝牙为 [MODE] 模式，名称 [NAME] ",
+    "block.set_ble_mode": "设置蓝牙为 [MODE] 模式，名称 [NAME]",
     "block.ble_is_connected": "蓝牙已连接？",
     "block.get_ble_mac": "获取蓝牙mac地址",
     "block.ble_wait_end": "蓝牙接收数据包含 [VALUE] ?",
     "block.read_ble_data": "获取接收到的蓝牙数据",
     "block.get_ble_cmd": "解析蓝牙数据 [DATA] ,获取命令",
-    "block.get_ble_args": "解析蓝牙数据 [DATA] ,获取参数 [NUM] ",
+    "block.get_ble_args": "解析蓝牙数据 [DATA] ,获取参数 [NUM]",
     "block.ble_write": "蓝牙发送数据 [DATA]"
 }

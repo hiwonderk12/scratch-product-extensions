@@ -1,9 +1,9 @@
 {
-    "product.name": "AI 메카 링크 로봇 팔",
+    "product.name": "AI 기계 연결 팔",
     "group.arm": "링크 로봇 팔",
-    "block.aimech_rod_arm_init": "링크 로봇 팔 초기화하기",
-    "block.aimech_rod_reach_detect": "Y [VALUE1] mm, Z [VALUE2] mm 좌표에 도달할 수 있는지 확인하기",
-    "block.aimech_rod_arm_move": "로봇 팔을 Y축(앞뒤) [VALUE1] mm, Z축(위아래) [VALUE2] mm로 이동하기, 동작 시간 [VALUE3] ms [VALUE4]",
-    "menu.delay_select.0": "기다리지 않기",
-    "menu.delay_select.1": "기다리기"
+    "block.aimech_rod_arm_init": "링크 로봇 팔 초기화",
+    "block.aimech_rod_reach_detect": "좌표 Y [VALUE1] mm, Z [VALUE2] mm에 도달 가능한지 감지",
+    "block.aimech_rod_arm_move": "로봇 팔 제어: Y축 (전후 방향) [VALUE1] mm, Z축 (상하 방향) [VALUE2] mm, 운동 시간 [VALUE3] ms, [VALUE4] 대기",
+    "menu.delay_select.0": "지연 없음",
+    "menu.delay_select.1": "지연"
 }

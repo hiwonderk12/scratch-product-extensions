@@ -1,4 +1,4 @@
-import type {ExtensionContext, ExtensionInfo, NativeExtension} from '../../../../tools/sdk';
+import type {ExtensionContext, ExtensionInfo, NativeExtension, PythonTemplate} from '../../../../tools/sdk';
 
 // 模块积木、菜单、集中四语文案和 Python 规则只在本文件维护。
 import locale0 from './locales/zh-cn.json';
@@ -24,6 +24,15 @@ export const product = {
 } as const;
 
 const PORT_MENUS: Record<string, {acceptReporters: boolean; items: Array<{text: string; value: string}>}> = {
+    aiblocks_iicport: {
+        acceptReporters: false,
+        items: [
+            {text: 'A', value: '1'},
+            {text: 'B', value: '2'},
+            {text: 'C', value: '3'},
+            {text: 'D', value: '4'}
+        ]
+    },
     aidoggy_iicport: {
         acceptReporters: false,
         items: [
@@ -50,8 +59,9 @@ const PORT_MENUS: Record<string, {acceptReporters: boolean; items: Array<{text: 
 export default class RgbModuleBlocks implements NativeExtension {
     constructor (private readonly context: ExtensionContext) {}
 
-    // 根据主控适配选择 IIC 端口菜单，拒绝未登记适配。
+    // 根据主控适配选择 IIC 端口菜单与驱动分支，拒绝未登记适配。
     private portMenu (): string {
+        if (this.context.variant === 'hiwonder-iic') return 'aiblocks_iicport';
         if (this.context.variant === 'hiwonder-dev-port-aidoggy') return 'aidoggy_iicport';
         if (this.context.variant === 'wonderlab') return 'aimech_iicport';
         throw new Error('output/rgb-module: 未支持的主控适配 ' + this.context.variant);
@@ -59,6 +69,86 @@ export default class RgbModuleBlocks implements NativeExtension {
 
     getInfo (): ExtensionInfo {
         const portMenu = this.portMenu();
+        const usesIic = this.context.variant === 'hiwonder-iic';
+        const rgbIcon = this.context.asset('assets/rgb.svg');
+        const makeIicBlocks = (): ExtensionInfo['blocks'] => [
+            {
+                opcode: "aiblocksboard_rgb_module_color_set",
+                blockType: "command",
+                text: this.context.t('block.aimech_rgb_module_color_set'),
+                blockIconURI: rgbIcon,
+                arguments: {
+                    PORT: {
+                        type: "string",
+                        defaultValue: this.context.defaultPort('aiblocksboard_rgb_module_color_set', 'PORT'),
+                        menu: portMenu,
+                        literal: true
+                    },
+                    RED: {type: "slider255", defaultValue: 255},
+                    GREEN: {type: "slider255", defaultValue: 0},
+                    BLUE: {type: "slider255", defaultValue: 0}
+                }
+            },
+            {
+                opcode: "aiblocksboard_rgb_module_color_select",
+                blockType: "command",
+                text: this.context.t('block.aimech_rgb_module_color_select'),
+                blockIconURI: rgbIcon,
+                arguments: {
+                    PORT: {
+                        type: "string",
+                        defaultValue: this.context.defaultPort('aiblocksboard_rgb_module_color_select', 'PORT'),
+                        menu: portMenu,
+                        literal: true
+                    },
+                    COLOR: {type: "square_color", defaultValue: "#ff0000"}
+                }
+            },
+            {
+                opcode: "aiblocksboard_rgb_module_breath_one",
+                blockType: "command",
+                text: this.context.t('block.aimech_rgb_module_breath_one'),
+                blockIconURI: rgbIcon,
+                arguments: {
+                    PORT: {
+                        type: "string",
+                        defaultValue: this.context.defaultPort('aiblocksboard_rgb_module_breath_one', 'PORT'),
+                        menu: portMenu,
+                        literal: true
+                    },
+                    COLOR: {type: "string", defaultValue: "0", menu: "light_colors", literal: true},
+                    CYCLE: {type: "number", defaultValue: 1}
+                }
+            },
+            {
+                opcode: "aiblocksboard_rgb_module_breath",
+                blockType: "command",
+                text: this.context.t('block.aimech_rgb_module_breath'),
+                blockIconURI: rgbIcon,
+                arguments: {
+                    PORT: {
+                        type: "string",
+                        defaultValue: this.context.defaultPort('aiblocksboard_rgb_module_breath', 'PORT'),
+                        menu: portMenu,
+                        literal: true
+                    }
+                }
+            },
+            {
+                opcode: "aiblocksboard_rgb_module_close",
+                blockType: "command",
+                text: this.context.t('block.aimech_rgb_module_close'),
+                blockIconURI: rgbIcon,
+                arguments: {
+                    PORT: {
+                        type: "string",
+                        defaultValue: this.context.defaultPort('aiblocksboard_rgb_module_close', 'PORT'),
+                        menu: portMenu,
+                        literal: true
+                    }
+                }
+            }
+        ];
         return {
             id: "display",
             name: this.context.t(product.name),
@@ -101,7 +191,7 @@ export default class RgbModuleBlocks implements NativeExtension {
                     acceptReporters: false
                 }
             },
-            blocks: [
+            blocks: usesIic ? [{subCategory: this.context.t(product.name)}, ...makeIicBlocks()] : [
                 {
                     subCategory: this.context.t(product.name)
                 },
@@ -206,8 +296,42 @@ export default class RgbModuleBlocks implements NativeExtension {
     }
 
     // 仅使用积木时收集初始化；对象名、端口字面值及生成接口保持旧工程语义。
-    getPython () {
+    getPython (): Record<string, PythonTemplate> {
         this.portMenu();
+        if (this.context.variant === 'hiwonder-iic') {
+            const imports = ["import Hiwonder_IIC"];
+            const variables = [
+                "iic = Hiwonder_IIC.IIC()",
+                "rgbModule_{PORT} = Hiwonder_IIC.DEV_RGB(iic,{PORT})"
+            ];
+            return {
+                aiblocksboard_rgb_module_color_set: {
+                    template: "rgbModule_{PORT}.set_rgb({RED},{GREEN},{BLUE})",
+                    imports,
+                    variables
+                },
+                aiblocksboard_rgb_module_color_select: {
+                    template: "rgbModule_{PORT}.set_rgb({COLOR.rgb})",
+                    imports,
+                    variables
+                },
+                aiblocksboard_rgb_module_breath_one: {
+                    template: "rgbModule_{PORT}.set_Breathing({COLOR},{CYCLE})",
+                    imports,
+                    variables
+                },
+                aiblocksboard_rgb_module_breath: {
+                    template: "rgbModule_{PORT}.setRGBBreathingValue(5,10,15,40)",
+                    imports,
+                    variables
+                },
+                aiblocksboard_rgb_module_close: {
+                    template: "rgbModule_{PORT}.set_rgb(0, 0, 0)",
+                    imports,
+                    variables
+                }
+            };
+        }
         return {
             aimech_rgb_module_color_set: {
                 template: "rgbModule_{PORT}.set_rgb({RED},{GREEN},{BLUE})",

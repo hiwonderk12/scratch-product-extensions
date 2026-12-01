@@ -1,5 +1,5 @@
 {
-    "product.name": "長電機",
+    "product.name": "長馬達",
     "group.1": "電機模式",
     "block.long_motor_set_speed": "設置電機 [MOTOR] 以 [SPEED]% 的速度 [ORIENTION] 啟動",
     "block.long_motor_set_control": "設置電機 [MOTOR] 以 [SPEED] % 的速度 [ORIENTION] 運行 [VALUE] [RUNMODE] [DELAY]",
@@ -19,8 +19,8 @@
     "block.long_motor_set_car_rotate_bias": "設置轉彎偏差係數 [VALUE] 範圍0.5~1.5",
     "menu.oriention.0": "順時針",
     "menu.oriention.1": "逆時針",
-    "menu.delay.0": "自動等待",
-    "menu.delay.1": "不等待",
+    "menu.delay.0": "自動延遲",
+    "menu.delay.1": "不延時",
     "menu.oriention_all2.0": "前進",
     "menu.oriention_all2.1": "後退",
     "menu.oriention5.0": "順時針",
@@ -31,8 +31,8 @@
     "menu.runmode2.0": "公分",
     "menu.runmode2.1": "圈",
     "menu.runmode2.2": "秒",
-    "menu.turn.0": "左轉",
-    "menu.turn.1": "右轉",
-    "menu.movemode.0": "模式一",
-    "menu.movemode.1": "模式二"
+    "menu.turn.0": "原地左轉",
+    "menu.turn.1": "原地右轉",
+    "menu.movemode.0": "模式1",
+    "menu.movemode.1": "模式2"
 }

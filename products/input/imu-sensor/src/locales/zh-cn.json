@@ -6,5 +6,5 @@
     "block.aimech_imu_init": "初始化IMU传感器IIC接口 [PORT]",
     "block.get_euler_angle_element_value": "获取欧拉角 [VALUE]",
     "block.get_euler_angle": "获取欧拉角",
-    "block.get_euler_angle_element": "[VALUE]"
+    "block.get_euler_angle_element": " [VALUE] "
 }
