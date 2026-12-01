@@ -1,0 +1,13 @@
+{
+  "id": "aimechax-arm",
+  "legacySources": [],
+  "icon": "assets/cards/aimechax-arm.png",
+  "format": "hiwonder-native-extension",
+  "formatVersion": 1,
+  "apiVersion": 1,
+  "mode": "python",
+  "version": "0.0.1",
+  "namespace": "actuator",
+  "source": "src/index.ts",
+  "entry": "index.cjs"
+}

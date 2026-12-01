@@ -1,0 +1,14 @@
+{
+    "product.name": "Dot matrix module (IO)",
+    "group.dot_io": "Dot matrix screen (IO)",
+    "block.aidoggy_matrixLed_brightness": "Set port [PORT] [BRIGHT] (1-8)",
+    "block.aidoggy_matrixLed_show_num": "Port [PORT] show number：[DATA]",
+    "block.aidoggy_matrixLed_show_str": "Port [PORT] position x: [XPOS] y: [YPOS] show string: [STR] show [SCROLL]",
+    "block.aidoggy_matrixLed_pos_onoff": "Port [PORT] position x: [XPOS] y: [YPOS] [LEDSTATUS]",
+    "block.aidoggy_matrix_led": "Port [PORT] draw: [MATRIX]",
+    "block.aidoggy_clear_matrix_led": "port [PORT] Clear display",
+    "menu.scroll.no": "No scrolling",
+    "menu.scroll.yes": "scroll",
+    "menu.ledstatus.on": "Light on",
+    "menu.ledstatus.off": "Light off"
+}

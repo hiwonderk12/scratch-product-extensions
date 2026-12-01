@@ -1,0 +1,5 @@
+{
+    "product.name": "AiMecha X 鏟子",
+    "block.aimechax_shovel_lift": "設置鏟子升降舵機位置(最低為300,最高為800) [VALUE] 運行時間(ms) [DURATION]",
+    "block.aimechax_shovel_hook": "設置鏟子勾放舵機位置(勾起為350,放下為600) [VALUE] 運行時間(ms) [DURATION]"
+}

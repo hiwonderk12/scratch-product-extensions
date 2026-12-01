@@ -1,0 +1,5 @@
+{
+    "product.name": "AiMecha X shovel",
+    "block.aimechax_shovel_lift": "Set shovel lift servo position (300 lowest, 800 highest) [VALUE] duration (ms) [DURATION]",
+    "block.aimechax_shovel_hook": "Set shovel hook servo position (350 raised, 600 lowered) [VALUE] duration (ms) [DURATION]"
+}

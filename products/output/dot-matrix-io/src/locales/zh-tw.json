@@ -1,0 +1,14 @@
+{
+    "product.name": "點陣屏(IO接口)",
+    "group.dot_io": "點陣螢幕（IO）",
+    "block.aidoggy_matrixLed_brightness": "設定點陣屏接口 [PORT] 亮度 [BRIGHT] (1-8)",
+    "block.aidoggy_matrixLed_show_num": "點陣屏接口 [PORT] 顯示數位：[DATA]",
+    "block.aidoggy_matrixLed_show_str": "點陣屏接口 [PORT] 位置 x: [XPOS] y: [YPOS] 顯示文字 [STR] [SCROLL] 顯示",
+    "block.aidoggy_matrixLed_pos_onoff": "點陣屏接口 [PORT] 位置 x: [XPOS] y: [YPOS] [LEDSTATUS]",
+    "block.aidoggy_matrix_led": "點陣屏接口 [PORT] 繪畫: [MATRIX]",
+    "block.aidoggy_clear_matrix_led": "介面 [PORT] 清空顯示",
+    "menu.scroll.no": "不滾動",
+    "menu.scroll.yes": "捲動",
+    "menu.ledstatus.on": "點亮",
+    "menu.ledstatus.off": "關閉"
+}

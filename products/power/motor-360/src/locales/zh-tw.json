@@ -1,0 +1,9 @@
+{
+    "product.name": "360°馬達",
+    "group.motor": "360°積木電機",
+    "block.set_servo_motor_speed": "設定馬達 [SERVO] 以 [SPEED] %速度 [ORIENTION]",
+    "block.set_servo_motor_speed_arg": "設定馬達 [SERVO] 速度 [SPEED] %",
+    "block.set_servo_motor_stop": "停止馬達 [SERVO] 轉動",
+    "menu.oriention3.0": "正轉",
+    "menu.oriention3.1": "反轉"
+}

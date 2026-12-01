@@ -1,0 +1,5 @@
+{
+    "product.name": "AiMecha X 삽",
+    "block.aimechax_shovel_lift": "삽 승강 서보 위치 (최저 300, 최고 800) [VALUE] 설정 시간 (ms) [DURATION]",
+    "block.aimechax_shovel_hook": "삽 걸이 서보 위치 (올림 350, 내림 600) [VALUE] 설정 시간 (ms) [DURATION]"
+}

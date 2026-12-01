@@ -1,0 +1,7 @@
+{
+    "product.name": "AiMecha X 포탑",
+    "block.aimechax_cannon_lift": "포탑 승강 서보 위치 (최저 500, 최고 1000) [VALUE] 설정 시간 (ms) [DURATION]",
+    "block.aimechax_cannon_fire": "포탑 [ACTION]",
+    "menu.fire": "발사",
+    "menu.stop_fire": "발사 중지"
+}

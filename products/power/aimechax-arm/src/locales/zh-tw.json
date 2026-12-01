@@ -1,0 +1,5 @@
+{
+    "product.name": "AiMecha X 機械臂",
+    "block.aimechax_arm_lift": "設置機械臂升降舵機位置(最低為300,最高為800) [VALUE] 運行時間(ms) [DURATION]",
+    "block.aimechax_arm_claw": "設置機械爪舵機位置(閉合為500,張開為1000) [VALUE] 運行時間(ms) [DURATION]"
+}

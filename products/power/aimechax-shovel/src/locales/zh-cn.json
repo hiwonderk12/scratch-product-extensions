@@ -1,0 +1,5 @@
+{
+    "product.name": "AiMecha X 铲子",
+    "block.aimechax_shovel_lift": "设置铲子升降舵机位置(最低为300,最高为800) [VALUE] 运行时间(ms) [DURATION]",
+    "block.aimechax_shovel_hook": "设置铲子勾放舵机位置(勾起为350,放下为600) [VALUE] 运行时间(ms) [DURATION]"
+}

@@ -1,0 +1,5 @@
+{
+    "product.name": "AiMecha X robotic arm",
+    "block.aimechax_arm_lift": "Set arm lift servo position (300 lowest, 800 highest) [VALUE] duration (ms) [DURATION]",
+    "block.aimechax_arm_claw": "Set gripper servo position (500 closed, 1000 open) [VALUE] duration (ms) [DURATION]"
+}

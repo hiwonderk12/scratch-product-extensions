@@ -1,0 +1,14 @@
+{
+  "id": "aimechax",
+  "legacySources": [],
+  "icon": "assets/cards/aimechax.png",
+  "format": "hiwonder-native-extension",
+  "formatVersion": 1,
+  "apiVersion": 1,
+  "mode": "python",
+  "version": "0.0.1",
+  "namespace": "aimechax",
+  "kind": "robot",
+  "source": "src/index.ts",
+  "entry": "index.cjs"
+}

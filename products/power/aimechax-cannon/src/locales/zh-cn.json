@@ -1,0 +1,7 @@
+{
+    "product.name": "AiMecha X 炮台",
+    "block.aimechax_cannon_lift": "设置炮台升降舵机位置(最低为500,最高为1000) [VALUE] 运行时间(ms) [DURATION]",
+    "block.aimechax_cannon_fire": "[ACTION] 炮台",
+    "menu.fire": "发射",
+    "menu.stop_fire": "停止发射"
+}

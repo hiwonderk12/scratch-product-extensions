@@ -1,0 +1,7 @@
+{
+    "product.name": "AiMecha X turret",
+    "block.aimechax_cannon_lift": "Set turret lift servo position (500 lowest, 1000 highest) [VALUE] duration (ms) [DURATION]",
+    "block.aimechax_cannon_fire": "[ACTION] turret",
+    "menu.fire": "Fire",
+    "menu.stop_fire": "Stop firing"
+}

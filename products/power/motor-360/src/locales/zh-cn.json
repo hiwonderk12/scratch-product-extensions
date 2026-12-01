@@ -1,0 +1,9 @@
+{
+    "product.name": "360°积木电机",
+    "group.motor": "360°积木电机",
+    "block.set_servo_motor_speed": "设置电机 [SERVO] 以 [SPEED] %速度 [ORIENTION]",
+    "block.set_servo_motor_speed_arg": "设置电机 [SERVO] 速度 [SPEED] %",
+    "block.set_servo_motor_stop": "停止电机 [SERVO] 转动",
+    "menu.oriention3.0": "正转",
+    "menu.oriention3.1": "反转"
+}

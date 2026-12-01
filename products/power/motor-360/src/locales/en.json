@@ -1,0 +1,9 @@
+{
+    "product.name": "360° Motor",
+    "group.motor": "360° building block motor",
+    "block.set_servo_motor_speed": "Set motor [SERVO] to speed [SPEED] % [ORIENTION]",
+    "block.set_servo_motor_speed_arg": "Set motor [SERVO] speed [SPEED] %",
+    "block.set_servo_motor_stop": "Stop motor [SERVO] from rotating",
+    "menu.oriention3.0": "Forward rotation",
+    "menu.oriention3.1": "reverse"
+}

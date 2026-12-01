@@ -1,0 +1,5 @@
+{
+    "product.name": "AiMecha X 로봇 팔",
+    "block.aimechax_arm_lift": "로봇 팔 승강 서보 위치 (최저 300, 최고 800) [VALUE] 설정 시간 (ms) [DURATION]",
+    "block.aimechax_arm_claw": "그리퍼 서보 위치 (닫힘 500, 열림 1000) [VALUE] 설정 시간 (ms) [DURATION]"
+}

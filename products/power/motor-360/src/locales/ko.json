@@ -1,0 +1,9 @@
+{
+    "product.name": "360° 모터",
+    "group.motor": "360° 빌딩 블록 모터",
+    "block.set_servo_motor_speed": "모터 [SERVO]을 [SPEED] % 속도 [ORIENTION]로 설정",
+    "block.set_servo_motor_speed_arg": "모터 [SERVO] 속도 [SPEED] % 설정",
+    "block.set_servo_motor_stop": "모터 [SERVO] 회전을 중지합니다.",
+    "menu.oriention3.0": "정회전",
+    "menu.oriention3.1": "뒤집다"
+}

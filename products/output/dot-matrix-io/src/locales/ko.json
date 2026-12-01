@@ -1,0 +1,14 @@
+{
+    "product.name": "도트 매트릭스 화면 (IO)",
+    "group.dot_io": "도트 매트릭스 화면 (IO)",
+    "block.aidoggy_matrixLed_brightness": "포트 [PORT] [BRIGHT] 설정(1-8)",
+    "block.aidoggy_matrixLed_show_num": "포트 [PORT] 표시 번호：[DATA]",
+    "block.aidoggy_matrixLed_show_str": "포트 [PORT] 위치 x: [XPOS] y: [YPOS] 표시 문자열: [STR] 표시 [SCROLL]",
+    "block.aidoggy_matrixLed_pos_onoff": "포트 [PORT] 위치 x: [XPOS] y: [YPOS] [LEDSTATUS]",
+    "block.aidoggy_matrix_led": "포트 [PORT] 그리기: [MATRIX]",
+    "block.aidoggy_clear_matrix_led": "인터페이스 [PORT] 디스플레이 지우기",
+    "menu.scroll.no": "스크롤 없음",
+    "menu.scroll.yes": "스크롤",
+    "menu.ledstatus.on": "불 켜짐",
+    "menu.ledstatus.off": "소등"
+}
