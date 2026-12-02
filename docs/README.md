@@ -28,6 +28,8 @@
 
 [官方 Release、版本索引与原生下载](native-catalog.md)：各版本 ZIP 放入对应 Release，一个 JSON 记录历史与下载地址；从既有 ZIP 生成索引，明确启用测试渠道，不自动升级作品或切正式源。
 
+[发版打包、校验与 Release 运维](release-operations.md)：`main` 分支批量打包、伴随校验和、草稿 Release 上传顺序、远端直链审计及不可变规则。
+
 [初始 0.0.1 正式库基线](releases/wonderlab-library-v0.0.1.md)：分层目录、Release 单包资产、上传顺序及升级边界。
 
 ## 产品维护示例

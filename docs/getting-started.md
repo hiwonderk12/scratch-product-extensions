@@ -6,16 +6,16 @@
 
 ## 开始前
 
-需要 TypeScript 基础、Node.js 20+ 和 npm。从公开仓库 `hiwonderk12/scratch-product-extensions` 的 **wonderlab** 分支取得源码，进入同时包含 package.json、package-lock.json、tools、docs 的仓库根目录。
+需要 TypeScript 基础、Node.js 20+ 和 npm。从公开仓库 `hiwonderk12/scratch-product-extensions` 的 **main** 分支取得源码，进入同时包含 package.json、package-lock.json、tools、docs 的仓库根目录。
 
 ~~~sh
-git clone --branch wonderlab --single-branch https://github.com/hiwonderk12/scratch-product-extensions.git
+git clone --branch main --single-branch https://github.com/hiwonderk12/scratch-product-extensions.git
 cd scratch-product-extensions
 git rev-parse HEAD
 npm ci
 ~~~
 
-不使用 Git 时，在网页选择 wonderlab 分支，Code → Download ZIP，解压后进入内层仓库目录。Windows 可在该目录的资源管理器地址栏输入 powershell 打开终端。不要直接导入 GitHub 源码 ZIP。
+不使用 Git 时，在网页选择 main 分支，Code → Download ZIP，解压后进入内层仓库目录。Windows 可在该目录的资源管理器地址栏输入 powershell 打开终端。不要直接导入 GitHub 源码 ZIP。
 
 本页、SDK、工具和示例须来自同一修订。确认 `node tools/cli/index.mjs --help` 列出“check 作者目录 / pack 作者目录”；旧工具没有此能力，不能用旧配套打包流程冒充单包。当前为开发预览，最低正式软件发行版本尚未确认，旧版软件不支持此安装格式。
 

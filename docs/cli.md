@@ -27,6 +27,19 @@ node tools/cli/index.mjs pack ./docs/examples/handwritten-text --output ./dist/h
 追加新发行：`release add --archive 新ZIP --tag TAG --output 新产品提案JSON [--baseline-archive 已审阅参考ZIP] [--status candidate|published]`。
 检查新 ZIP 并原样保留已登记旧历史，默认输出候选提案，不直接改产品源或根。复用已登记库版本时必须给一份身份与资产名匹配的已审阅参考 ZIP，并比较完整快照；全新库版本可省略。不允许同版覆盖、现有输出覆盖或目录联接。参考来源仍由维护者确认；候选提案不能覆盖已激活正式产品历史。
 
+批量准备发版资产：`release prepare --tag TAG [--all|--changed|--modules id1,id2] [--output-dir DIR] [--dry-run] [--allow-empty] [--json]`。
+按当前作者源码与产品 `catalog.json` 差异（默认 `--changed`，仅编译新增或升级版本；`--all` 全量重建；`--modules` 指定逗号分隔的 `分类/模块` 列表），先在内存中全量编译并校验 10 MiB 上限，再一次性写入单个模块 ZIP 以及伴随完整性文件 `SHA256SUMS.txt` 与 `release-manifest.json`（默认输出到 `dist/release-assets/<TAG>/`，拒绝覆盖已存在目录）。`--dry-run` 仅预览差异计划，不写文件；`--allow-empty` 允许无可发布变更时返回空清单；`--json` 输出结构化报告。该命令不修改 `catalog.json`，也不上传或发布；根与产品 `catalog.json` 为保持软件端兼容不写入 `sha256` 或 `productIcons` 字段，完整性清单作为 Release 伴随文件存放于 ZIP 同级目录。
+
+发行目录与资产审计：`release audit [--tag TAG] [--assets-dir DIR] [--check-remote] [--verify-checksums] [--require-aligned] [--strict-order] [--json]`。
+离线校验根与所有产品 `catalog.json` 的协议、版本递增序及作者源码对齐状态；传入 `--assets-dir` 时核对本地待上传目录（支持 `<DIR>/<TAG>/<asset>` 或搭配 `--tag` 的平铺 `<DIR>/<asset>`）中 ZIP 结构、快照及伴随 `SHA256SUMS.txt`、`release-manifest.json` 的一致性；传入 `--check-remote` 时以匿名请求验证 Release 直链可达性，配合 `--verify-checksums`（须与 `--check-remote` 同用）拉取远端 `SHA256SUMS.txt` 并逐包核对 SHA-256；`--require-aligned` 将源码未登记/未发版/库版本未对齐升级为错误；`--strict-order` 将非严格递增的版本序列视为错误；`--json` 输出结构化审计结果。完整发版流水线见[发版打包、校验与 Release 运维](release-operations.md)。
+
+```sh
+node tools/cli/index.mjs release prepare --tag wonderlab-library-v0.0.4 --changed --dry-run
+node tools/cli/index.mjs release prepare --tag wonderlab-library-v0.0.4 --changed
+node tools/cli/index.mjs release audit --assets-dir dist/release-assets/wonderlab-library-v0.0.4 --tag wonderlab-library-v0.0.4 --require-aligned
+node tools/cli/index.mjs release audit --check-remote --verify-checksums --tag wonderlab-library-v0.0.4
+```
+
 官方多 Release 历史汇总：`catalog --releases ./products --input ./dist/release-assets --output ./dist/catalog-candidate.json --status candidate`。
 读取产品 `catalog.json`，要求所有纳入输出的历史 ZIP 存在并校验完整快照，再生成兼容平铺索引，详见[官方发行与索引](native-catalog.md#按产品维护-catalogjson)。它是全量归档校验，不等同于纯根生成或单新 ZIP 追加；所有命令都不自动上传、覆盖正式源或证明线上可用性。
 
@@ -41,6 +54,9 @@ node tools/cli/index.mjs pack ./docs/examples/handwritten-text --output ./dist/h
 | `check [分类/id]` | 不带模块检查结构/支持关系/索引；指定模块则标准 TS 编译并检查集中 i18n/资源 |
 | `check --write-indexes` | 显式重建源码目录和完整旧类型索引，不修改支持范围 |
 | `pack <分类/id>` / `catalog ...` | 原生包打包 / 从既有ZIP生成候选目录，见[原生API](native-api.md)和[目录手册](native-catalog.md) |
+| `release add ...` | 校验单个新 ZIP 并生成产品历史追加提案，不直接改写正式产品目录 |
+| `release prepare ...` | 批量编译待发版 ZIP 及伴随 `SHA256SUMS.txt`、`release-manifest.json`（不改写 `catalog.json`） |
+| `release audit ...` | 校验目录一致性、源码对齐、本地归档清单及远端 Release 匿名直链与 SHA-256 |
 | `support add <主控> <分类/id> --spec 文件 [--dry-run]` | 显式增加该主控的一个模块支持项，更新给定库配置/主控包版本，不改共享支持集 |
 | `pack-set <主控> <分类/id>... --output 新目录 [--dry-run]` | 标准编译指定主控及模块，输出同快照 ZIP 和交付清单 |
 

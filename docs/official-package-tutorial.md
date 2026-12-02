@@ -8,18 +8,18 @@
 ## 开始前：取得配套源码并找到根目录
 
 需要会编辑 TypeScript、Node.js 20+ 和随 Node 提供的 npm，不需要硬件或软件主仓。
-从公开仓库 <https://github.com/hiwonderk12/scratch-product-extensions> 取得 **wonderlab** 分支，勿选其他产品分支。
+从公开仓库 <https://github.com/hiwonderk12/scratch-product-extensions> 取得 **main** 分支，勿选其他产品分支。
 
 - 使用 Git：在自己的开发目录运行下列命令，再进入下载的目录。
 
 ~~~sh
-git clone --branch wonderlab --single-branch https://github.com/hiwonderk12/scratch-product-extensions.git
+git clone --branch main --single-branch https://github.com/hiwonderk12/scratch-product-extensions.git
 cd scratch-product-extensions
 git branch --show-current
 git rev-parse HEAD
 ~~~
 
-- 不使用 Git：在仓库网页选择 wonderlab 分支，点 Code → Download ZIP，解压后进入内层仓库目录。不要在 ZIP 内直接编辑，也不要停在多包一层的解压目录。
+- 不使用 Git：在仓库网页选择 main 分支，点 Code → Download ZIP，解压后进入内层仓库目录。不要在 ZIP 内直接编辑，也不要停在多包一层的解压目录。
 - 使用提供者给出的配套源码：核对其来源分支和提交号；若没有 Git 信息，保留提供者的版本说明。不能只看 package.json 的 version 判断工具修订。
 
 本页、示例与工具必须来自同一份源码。若远端或旧副本没有 `docs/examples/minimal-text/src/index.ts`，先向提供者索取包含本教程的配套修订；不要把新教程混配旧工具，也不假定未发布内容已在 GitHub 可下载。
@@ -35,7 +35,7 @@ node --version
 npm --version
 ~~~
 
-**成功标志**：三个 Test-Path 均为 True，Node 主版本至少为 20；Git 下载时分支为 wonderlab，完整提交号与提供者指定修订一致。
+**成功标志**：三个 Test-Path 均为 True，Node 主版本至少为 20；Git 下载时分支为 main，完整提交号与提供者指定修订一致。
 出现 False 先检查工作目录和源码版本；找不到 node/npm 则先完成 Node 安装，不要在其他项目目录安装本库依赖。
 
 ## 准备依赖
