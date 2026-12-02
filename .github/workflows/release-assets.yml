@@ -1,0 +1,114 @@
+name: Prepare or Audit Release Assets
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (e.g. wonderlab-library-v0.0.4)
+        required: true
+        type: string
+      scope:
+        description: Packaging scope for prepare/draft modes
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - changed
+      mode:
+        description: Action mode
+        required: true
+        default: prepare-only
+        type: choice
+        options:
+          - prepare-only
+          - draft-release
+          - verify-remote
+      verify_checksums:
+        description: When mode is verify-remote, also verify SHA256SUMS.txt
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  release-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate repository and tests
+        run: |
+          npm run check
+          npm test
+
+      - name: Batch prepare release ZIPs and checksum manifests
+        if: inputs.mode != 'verify-remote'
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+          PREPARE_SCOPE: ${{ inputs.scope }}
+        run: |
+          node tools/cli/index.mjs release prepare --tag "$RELEASE_TAG" "--$PREPARE_SCOPE"
+          (
+            cd "dist/release-assets/$RELEASE_TAG"
+            sha256sum -c SHA256SUMS.txt
+          )
+          if grep -Fqs "\"tag\": \"$RELEASE_TAG\"" products/*/*/catalog.json; then
+            node tools/cli/index.mjs release audit --tag "$RELEASE_TAG" --assets-dir "dist/release-assets/$RELEASE_TAG"
+          else
+            node tools/cli/index.mjs release audit
+          fi
+
+      - name: Upload prepared assets artifact
+        if: inputs.mode != 'verify-remote'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.tag }}-assets
+          path: dist/release-assets/${{ inputs.tag }}
+          if-no-files-found: error
+
+      - name: Create or update Draft Release (never auto-publish)
+        if: inputs.mode == 'draft-release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          ASSET_DIR="dist/release-assets/$RELEASE_TAG"
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            IS_DRAFT="$(gh release view "$RELEASE_TAG" --json isDraft -q .isDraft)"
+            if [ "$IS_DRAFT" != "true" ]; then
+              echo "::error::Release $RELEASE_TAG is already published; draft-release mode refuses modifying published releases."
+              exit 1
+            fi
+            gh release upload "$RELEASE_TAG" "$ASSET_DIR"/*.zip "$ASSET_DIR/SHA256SUMS.txt" "$ASSET_DIR/release-manifest.json" --clobber
+          else
+            gh release create "$RELEASE_TAG" "$ASSET_DIR"/*.zip "$ASSET_DIR/SHA256SUMS.txt" "$ASSET_DIR/release-manifest.json" \
+              --draft --target main --title "$RELEASE_TAG" \
+              --notes-file "$ASSET_DIR/SHA256SUMS.txt"
+          fi
+
+      - name: Verify anonymous remote Release reachability
+        if: inputs.mode == 'verify-remote'
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+          VERIFY_CHECKSUMS: ${{ inputs.verify_checksums }}
+        run: |
+          ARGS=(release audit --check-remote --tag "$RELEASE_TAG")
+          if [ "$VERIFY_CHECKSUMS" = "true" ]; then
+            ARGS+=(--verify-checksums)
+          fi
+          node tools/cli/index.mjs "${ARGS[@]}"

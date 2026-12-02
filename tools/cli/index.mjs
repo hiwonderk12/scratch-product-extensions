@@ -21,6 +21,8 @@ if (!command || ['--help', '-h', 'help'].includes(command)) {
         '  catalog --products products目录 --output 新根JSON [--status candidate|published] [--layout products|flat]\n' +
         '  catalog --split 已校验平铺索引JSON --output-dir 新预览目录（不修改正式索引）\n' +
         '  release add --archive 新ZIP --tag TAG --output 新产品提案JSON [--baseline-archive 已审阅参考ZIP] [--status candidate|published]\n' +
+        '  release prepare --tag TAG [--all|--changed|--modules id1,id2] [--output-dir DIR] [--dry-run] [--allow-empty]\n' +
+        '  release audit [--tag TAG] [--assets-dir DIR] [--check-remote] [--verify-checksums] [--require-aligned] [--strict-order] [--json]\n' +
         '新增命令的规格与限制见 docs/cli.md；test/preview/build 尚未提供独立命令。');
 } else if (['support', 'pack-set'].includes(command)) {
     const {planSupportCommand, planPackageSet} = await import('./package-set.mjs');
@@ -106,6 +108,113 @@ if (!command || ['--help', '-h', 'help'].includes(command)) {
         outputFile: path.resolve(flags.get('--output')), profile: library.profile, status: flags.get('--status') || 'candidate'}, JSZip);
     console.log(`${proposal.status}产品历史追加提案已生成：${proposal.moduleId}；原历史未改、未上传或发布。`);
     console.log('参考ZIP来源由维护者审阅；候选提案不得直接覆盖正式产品目录，先上传资产再审阅正式状态。');
+} else if (command === 'release' && moduleId === 'prepare') {
+    let tag;
+    let outputDirectory;
+    let scope;
+    let modules = null;
+    let dryRun = false;
+    let allowEmpty = false;
+    let asJson = false;
+    for (let index = 0; index < extra.length; index++) {
+        const flag = extra[index];
+        if (flag === '--tag' || flag === '--output-dir' || flag === '--modules') {
+            const value = extra[++index];
+            if (!value || value.startsWith('--')) throw new Error(`release prepare 参数 ${flag} 缺少取值`);
+            if (flag === '--tag') tag = value;
+            else if (flag === '--output-dir') outputDirectory = value;
+            else modules = value.split(',').map(item => item.trim()).filter(Boolean);
+        } else if (flag === '--all') {
+            if (scope && scope !== 'all') throw new Error('--all 与 --changed 不能同时使用');
+            scope = 'all';
+        } else if (flag === '--changed') {
+            if (scope && scope !== 'changed') throw new Error('--all 与 --changed 不能同时使用');
+            scope = 'changed';
+        } else if (flag === '--dry-run') dryRun = true;
+        else if (flag === '--allow-empty') allowEmpty = true;
+        else if (flag === '--json') asJson = true;
+        else throw new Error(`release prepare 未知参数：${flag}`);
+    }
+    if (!tag) throw new Error('用法：release prepare --tag TAG [--all|--changed|--modules id1,id2] [--output-dir DIR] [--dry-run] [--allow-empty]');
+    if (modules && scope) throw new Error('--modules 不能与 --all / --changed 混用');
+    const [{default: ts}, {default: JSZip}, {prepareReleaseAssets}] = await Promise.all([
+        import('typescript'),
+        import('jszip'),
+        import('./release-prepare.mjs')
+    ]);
+    const report = await prepareReleaseAssets({
+        root,
+        tag,
+        outputDirectory,
+        scope: scope || 'changed',
+        modules,
+        dryRun,
+        allowEmpty
+    }, ts, JSZip);
+    if (asJson) {
+        console.log(JSON.stringify(report, null, 2));
+    } else {
+        const prefix = report.dryRun ? 'DRY-RUN 预览' : '发版资产已生成';
+        console.log(`${prefix}：tag=${report.tag}，库配置=${report.libraryVersion}，打包=${report.assets.length} 个（新增 ${report.diff.new} / 升级 ${report.diff.updated} / 未变 ${report.diff.unchanged}）`);
+        if (report.dryRun) {
+            for (const item of report.assets) console.log(`  - [${item.state}] ${item.moduleId}@${item.version} -> ${item.asset}`);
+        } else {
+            console.log(`输出目录：${report.outputDirectory}（含 ${report.assets.length} 个 ZIP、SHA256SUMS.txt、release-manifest.json）`);
+        }
+        console.log('未修改 catalog.json，也未执行远端上传或发布。');
+    }
+} else if (command === 'release' && moduleId === 'audit') {
+    let tag = null;
+    let assetsDirectory = null;
+    let checkRemote = false;
+    let verifyChecksums = false;
+    let requireAligned = false;
+    let strictOrder = false;
+    let asJson = false;
+    for (let index = 0; index < extra.length; index++) {
+        const flag = extra[index];
+        if (flag === '--tag' || flag === '--assets-dir') {
+            const value = extra[++index];
+            if (!value || value.startsWith('--')) throw new Error(`release audit 参数 ${flag} 缺少取值`);
+            if (flag === '--tag') tag = value;
+            else assetsDirectory = path.resolve(value);
+        } else if (flag === '--check-remote') checkRemote = true;
+        else if (flag === '--verify-checksums') verifyChecksums = true;
+        else if (flag === '--require-aligned') requireAligned = true;
+        else if (flag === '--strict-order') strictOrder = true;
+        else if (flag === '--json') asJson = true;
+        else throw new Error(`release audit 未知参数：${flag}`);
+    }
+    if (verifyChecksums && !checkRemote) {
+        throw new Error('--verify-checksums 需与 --check-remote 配合使用');
+    }
+    const [{default: JSZip}, {auditReleaseCatalog}] = await Promise.all([
+        import('jszip'),
+        import('./release-audit.mjs')
+    ]);
+    const report = await auditReleaseCatalog({
+        root,
+        tag,
+        assetsDirectory,
+        checkRemote,
+        verifyChecksums,
+        requireAligned,
+        strictOrder
+    }, JSZip);
+    if (asJson) {
+        console.log(JSON.stringify(report, null, 2));
+    } else {
+        console.log(`发行审计${report.ok ? '通过' : '失败'}：产品=${report.totalProducts}，历史条目=${report.totalPackages}，本次核对=${report.checkedPackages}，库配置=${report.libraryVersion}`);
+        if (report.localAssets) {
+            console.log(`本地资产校验：${report.localAssets.passed}/${report.localAssets.checked} 通过`);
+        }
+        if (report.remote) {
+            console.log(`远端直链校验：${report.remote.reachable}/${report.remote.checked} 可匿名访问`);
+        }
+        for (const warning of report.warnings) console.log(`WARN: ${warning}`);
+        for (const error of report.errors) console.error(`ERROR: ${error}`);
+    }
+    if (!report.ok) process.exitCode = 1;
 } else if (command === 'catalog') {
     const argumentsList = [moduleId, ...extra];
     const flags = new Map();
