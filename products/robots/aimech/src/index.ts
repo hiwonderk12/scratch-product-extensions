@@ -475,12 +475,14 @@ export default class AimechBlocks implements NativeExtension {
                     text: this.context.t("block.close_buzzer"),
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "close_lowpower_warning",
                     blockType: "command",
                     text: this.context.t("block.close_lowpower_warning"),
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "get_battery_level",
                     blockType: "reporter",
@@ -682,6 +684,7 @@ export default class AimechBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "set_motor_run_speed",
                     blockType: "command",
@@ -731,6 +734,7 @@ export default class AimechBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "set_motor_run_two_wheel",
                     blockType: "command",
@@ -774,6 +778,7 @@ export default class AimechBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "get_servo_run_angle",
                     blockType: "reporter",
@@ -801,6 +806,7 @@ export default class AimechBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "pd_set_pd_line",
                     blockType: "command",
@@ -828,6 +834,7 @@ export default class AimechBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "set_wheel_params",
                     blockType: "command",
@@ -906,6 +913,7 @@ export default class AimechBlocks implements NativeExtension {
                     disableMonitor: true,
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "ble_wait_end",
                     blockType: "Boolean",
@@ -925,6 +933,7 @@ export default class AimechBlocks implements NativeExtension {
                     disableMonitor: true,
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "get_ble_cmd",
                     blockType: "reporter",
@@ -953,6 +962,7 @@ export default class AimechBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "ble_write",
                     blockType: "command",

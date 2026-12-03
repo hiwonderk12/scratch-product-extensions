@@ -486,6 +486,7 @@ export default class WonderMindBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "select_voice_model",
                     "text": this.context.t("block.select_voice_model"),
@@ -590,6 +591,7 @@ export default class WonderMindBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "aitv_send_msg",
                     "text": this.context.t("block.aitv_send_msg"),
@@ -632,6 +634,7 @@ export default class WonderMindBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "get_aitv_message",
                     "text": this.context.t("block.get_aitv_message"),
@@ -682,6 +685,7 @@ export default class WonderMindBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "mcp_setting",
                     "text": this.context.t("block.mcp_setting"),

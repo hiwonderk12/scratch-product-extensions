@@ -116,6 +116,7 @@ export default class LongMotorBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "long_motor_read_speed",
                     text: this.context.t('block.long_motor_read_speed'),
@@ -234,6 +235,7 @@ export default class LongMotorBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "long_motor_set_car_run",
                     text: this.context.t('block.long_motor_set_car_run'),
@@ -309,6 +311,7 @@ export default class LongMotorBlocks implements NativeExtension {
                     blockType: "command",
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "long_motor_set_car_rotate_bias",
                     text: this.context.t('block.long_motor_set_car_rotate_bias'),

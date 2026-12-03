@@ -109,6 +109,7 @@ export default class AIBlocksBoard implements NativeExtension {
                     blockType: "command",
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "get_battery_level",
                     text: this.context.t("block.get_battery_level"),
@@ -206,6 +207,7 @@ export default class AIBlocksBoard implements NativeExtension {
                     disableMonitor: true,
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "ble_wait_end",
                     text: this.context.t("block.ble_wait_end"),
@@ -225,6 +227,7 @@ export default class AIBlocksBoard implements NativeExtension {
                     disableMonitor: true,
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "get_ble_cmd",
                     text: this.context.t("block.get_ble_cmd"),
@@ -253,6 +256,7 @@ export default class AIBlocksBoard implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "ble_write",
                     text: this.context.t("block.ble_write"),

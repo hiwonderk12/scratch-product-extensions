@@ -103,6 +103,7 @@ export default class RobotArmBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "aimech_set_servo_pose_time",
                     blockType: "command",

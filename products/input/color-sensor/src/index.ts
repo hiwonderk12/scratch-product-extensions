@@ -151,6 +151,7 @@ export default class ColorSensorBlocks implements NativeExtension {
                     },
                     blockIconURI: this.context.asset('assets/color.svg')
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "aiblocks_get_color",
                     blockType: "reporter",

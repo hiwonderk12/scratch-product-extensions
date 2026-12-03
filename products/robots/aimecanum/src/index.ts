@@ -705,12 +705,14 @@ export default class AimecanumBlocks implements NativeExtension {
                     text: this.context.t("block.close_buzzer"),
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "close_lowpower_warning",
                     blockType: "command",
                     text: this.context.t("block.close_lowpower_warning"),
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "get_battery_level",
                     blockType: "reporter",
@@ -910,6 +912,7 @@ export default class AimecanumBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "move_oriention",
                     blockType: "command",
@@ -963,6 +966,7 @@ export default class AimecanumBlocks implements NativeExtension {
                     text: this.context.t("block.move_stop"),
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "move_distance",
                     blockType: "command",
@@ -1003,6 +1007,7 @@ export default class AimecanumBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "move_all",
                     blockType: "command",
@@ -1069,6 +1074,7 @@ export default class AimecanumBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "get_motor_angle",
                     blockType: "reporter",
@@ -1110,6 +1116,7 @@ export default class AimecanumBlocks implements NativeExtension {
                     disableMonitor: true,
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "pd_set_pd_line",
                     blockType: "command",
@@ -1280,6 +1287,7 @@ export default class AimecanumBlocks implements NativeExtension {
                     disableMonitor: true,
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "set_led_ultrasonic_color",
                     blockType: "command",
@@ -1398,6 +1406,7 @@ export default class AimecanumBlocks implements NativeExtension {
                     disableMonitor: true,
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "ble_wait_end",
                     blockType: "Boolean",
@@ -1417,6 +1426,7 @@ export default class AimecanumBlocks implements NativeExtension {
                     disableMonitor: true,
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "get_ble_cmd",
                     blockType: "reporter",
@@ -1445,6 +1455,7 @@ export default class AimecanumBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "ble_write",
                     blockType: "command",

@@ -73,6 +73,7 @@ export default class BusServoBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "load_bus_servo",
                     blockType: "command",
@@ -97,6 +98,7 @@ export default class BusServoBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "get_bus_servo_pos",
                     blockType: "reporter",

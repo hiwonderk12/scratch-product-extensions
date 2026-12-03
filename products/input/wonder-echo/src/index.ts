@@ -574,6 +574,7 @@ export default class WonderEchoBlocks implements NativeExtension {
                     blockIconURI: this.context.asset('assets/asr.svg'),
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "wonderecho_speech_cmd",
                     blockType: "command",
@@ -600,6 +601,7 @@ export default class WonderEchoBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "wonderecho_speech_play",
                     blockType: "command",

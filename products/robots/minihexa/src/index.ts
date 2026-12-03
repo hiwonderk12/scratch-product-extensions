@@ -589,6 +589,7 @@ export default class MinihexaBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "get_battery_level",
                     blockType: "reporter",
@@ -603,6 +604,7 @@ export default class MinihexaBlocks implements NativeExtension {
                     disableMonitor: true,
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "disable_lowPower_alarm",
                     blockType: "command",
@@ -706,6 +708,7 @@ export default class MinihexaBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "set_go",
                     blockType: "command",
@@ -752,6 +755,7 @@ export default class MinihexaBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "set_move_xyz",
                     blockType: "command",
@@ -802,6 +806,7 @@ export default class MinihexaBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "set_turn",
                     blockType: "command",
@@ -854,6 +859,7 @@ export default class MinihexaBlocks implements NativeExtension {
                     text: this.context.t("block.set_go_stop"),
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "set_leg_lift",
                     blockType: "command",
@@ -865,6 +871,7 @@ export default class MinihexaBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "set_self_balance",
                     blockType: "command",
@@ -1006,6 +1013,7 @@ export default class MinihexaBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "serial_has_recv_data",
                     blockType: "Boolean",
@@ -1060,6 +1068,7 @@ export default class MinihexaBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "clear_buffer",
                     blockType: "command",

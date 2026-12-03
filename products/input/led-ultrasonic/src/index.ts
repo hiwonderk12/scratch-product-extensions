@@ -164,6 +164,7 @@ export default class LedUltrasonicBlocks implements NativeExtension {
                     arguments: {},
                     blockIconURI: this.context.asset('assets/ultra.svg')
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "aimech_set_led_ultrasonic_color",
                     blockType: "command",

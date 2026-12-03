@@ -1078,6 +1078,7 @@ export default class P4C5Offline implements NativeExtension {
                     "disableMonitor": true,
                     "arguments": {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "p4c5_offline_play_voice_prompt",
                     "blockType": "command",
@@ -1133,6 +1134,7 @@ export default class P4C5Offline implements NativeExtension {
                     "text": this.context.t("block.p4c5_offline_color_update"),
                     "arguments": {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "p4c5_offline_is_detect_color",
                     "blockType": "Boolean",
@@ -1154,6 +1156,7 @@ export default class P4C5Offline implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "p4c5_offline_get_center_color_result",
                     "blockType": "reporter",
@@ -1221,6 +1224,7 @@ export default class P4C5Offline implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "p4c5_offline_line_update",
                     "blockType": "command",
@@ -1312,6 +1316,7 @@ export default class P4C5Offline implements NativeExtension {
                     "text": this.context.t("block.p4c5_offline_apriltag_update"),
                     "arguments": {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "p4c5_offline_is_detect_apriltag",
                     "blockType": "Boolean",
@@ -1376,6 +1381,7 @@ export default class P4C5Offline implements NativeExtension {
                     "text": this.context.t("block.p4c5_offline_face_update"),
                     "arguments": {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "p4c5_offline_is_detect_face",
                     "blockType": "Boolean",
@@ -1672,6 +1678,7 @@ export default class P4C5Offline implements NativeExtension {
                     "text": this.context.t("block.p4c5_offline_qrcode_update"),
                     "arguments": {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "p4c5_offline_is_detect_qrcode",
                     "blockType": "Boolean",

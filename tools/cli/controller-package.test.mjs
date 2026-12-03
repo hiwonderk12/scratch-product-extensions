@@ -17,7 +17,7 @@ const moduleId = 'controllers/aiblocksboard';
 test('handwritten controller compiles, packs its real icon and enters the official download catalog', async () => {
     const collected = collectNativeModule(repository, moduleId, typescript);
     assert.equal(collected.descriptor.id, 'aiblocksboard');
-    assert.equal(collected.descriptor.version, '0.0.4');
+    assert.equal(collected.descriptor.version, '0.0.5');
     assert.match(collected.files['index.cjs'], /class AIBlocksBoard/);
     const library = JSON.parse(collected.files['library.json']);
     assert.equal(library.products.aiblocksboard.product, moduleId);
@@ -34,14 +34,14 @@ test('handwritten controller compiles, packs its real icon and enters the offici
     assert.equal(catalog.packages[0].libraryVersion, library.version);
 });
 
-for (const [id, count, expectedProducts] of [
-    ['long-motor', 14, ['aiblocksboard']],
-    ['servo-180', 3, ['aiblocksboard', 'aidoggy']],
-    ['servo-360', 3, ['aiblocksboard']]
+for (const [id, expectedVersion, count, expectedProducts] of [
+    ['long-motor', '0.0.3', 14, ['aiblocksboard']],
+    ['servo-180', '0.0.2', 3, ['aiblocksboard', 'aidoggy']],
+    ['servo-360', '0.0.2', 3, ['aiblocksboard']]
 ]) {
     test(`direct power ${id} compiles and packs only its verified controller support`, async () => {
         const collected = collectNativeModule(repository, `power/${id}`, typescript);
-        assert.equal(collected.descriptor.version, '0.0.2');
+        assert.equal(collected.descriptor.version, expectedVersion);
         assert.equal(collected.descriptor.namespace, 'actuator');
         assert.deepEqual(collected.descriptor.supportedLocales, ['zh-cn', 'en', 'zh-tw', 'ko']);
         const library = JSON.parse(collected.files['library.json']);

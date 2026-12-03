@@ -474,12 +474,14 @@ export default class AiquadrupedproBlocks implements NativeExtension {
                     text: this.context.t("block.close_buzzer"),
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "close_lowpower_warning",
                     blockType: "command",
                     text: this.context.t("block.close_lowpower_warning"),
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "get_battery_level",
                     blockType: "reporter",
@@ -660,12 +662,14 @@ export default class AiquadrupedproBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "robot_reset",
                     blockType: "command",
                     text: this.context.t("block.robot_reset"),
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "robot_move",
                     blockType: "command",
@@ -784,6 +788,7 @@ export default class AiquadrupedproBlocks implements NativeExtension {
                     text: this.context.t("block.robot_stop_run"),
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "robot_run_action",
                     blockType: "command",
@@ -805,6 +810,7 @@ export default class AiquadrupedproBlocks implements NativeExtension {
                     text: this.context.t("block.robot_stop_action"),
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "robot_height",
                     blockType: "command",
@@ -857,6 +863,7 @@ export default class AiquadrupedproBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "robot_servo_set",
                     blockType: "command",
@@ -964,6 +971,7 @@ export default class AiquadrupedproBlocks implements NativeExtension {
                     disableMonitor: true,
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "ble_wait_end",
                     blockType: "Boolean",
@@ -983,6 +991,7 @@ export default class AiquadrupedproBlocks implements NativeExtension {
                     disableMonitor: true,
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "get_ble_cmd",
                     blockType: "reporter",
@@ -1011,6 +1020,7 @@ export default class AiquadrupedproBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "ble_write",
                     blockType: "command",

@@ -568,6 +568,7 @@ export default class P4C5Online implements NativeExtension {
                     "isEdgeActivated": false,
                     "arguments": {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "aidoggy_mcps",
                     "blockType": "reporter",
@@ -659,6 +660,7 @@ export default class P4C5Online implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "aitv_get_msg",
                     "blockType": "command",
@@ -780,6 +782,7 @@ export default class P4C5Online implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "aitv_vison_result_is_exist",
                     "blockType": "Boolean",
@@ -887,6 +890,7 @@ export default class P4C5Online implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "aidoggy_get_robot_move_args",
                     "blockType": "reporter",
@@ -947,6 +951,7 @@ export default class P4C5Online implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "aidoggy_mcp_run_action",
                     "blockType": "command",

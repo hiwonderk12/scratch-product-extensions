@@ -215,6 +215,7 @@ export default class AidoggyBlocks implements NativeExtension {
                         VALUE2: {type: "number", defaultValue: 1}
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "get_battery_level",
                     blockType: "reporter",
@@ -268,6 +269,7 @@ export default class AidoggyBlocks implements NativeExtension {
                         VALUE: {type: "number", defaultValue: 40}
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "set_move",
                     blockType: "command",
@@ -289,6 +291,7 @@ export default class AidoggyBlocks implements NativeExtension {
                         VALUE3: {type: "number", defaultValue: 80}
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "set_move_xyz",
                     blockType: "command",
@@ -300,6 +303,7 @@ export default class AidoggyBlocks implements NativeExtension {
                         VALUE4: {type: "number", defaultValue: 20}
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "set_turn",
                     blockType: "command",
@@ -344,6 +348,7 @@ export default class AidoggyBlocks implements NativeExtension {
                     text: this.context.t("block.pose_init"),
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "set_pose",
                     blockType: "command",
@@ -374,6 +379,7 @@ export default class AidoggyBlocks implements NativeExtension {
                         VALUE3: {type: "number", defaultValue: 500}
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "set_leg_angle",
                     blockType: "command",
@@ -434,6 +440,7 @@ export default class AidoggyBlocks implements NativeExtension {
                         VALUE1: {type: "number", defaultValue: 21}
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "set_servo_torque",
                     blockType: "command",

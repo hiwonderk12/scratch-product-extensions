@@ -176,6 +176,7 @@ export default class CommunicationBlocks implements NativeExtension {
                     text: this.context.t('block.ps3_get_address'),
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "ps3_disconnect",
                     blockType: "command",
@@ -189,6 +190,7 @@ export default class CommunicationBlocks implements NativeExtension {
                     text: this.context.t('block.ps3_is_connected'),
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "ps3_set_led",
                     blockType: "command",
@@ -235,6 +237,7 @@ export default class CommunicationBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "ps3_get_keys",
                     blockType: "Boolean",
