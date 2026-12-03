@@ -1014,6 +1014,10 @@ export default class P4C5Offline implements NativeExtension {
             },
             "blocks": [
                 {
+                    subCategory: this.context.t(product.name),
+                    toolboxCategoryId: 'sensor__p4c5-offline'
+                },
+                {
                     opcode: "p4c5_offline_init",
                     "blockType": "command",
                     "text": this.context.t("block.p4c5_offline_init"),
@@ -1033,7 +1037,10 @@ export default class P4C5Offline implements NativeExtension {
                     }
                 },
                 {
-                    "subCategory": this.context.t("group.1")
+                    subCategory: this.context.t(product.name) + ' · ' + this.context.t("group.1"),
+                    toolboxCategoryId: 'sensor__p4c5-offline__voice',
+                    toolboxParentId: 'sensor__p4c5-offline',
+                    toolboxSubcategoryLabel: this.context.t("group.1")
                 },
                 {
                     opcode: "p4c5_offline_speech_update",
@@ -1097,7 +1104,10 @@ export default class P4C5Offline implements NativeExtension {
                     }
                 },
                 {
-                    "subCategory": this.context.t("group.8")
+                    subCategory: this.context.t(product.name) + ' · ' + this.context.t("group.8"),
+                    toolboxCategoryId: 'sensor__p4c5-offline__color',
+                    toolboxParentId: 'sensor__p4c5-offline',
+                    toolboxSubcategoryLabel: this.context.t("group.8")
                 },
                 {
                     opcode: "p4c5_offline_set_color_detect",
@@ -1194,7 +1204,10 @@ export default class P4C5Offline implements NativeExtension {
                     }
                 },
                 {
-                    "subCategory": this.context.t("group.14")
+                    subCategory: this.context.t(product.name) + ' · ' + this.context.t("group.14"),
+                    toolboxCategoryId: 'sensor__p4c5-offline__line',
+                    toolboxParentId: 'sensor__p4c5-offline',
+                    toolboxSubcategoryLabel: this.context.t("group.14")
                 },
                 {
                     opcode: "p4c5_offline_set_line_mode",
@@ -1239,7 +1252,10 @@ export default class P4C5Offline implements NativeExtension {
                     }
                 },
                 {
-                    "subCategory": this.context.t("group.19")
+                    subCategory: this.context.t(product.name) + ' · ' + this.context.t("group.19"),
+                    toolboxCategoryId: 'sensor__p4c5-offline__gesture',
+                    toolboxParentId: 'sensor__p4c5-offline',
+                    toolboxSubcategoryLabel: this.context.t("group.19")
                 },
                 {
                     opcode: "p4c5_offline_gesture_update",
@@ -1286,7 +1302,10 @@ export default class P4C5Offline implements NativeExtension {
                     }
                 },
                 {
-                    "subCategory": this.context.t("group.24")
+                    subCategory: this.context.t(product.name) + ' · ' + this.context.t("group.24"),
+                    toolboxCategoryId: 'sensor__p4c5-offline__apriltag',
+                    toolboxParentId: 'sensor__p4c5-offline',
+                    toolboxSubcategoryLabel: this.context.t("group.24")
                 },
                 {
                     opcode: "p4c5_offline_apriltag_update",
@@ -1347,7 +1366,10 @@ export default class P4C5Offline implements NativeExtension {
                     }
                 },
                 {
-                    "subCategory": this.context.t("group.29")
+                    subCategory: this.context.t(product.name) + ' · ' + this.context.t("group.29"),
+                    toolboxCategoryId: 'sensor__p4c5-offline__face',
+                    toolboxParentId: 'sensor__p4c5-offline',
+                    toolboxSubcategoryLabel: this.context.t("group.29")
                 },
                 {
                     opcode: "p4c5_offline_face_update",
@@ -1386,7 +1408,10 @@ export default class P4C5Offline implements NativeExtension {
                     }
                 },
                 {
-                    "subCategory": this.context.t("group.cat_dog")
+                    subCategory: this.context.t(product.name) + ' · ' + this.context.t("group.cat_dog"),
+                    toolboxCategoryId: 'sensor__p4c5-offline__cat-dog',
+                    toolboxParentId: 'sensor__p4c5-offline',
+                    toolboxSubcategoryLabel: this.context.t("group.cat_dog")
                 },
                 {
                     opcode: "p4c5_offline_cat_dog_update",
@@ -1496,7 +1521,10 @@ export default class P4C5Offline implements NativeExtension {
                     }
                 },
                 {
-                    "subCategory": this.context.t("group.41")
+                    subCategory: this.context.t(product.name) + ' · ' + this.context.t("group.41"),
+                    toolboxCategoryId: 'sensor__p4c5-offline__pedestrian',
+                    toolboxParentId: 'sensor__p4c5-offline',
+                    toolboxSubcategoryLabel: this.context.t("group.41")
                 },
                 {
                     opcode: "p4c5_offline_pedestrian_update",
@@ -1528,7 +1556,10 @@ export default class P4C5Offline implements NativeExtension {
                     }
                 },
                 {
-                    "subCategory": this.context.t("group.45")
+                    subCategory: this.context.t(product.name) + ' · ' + this.context.t("group.45"),
+                    toolboxCategoryId: 'sensor__p4c5-offline__object',
+                    toolboxParentId: 'sensor__p4c5-offline',
+                    toolboxSubcategoryLabel: this.context.t("group.45")
                 },
                 {
                     opcode: "p4c5_offline_target_update",
@@ -1575,7 +1606,10 @@ export default class P4C5Offline implements NativeExtension {
                     }
                 },
                 {
-                    "subCategory": this.context.t("group.50")
+                    subCategory: this.context.t(product.name) + ' · ' + this.context.t("group.50"),
+                    toolboxCategoryId: 'sensor__p4c5-offline__pose',
+                    toolboxParentId: 'sensor__p4c5-offline',
+                    toolboxSubcategoryLabel: this.context.t("group.50")
                 },
                 {
                     opcode: "p4c5_offline_posture_update",
@@ -1628,7 +1662,10 @@ export default class P4C5Offline implements NativeExtension {
                     }
                 },
                 {
-                    "subCategory": this.context.t("group.55")
+                    subCategory: this.context.t(product.name) + ' · ' + this.context.t("group.55"),
+                    toolboxCategoryId: 'sensor__p4c5-offline__qrcode',
+                    toolboxParentId: 'sensor__p4c5-offline',
+                    toolboxSubcategoryLabel: this.context.t("group.55")
                 },
                 {
                     opcode: "p4c5_offline_qrcode_update",

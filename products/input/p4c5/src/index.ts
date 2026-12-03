@@ -531,6 +531,10 @@ export default class P4C5Online implements NativeExtension {
             },
             "blocks": [
                 {
+                    subCategory: this.context.t(product.name),
+                    toolboxCategoryId: 'sensor__p4c5'
+                },
+                {
                     opcode: "p4c5_aidoggy_init",
                     "blockType": "command",
                     "text": this.context.t("block.p4c5_aidoggy_init"),
@@ -664,7 +668,10 @@ export default class P4C5Online implements NativeExtension {
                     "arguments": {}
                 },
                 {
-                    "subCategory": this.context.t("group.5")
+                    subCategory: this.context.t(product.name) + ' · ' + this.context.t("group.5"),
+                    toolboxCategoryId: 'sensor__p4c5__voice',
+                    toolboxParentId: 'sensor__p4c5',
+                    toolboxSubcategoryLabel: this.context.t("group.5")
                 },
                 {
                     opcode: "select_voice_model",
@@ -756,7 +763,10 @@ export default class P4C5Online implements NativeExtension {
                     "arguments": {}
                 },
                 {
-                    "subCategory": this.context.t("group.13")
+                    subCategory: this.context.t(product.name) + ' · ' + this.context.t("group.13"),
+                    toolboxCategoryId: 'sensor__p4c5__vision',
+                    toolboxParentId: 'sensor__p4c5',
+                    toolboxSubcategoryLabel: this.context.t("group.13")
                 },
                 {
                     opcode: "vision_text",
@@ -788,7 +798,10 @@ export default class P4C5Online implements NativeExtension {
                     "arguments": {}
                 },
                 {
-                    "subCategory": this.context.t("group.15")
+                    subCategory: this.context.t(product.name) + ' · ' + this.context.t("group.15"),
+                    toolboxCategoryId: 'sensor__p4c5__send-data',
+                    toolboxParentId: 'sensor__p4c5',
+                    toolboxSubcategoryLabel: this.context.t("group.15")
                 },
                 {
                     opcode: "aitv_send_msg",
@@ -829,7 +842,10 @@ export default class P4C5Online implements NativeExtension {
                     }
                 },
                 {
-                    "subCategory": this.context.t("group.19")
+                    subCategory: this.context.t(product.name) + ' · ' + this.context.t("group.19"),
+                    toolboxCategoryId: 'sensor__p4c5__data-processing',
+                    toolboxParentId: 'sensor__p4c5',
+                    toolboxSubcategoryLabel: this.context.t("group.19")
                 },
                 {
                     opcode: "get_aitv_message",

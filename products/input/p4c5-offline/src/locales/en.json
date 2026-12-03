@@ -246,7 +246,7 @@
     "block.p4c5_offline_is_detect_face": "Is a face detected?",
     "block.p4c5_offline_get_face_count": "Number of detected faces",
     "block.p4c5_offline_get_center_face_result": "Get parameter [PARAM] of the face nearest the center",
-    "group.cat_dog": "猫狗检测",
+    "group.cat_dog": "Cat & dog detection",
     "block.p4c5_offline_cat_dog_update": "更新猫狗检测结果",
     "block.p4c5_offline_is_detect_cat_dog": "是否检测到 [CAT_OR_DOG]？",
     "block.p4c5_offline_get_center_cat_dog_result": "获取中心 [CAT_OR_DOG] 的参数 [PARAM]",

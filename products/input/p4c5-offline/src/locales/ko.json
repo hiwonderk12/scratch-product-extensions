@@ -246,7 +246,7 @@
     "block.p4c5_offline_is_detect_face": "얼굴이 감지되었는가?",
     "block.p4c5_offline_get_face_count": "감지된 얼굴 개수",
     "block.p4c5_offline_get_center_face_result": "중앙에 가장 가까운 얼굴의 매개변수 [PARAM] 값 읽기",
-    "group.cat_dog": "猫狗检测",
+    "group.cat_dog": "고양이·강아지 감지",
     "block.p4c5_offline_cat_dog_update": "更新猫狗检测结果",
     "block.p4c5_offline_is_detect_cat_dog": "是否检测到 [CAT_OR_DOG]？",
     "block.p4c5_offline_get_center_cat_dog_result": "获取中心 [CAT_OR_DOG] 的参数 [PARAM]",
