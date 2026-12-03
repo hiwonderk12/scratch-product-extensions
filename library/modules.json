@@ -63,6 +63,11 @@
       "sourceState": "native-source"
     },
     {
+      "moduleId": "input/light-sensor-io",
+      "metadata": "products/input/light-sensor-io/metadata.json",
+      "sourceState": "native-source"
+    },
+    {
       "moduleId": "input/line-4",
       "metadata": "products/input/line-4/metadata.json",
       "sourceState": "native-source"
@@ -115,6 +120,11 @@
     {
       "moduleId": "input/touch-sensor",
       "metadata": "products/input/touch-sensor/metadata.json",
+      "sourceState": "native-source"
+    },
+    {
+      "moduleId": "input/touch-sensor-io",
+      "metadata": "products/input/touch-sensor-io/metadata.json",
       "sourceState": "native-source"
     },
     {

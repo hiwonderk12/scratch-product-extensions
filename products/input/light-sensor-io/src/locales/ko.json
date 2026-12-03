@@ -1,0 +1,4 @@
+{
+  "product.name": "광센서 (IO)",
+  "block.aidoggy_read_light": "인터페이스 [PORT] 감광성 아날로그 값(0~100)"
+}

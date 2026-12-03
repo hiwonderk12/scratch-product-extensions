@@ -1,0 +1,4 @@
+{
+  "product.name": "Light sensor (IO)",
+  "block.aidoggy_read_light": "port [PORT] Photosensitive analog value (0~100)"
+}

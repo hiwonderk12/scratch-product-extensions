@@ -1,0 +1,4 @@
+{
+  "product.name": "Touch sensor (IO)",
+  "block.aidoggy_read_touch": "port [PORT] Touch sensor touched?"
+}

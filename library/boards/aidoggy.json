@@ -8,21 +8,25 @@
     "input/p4c5-offline": {
       "variant": "hiwonder-aidoggy", "legacyNamespaces": ["sensor"], "portGroups": {}
     },
-    "input/light-sensor": {
-      "variant": "hiwonder-dev-io-aidoggy", "legacyNamespaces": ["sensor"],
-      "portGroups": {"sensor.aidoggy_io_port": {"bindings": {"sensor_aidoggy_read_light.PORT": "5"}}}
-    },
-    "input/touch-sensor": {
-      "variant": "hiwonder-dev-port-aidoggy",
+    "input/light-sensor-io": {
+      "variant": "hiwonder-dev-io-aidoggy",
       "legacyNamespaces": [
         "sensor"
       ],
       "portGroups": {
-        "sensor.aidoggy_iicport": {
+        "sensor.aidoggy_io_port": {
           "bindings": {
-            "sensor_aimech_read_touch.PORT": "1"
+            "sensor_aidoggy_read_light.PORT": "5"
           }
-        },
+        }
+      }
+    },
+    "input/touch-sensor-io": {
+      "variant": "hiwonder-dev-io-aidoggy",
+      "legacyNamespaces": [
+        "sensor"
+      ],
+      "portGroups": {
         "sensor.aidoggy_io_port": {
           "bindings": {
             "sensor_aidoggy_read_touch.PORT": "5"

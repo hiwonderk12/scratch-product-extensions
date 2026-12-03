@@ -145,21 +145,33 @@ test('release audit 检测本地资产缺失、SHA256SUMS/manifest 篡改以及�
     const repo = path.join(tmp, 'repo');
     copyRepoSubset(repo);
 
-    // 把目录收口为单版本 0.0.2（与当前 metadata 一致），再基于此准备本地资产目录测试。
+    // 把目录收口为单版本并使临时副本 metadata 与之对齐，再基于此准备本地资产目录测试。
     const lightCatalogFile = path.join(repo, 'products/input/light-sensor/catalog.json');
     const lightCatalog = JSON.parse(fs.readFileSync(lightCatalogFile, 'utf8'));
     const latestLight = lightCatalog.packages.at(-1);
     lightCatalog.packages = [latestLight];
     fs.writeFileSync(lightCatalogFile, JSON.stringify(lightCatalog, null, 2) + '\n');
+    const lightMetaFile = path.join(repo, 'products/input/light-sensor/metadata.json');
+    const lightMeta = JSON.parse(fs.readFileSync(lightMetaFile, 'utf8'));
+    lightMeta.version = latestLight.version;
+    fs.writeFileSync(lightMetaFile, JSON.stringify(lightMeta, null, 2) + '\n');
 
     const aimechCatalogFile = path.join(repo, 'products/robots/aimech/catalog.json');
     const aimechCatalog = JSON.parse(fs.readFileSync(aimechCatalogFile, 'utf8'));
     const latestAimech = aimechCatalog.packages.at(-1);
     aimechCatalog.packages = [latestAimech];
     fs.writeFileSync(aimechCatalogFile, JSON.stringify(aimechCatalog, null, 2) + '\n');
+    const aimechMetaFile = path.join(repo, 'products/robots/aimech/metadata.json');
+    const aimechMeta = JSON.parse(fs.readFileSync(aimechMetaFile, 'utf8'));
+    aimechMeta.version = latestAimech.version;
+    fs.writeFileSync(aimechMetaFile, JSON.stringify(aimechMeta, null, 2) + '\n');
 
     const targetTag = latestLight.tag;
     assert.equal(latestAimech.tag, targetTag);
+    const repoLibConfigFile = path.join(repo, 'library.config.json');
+    const repoLibConfig = JSON.parse(fs.readFileSync(repoLibConfigFile, 'utf8'));
+    repoLibConfig.version = latestLight.libraryVersion;
+    fs.writeFileSync(repoLibConfigFile, JSON.stringify(repoLibConfig, null, 2) + '\n');
 
     const assetsRoot = path.join(tmp, 'release-assets');
     const tagDir = path.join(assetsRoot, targetTag);

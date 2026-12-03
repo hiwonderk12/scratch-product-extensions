@@ -24,13 +24,6 @@ export const product = {
 } as const;
 
 const PORT_MENUS: Record<string, {acceptReporters: boolean; items: Array<{text: string; value: string}>}> = {
-    aidoggy_io_port: {
-        acceptReporters: false,
-        items: [
-            {text: 'E', value: '5'},
-            {text: 'F', value: '6'}
-        ]
-    },
     aiblocks_iicport: {
         acceptReporters: false,
         items: [
@@ -59,9 +52,6 @@ export default class LightSensorBlocks implements NativeExtension {
 
     // 未声明的适配不能静默落到机器人DEV驱动。
     private adapter (): {opcode: string; portMenu: string} {
-        if (this.context.variant === 'hiwonder-dev-io-aidoggy') {
-            return {opcode: 'aidoggy_read_light', portMenu: 'aidoggy_io_port'};
-        }
         if (this.context.variant === 'hiwonder-iic') {
             return {opcode: 'aiblocksboard_read_light', portMenu: 'aiblocks_iicport'};
         }
@@ -103,14 +93,6 @@ export default class LightSensorBlocks implements NativeExtension {
     // 生成规则按设备 SDK 初始化与取值，只在用到该积木时收集依赖。
     getPython (): Record<string, PythonTemplate> {
         this.adapter();
-        // IO读取按端口创建独立对象，E／F同时使用不会互相覆盖。
-        if (this.context.variant === 'hiwonder-dev-io-aidoggy') {
-            return {aidoggy_read_light: {
-                imports: ['import Hiwonder_DEV'],
-                variables: ['light_{PORT} = Hiwonder_DEV.DEV_LIGHT_IO(Hiwonder_DEV.Port({PORT}))'],
-                template: 'light_{PORT}.read()'
-            }};
-        }
         // 板端先建立共享IIC；设备地址保留在传感器构造参数，不套用DEV.Port。
         if (this.context.variant === 'hiwonder-iic') {
             return {

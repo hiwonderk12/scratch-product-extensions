@@ -2030,11 +2030,11 @@
       "source": "src/index.ts"
     },
     "sensor_aidoggy_read_light": {
-      "module": "input/light-sensor",
+      "module": "input/light-sensor-io",
       "source": "src/index.ts"
     },
     "sensor_aidoggy_read_touch": {
-      "module": "input/touch-sensor",
+      "module": "input/touch-sensor-io",
       "source": "src/index.ts"
     },
     "sensor_aidoggy_send_battery": {

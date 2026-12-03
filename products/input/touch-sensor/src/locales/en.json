@@ -1,4 +1,4 @@
 {
-    "product.name": "Touch sensor(IIC)",
+    "product.name": "Touch sensor (IIC)",
     "block.aimech_read_touch": "port [PORT] Touch sensor touched?"
 }
