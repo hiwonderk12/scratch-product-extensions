@@ -67,3 +67,35 @@ test('目录 CLI 可重复打包同一个 ZIP，不要求维护发行版本或�
     assert.ok(zip.file('metadata.json'));
     assert.equal(zip.file('library.json'), null);
 });
+
+test('独立拓展可在 getInfo().blocks 声明默认和自定义像素分隔符并通过 strict TS 编译', context => {
+    fs.mkdirSync(path.join(root, 'dist'), {recursive: true});
+    const directory = createTemporaryDirectory(context, path.join(root, 'dist'), 'standalone-separator-');
+    fs.cpSync(path.join(root, 'docs/examples/minimal-text'), directory, {recursive: true});
+    const sourcePath = path.join(directory, 'src/index.ts');
+    const source = fs.readFileSync(sourcePath, 'utf8');
+    const updated = source
+        .replace("'../../../../tools/sdk'", "'../../../tools/sdk'")
+        .replace(
+            'blocks: [',
+            "blocks: [{blockType: 'separator'}, {blockType: 'separator', gap: 48},"
+        );
+    assert.notEqual(updated, source);
+    fs.writeFileSync(sourcePath, updated, 'utf8');
+
+    const collected = packaging.collectStandaloneExtension(directory, ts);
+    const compiled = {exports: {}};
+    vm.runInNewContext(collected.files[collected.descriptor.entry], {exports: compiled.exports, module: compiled});
+    const instance = new compiled.exports.default({
+        variant: collected.descriptor.support.default.variant,
+        t: key => compiled.exports.messages['zh-cn'][key],
+        asset: filename => collected.files[filename].toString(),
+        python: filename => collected.files[filename].toString().trimEnd()
+    });
+    const info = instance.getInfo();
+    assert.deepEqual(JSON.parse(JSON.stringify(info.blocks.slice(0, 2))), [
+        {blockType: 'separator'},
+        {blockType: 'separator', gap: 48}
+    ]);
+    assert.equal(info.blocks[2].opcode, 'show_text');
+});

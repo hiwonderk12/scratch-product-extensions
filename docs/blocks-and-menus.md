@@ -62,6 +62,25 @@ Scratch 的 event、button、label、conditional、loop 等其他值不属于本
 messages 四语补齐 block.is_positive（均保留 [VALUE]），getPython() 配置 is_positive: {template: '({VALUE} > 0)'}。
 它返回条件表达式，不是能接到上一条和下一条指令的 command。把相同规则改成 reporter 会改变形状；只改模板不改变积木类型。
 
+### 积木抽屉间隔（分隔符）
+
+若需要在同一分类或子分类下的个别积木之间增加额外的垂直留白，可在 `getInfo().blocks` 中插入分隔对象（无需 `opcode`，不进入 `.sb3` 或 Python 代码生成）：
+
+- `{blockType: 'separator'}`：使用默认垂直间隔（`36px`）。
+- `{blockType: 'separator', gap: 48}`：自定义垂直间隔像素值（`gap` 合法范围为 `0 ~ 200` 的整数像素，超界自动钳制）。
+
+例如在“原地转弯”和“单轮控制”积木之间拉开 48px 距离：
+
+~~~ts
+blocks: [
+    {opcode: 'turn_in_place', blockType: 'command', text: this.context.t('block.turn_in_place')},
+    {blockType: 'separator', gap: 48},
+    {opcode: 'set_wheel_speed', blockType: 'command', text: this.context.t('block.set_wheel_speed')}
+]
+~~~
+
+编辑器会自动裁剪分类首尾、紧邻 `subCategory` 小标题前后以及因 `hideFromPalette` 产生的连续重复分隔项，避免出现多余空白。不要使用 `_` 等占位文字积木模拟间隔。运行时同时兼容 Scratch 标准的 `'---'` 字符串（默认 `36px`），但 TypeScript 作者源码统一使用对象声明以保持类型安全。
+
 ## 参数与菜单
 
 ExtensionArgument 的字段：

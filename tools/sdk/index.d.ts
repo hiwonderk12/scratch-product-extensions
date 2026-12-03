@@ -42,13 +42,18 @@ export interface ExtensionSubcategory {
     toolboxIconURI?: string;
 }
 
+export interface ExtensionSeparator {
+    blockType: 'separator';
+    gap?: number;
+}
+
 export interface ExtensionInfo {
     id: string;
     name: string;
     color1?: string;
     color2?: string;
     color3?: string;
-    blocks: Array<ExtensionBlock | ExtensionSubcategory>;
+    blocks: Array<ExtensionBlock | ExtensionSubcategory | ExtensionSeparator>;
     menuIconURI?: string;
     blockIconURI?: string;
     menus?: Record<string, {acceptReporters: boolean; items: Array<{text: string; value: string}>}>;
