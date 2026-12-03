@@ -501,6 +501,31 @@ export default class P4C5Offline implements NativeExtension {
                         }
                     ]
                 },
+                "p4c5offline_color_id_result": {
+                    "acceptReporters": false,
+                    "items": [
+                        {
+                            "text": this.context.t("menu.p4c5offline_color_result.0"),
+                            "value": "index"
+                        },
+                        {
+                            "text": this.context.t("menu.p4c5offline_color_result.1"),
+                            "value": "x"
+                        },
+                        {
+                            "text": this.context.t("menu.p4c5offline_color_result.2"),
+                            "value": "y"
+                        },
+                        {
+                            "text": this.context.t("menu.p4c5offline_color_result.3"),
+                            "value": "width"
+                        },
+                        {
+                            "text": this.context.t("menu.p4c5offline_color_result.4"),
+                            "value": "height"
+                        }
+                    ]
+                },
                 "p4c5offline_cat_dog_list": {
                     "acceptReporters": false,
                     "items": [
@@ -1134,7 +1159,7 @@ export default class P4C5Offline implements NativeExtension {
                         PARAM: {
                             "type": "string",
                             "defaultValue": "x",
-                            "menu": "p4c5offline_color_result",
+                            "menu": "p4c5offline_color_id_result",
                             "literal": true
                         }
                     }
@@ -1726,7 +1751,13 @@ export default class P4C5Offline implements NativeExtension {
                 "template": "P4C5offline.getResultAssign(\"color\", \"index\", {VALUE}) is not None"
             },
             "p4c5_offline_get_center_color_result": {
-                "template": "P4C5offline.getResultAssignKey(\"color\", \"index\", {VALUE}, \"{PARAM}\")"
+                "template": "P4C5offline.getResultAssignKey(\"color\", \"index\", {VALUE}, \"{PARAM}\")",
+                "templateSelector": {
+                    "argument": "PARAM",
+                    "cases": {
+                        "index": "P4C5offline.getResultNearCenter(\"color\",\"index\")"
+                    }
+                }
             },
             "p4c5_offline_set_line_mode": {
                 "template": "P4C5offline.set_vision_mode(1, [1])",

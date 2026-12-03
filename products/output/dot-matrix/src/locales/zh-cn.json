@@ -6,6 +6,7 @@
     "block.pixel": "点阵模块接口 [PORT] 位置 x: [XPOS] y: [YPOS] [LEDSTATUS]",
     "block.bitmap": "点阵模块接口 [PORT] 绘画: [MATRIX]",
     "block.clear": "接口 [PORT] 清空显示",
+    "block.aiblocksboard_matrixLed_init": "初始化点阵屏 端口 [PORT]",
     "menu.pixel.on": "点亮",
     "menu.pixel.off": "关闭",
     "menu.scroll.no": "不滚动",

@@ -306,8 +306,28 @@ export default class P4C5Online implements NativeExtension {
                             "value": "robot_move"
                         },
                         {
+                            "text": this.context.t("menu.aidoggy_mcp_names.1"),
+                            "value": "robot_action"
+                        },
+                        {
+                            "text": this.context.t("menu.aidoggy_mcp_names.2"),
+                            "value": "buzzer"
+                        },
+                        {
                             "text": this.context.t("menu.aidoggy_mcp_names.3"),
                             "value": "arm_action"
+                        },
+                        {
+                            "text": this.context.t("menu.aidoggy_mcp_names.4"),
+                            "value": "body_offset"
+                        },
+                        {
+                            "text": this.context.t("menu.aidoggy_mcp_names.5"),
+                            "value": "body_angle"
+                        },
+                        {
+                            "text": this.context.t("menu.aidoggy_mcp_names.6"),
+                            "value": "robot_status"
                         }
                     ]
                 },

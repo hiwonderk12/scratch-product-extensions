@@ -147,6 +147,22 @@ export default class RgbModuleBlocks implements NativeExtension {
                         literal: true
                     }
                 }
+            },
+            // 旧教案显式包含 RGB 初始化积木；隐藏以保持旧工程可加载。
+            {
+                opcode: "aiblocksboard_rgb_module_init",
+                blockType: "command",
+                hideFromPalette: true,
+                text: this.context.t('block.aiblocksboard_rgb_module_init'),
+                blockIconURI: rgbIcon,
+                arguments: {
+                    PORT: {
+                        type: "string",
+                        defaultValue: "1",
+                        menu: portMenu,
+                        literal: true
+                    }
+                }
             }
         ];
         return {
@@ -327,6 +343,11 @@ export default class RgbModuleBlocks implements NativeExtension {
                 },
                 aiblocksboard_rgb_module_close: {
                     template: "rgbModule_{PORT}.set_rgb(0, 0, 0)",
+                    imports,
+                    variables
+                },
+                aiblocksboard_rgb_module_init: {
+                    template: "",
                     imports,
                     variables
                 }

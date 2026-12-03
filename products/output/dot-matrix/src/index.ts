@@ -156,6 +156,22 @@ export default class DotMatrixBlocks implements NativeExtension {
                         "literal": true
                     }
                 }
+            },
+            // 旧教案显式包含点阵初始化积木；隐藏以保持旧工程可加载。
+            {
+                opcode: "aiblocksboard_matrixLed_init",
+                "blockType": "command",
+                hideFromPalette: true,
+                "text": this.context.t('block.aiblocksboard_matrixLed_init'),
+                "blockIconURI": this.context.asset('assets/dot.svg'),
+                "arguments": {
+                    PORT: {
+                        "type": "string",
+                        "defaultValue": "1",
+                        "menu": portMenu,
+                        "literal": true
+                    }
+                }
             }
         ] : [
             {
@@ -398,6 +414,16 @@ export default class DotMatrixBlocks implements NativeExtension {
             },
             "aiblocksboard_clear_matrix_led": {
                 "template": "matrix_{PORT}.clear()",
+                "imports": [
+                    "import Hiwonder_IIC"
+                ],
+                "variables": [
+                    "iic = Hiwonder_IIC.IIC()",
+                    "matrix_{PORT} = Hiwonder_IIC.DEV_LEDMatrix(iic,{PORT})"
+                ]
+            },
+            "aiblocksboard_matrixLed_init": {
+                "template": "",
                 "imports": [
                     "import Hiwonder_IIC"
                 ],

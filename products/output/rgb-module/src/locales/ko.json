@@ -5,6 +5,7 @@
     "block.aimech_rgb_module_breath_one": "RGB 모듈 인터페이스 [PORT] 호흡광 모드, 색상 [COLOR] 변경 주기(0.5~20) [CYCLE] 초 설정",
     "block.aimech_rgb_module_breath": "RGB 모듈 인터페이스 [PORT] 다채로운 모드 설정",
     "block.aimech_rgb_module_close": "RGB 모듈 인터페이스 [PORT] 표시등을 끄십시오.",
+    "block.aiblocksboard_rgb_module_init": "RGB 모듈 초기화 포트 [PORT]",
     "menu.light_colors.0": "빨간색",
     "menu.light_colors.1": "녹색",
     "menu.light_colors.2": "파란색",

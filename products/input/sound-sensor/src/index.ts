@@ -75,7 +75,7 @@ export default class SoundSensorBlocks implements NativeExtension {
     }
 
     getInfo (): ExtensionInfo {
-        const {opcode, portMenu} = this.adapter();
+        const {opcode, portMenu, board} = this.adapter();
         return {
             id: "sensor",
             name: this.context.t(product.name),
@@ -102,7 +102,21 @@ export default class SoundSensorBlocks implements NativeExtension {
                             literal: true
                         }
                     }
-                }
+                },
+                ...(board ? [{
+                    opcode: "aiblocksboard_sound_init",
+                    blockType: "command" as const,
+                    hideFromPalette: true,
+                    text: this.context.t('block.aiblocksboard_sound_init'),
+                    arguments: {
+                        PORT: {
+                            type: "string",
+                            defaultValue: "1",
+                            menu: portMenu,
+                            literal: true
+                        }
+                    }
+                }] : [])
             ]
         };
     }
@@ -121,7 +135,17 @@ export default class SoundSensorBlocks implements NativeExtension {
                     board ? "sound = Hiwonder_IIC.DEV_SOUND(iic,{PORT})" :
                         "sound = Hiwonder_DEV.DEV_SOUND(Hiwonder_DEV.Port({PORT}))"
                 ]
-            }
+            },
+            ...(board ? {
+                aiblocksboard_sound_init: {
+                    template: "",
+                    imports: ["import Hiwonder_IIC"],
+                    variables: [
+                        "iic = Hiwonder_IIC.IIC()",
+                        "sound = Hiwonder_IIC.DEV_SOUND(iic,{PORT})"
+                    ]
+                }
+            } : {})
         };
     }
 }

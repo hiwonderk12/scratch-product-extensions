@@ -1,4 +1,5 @@
 {
     "product.name": "声音传感器",
-    "block.aimech_read_sound": "接口 [PORT] 音量模拟值(0~100)"
+    "block.aimech_read_sound": "接口 [PORT] 音量模拟值(0~100)",
+    "block.aiblocksboard_sound_init": "初始化声音传感器 端口 [PORT]"
 }

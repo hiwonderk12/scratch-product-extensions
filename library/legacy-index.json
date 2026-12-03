@@ -1534,6 +1534,10 @@
       "module": "output/dot-matrix",
       "source": "src/index.ts"
     },
+    "display_aiblocksboard_matrixLed_init": {
+      "module": "output/dot-matrix",
+      "source": "src/index.ts"
+    },
     "display_aiblocksboard_matrixLed_pos_onoff": {
       "module": "output/dot-matrix",
       "source": "src/index.ts"
@@ -1563,6 +1567,10 @@
       "source": "src/index.ts"
     },
     "display_aiblocksboard_rgb_module_color_set": {
+      "module": "output/rgb-module",
+      "source": "src/index.ts"
+    },
+    "display_aiblocksboard_rgb_module_init": {
       "module": "output/rgb-module",
       "source": "src/index.ts"
     },
@@ -1943,6 +1951,10 @@
     },
     "sensor_aiblocksboard_read_touch": {
       "module": "input/touch-sensor",
+      "source": "src/index.ts"
+    },
+    "sensor_aiblocksboard_sound_init": {
+      "module": "input/sound-sensor",
       "source": "src/index.ts"
     },
     "sensor_aiblocksboard_temphumi_init": {

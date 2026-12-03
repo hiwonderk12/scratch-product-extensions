@@ -5,6 +5,7 @@
     "block.aimech_rgb_module_breath_one": "Set RGB module port [PORT] breathing light mode, color [COLOR] change period (0.5~20) [CYCLE] seconds",
     "block.aimech_rgb_module_breath": "Set RGB module port [PORT] colorful mode",
     "block.aimech_rgb_module_close": "Turn off the RGB module port [PORT] light",
+    "block.aiblocksboard_rgb_module_init": "Initialize RGB module at port [PORT]",
     "menu.light_colors.0": "red",
     "menu.light_colors.1": "green",
     "menu.light_colors.2": "blue",

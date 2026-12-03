@@ -6,6 +6,7 @@
     "block.pixel": "Port [PORT] position x: [XPOS] y: [YPOS] [LEDSTATUS]",
     "block.bitmap": "Port [PORT] draw: [MATRIX]",
     "block.clear": "port [PORT] Clear display",
+    "block.aiblocksboard_matrixLed_init": "Initialize dot matrix at port [PORT]",
     "menu.pixel.on": "Light on",
     "menu.pixel.off": "Light off",
     "menu.scroll.no": "No scrolling",

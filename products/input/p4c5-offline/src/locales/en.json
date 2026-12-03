@@ -102,6 +102,7 @@
     "menu.onOff.0": "OFF",
     "menu.p4c5offline_color_config_param.0": "mode",
     "menu.p4c5offline_color_config_param.1": "Total number of registered colors",
+    "menu.p4c5offline_color_result.0": "Color ID",
     "menu.p4c5offline_color_result.1": "Center X",
     "menu.p4c5offline_color_result.2": "Center Y",
     "menu.p4c5offline_color_result.3": "Width",

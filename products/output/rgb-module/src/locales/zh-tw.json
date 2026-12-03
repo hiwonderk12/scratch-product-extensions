@@ -5,6 +5,7 @@
     "block.aimech_rgb_module_breath_one": "設定RGB模組介面 [PORT] 呼吸燈模式,顏色 [COLOR] 變化週期(0.5~20) [CYCLE] 秒",
     "block.aimech_rgb_module_breath": "設定RGB模組介面 [PORT] 炫彩模式",
     "block.aimech_rgb_module_close": "關閉RGB模組介面 [PORT] 燈",
+    "block.aiblocksboard_rgb_module_init": "初始化RGB彩燈模組 連接埠 [PORT]",
     "menu.light_colors.0": "紅",
     "menu.light_colors.1": "綠",
     "menu.light_colors.2": "藍",

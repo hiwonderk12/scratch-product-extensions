@@ -1,4 +1,5 @@
 {
     "product.name": "聲音感應器",
-    "block.aimech_read_sound": "介面 [PORT] 音量模擬值(0~100)"
+    "block.aimech_read_sound": "介面 [PORT] 音量模擬值(0~100)",
+    "block.aiblocksboard_sound_init": "初始化聲音感測器 連接埠 [PORT]"
 }
