@@ -16,7 +16,6 @@ export default class P4C5Offline implements NativeExtension {
         if (this.context.variant !== 'hiwonder-aidoggy') throw new Error('input/p4c5-offline: 不支持此适配');
         return {
             id: "sensor",
-            menuIconURI: this.context.asset("assets/sensor.png"),
             "name": this.context.t("product.name"),
             "color1": "#7B68EE",
             "color2": "#7B68EE",

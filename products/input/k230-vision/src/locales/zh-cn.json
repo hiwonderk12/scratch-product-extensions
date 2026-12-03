@@ -1,5 +1,6 @@
 {
     "group.online": "在线大模型",
+    "group.tts": "TTS",
     "group.face": "人脸识别",
     "group.face-pose": "人脸姿态",
     "group.expression": "表情识别",

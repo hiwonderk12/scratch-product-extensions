@@ -1,5 +1,6 @@
 {
     "group.online": "Online large model",
+    "group.tts": "TTS",
     "group.face": "face recognition",
     "group.face-pose": "face pose",
     "group.expression": "Expression recognition",

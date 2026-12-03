@@ -475,8 +475,7 @@ export default class AidoggyBlocks implements NativeExtension {
                         VALUE: {type: "string", defaultValue: "0", menu: "euler_element", literal: true}
                     }
                 }
-            ],
-            menuIconURI: this.context.asset("assets/icon.svg")
+            ]
         };
     }
 

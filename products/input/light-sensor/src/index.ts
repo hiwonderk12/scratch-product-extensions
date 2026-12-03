@@ -69,21 +69,26 @@ export default class LightSensorBlocks implements NativeExtension {
             color1: '#7B68EE',
             color2: '#7B68EE',
             color3: '#7B68EE',
-            blocks: [{
-                opcode,
-                blockType: 'reporter',
-                text: this.context.t('block.aimech_read_light'),
-                disableMonitor: true,
-                blockIconURI: this.context.asset('assets/light.svg'),
-                arguments: {
-                    PORT: {
-                        type: 'string',
-                        menu: portMenu,
-                        defaultValue: this.context.defaultPort(opcode, 'PORT'),
-                        literal: true
+            blocks: [
+                {
+                    subCategory: this.context.t(product.name)
+                },
+                {
+                    opcode,
+                    blockType: 'reporter',
+                    text: this.context.t('block.aimech_read_light'),
+                    disableMonitor: true,
+                    blockIconURI: this.context.asset('assets/light.svg'),
+                    arguments: {
+                        PORT: {
+                            type: 'string',
+                            menu: portMenu,
+                            defaultValue: this.context.defaultPort(opcode, 'PORT'),
+                            literal: true
+                        }
                     }
                 }
-            }],
+            ],
             menus: {
                 [portMenu]: PORT_MENUS[portMenu]
             }

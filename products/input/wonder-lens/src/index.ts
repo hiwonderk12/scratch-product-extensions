@@ -405,7 +405,7 @@ export default class WonderLensBlocks implements NativeExtension {
             menus: menus,
             blocks: [
                 {
-                    subCategory: this.context.t(product.name),
+                    subCategory: 'WonderLens',
                     toolboxCategoryId: "sensor__wonder-lens",
                     toolboxIconURI: this.context.asset('assets/cam_menu.svg')
                 },
@@ -418,6 +418,7 @@ export default class WonderLensBlocks implements NativeExtension {
                     blockIconURI: this.context.asset('assets/cam.svg'),
                     arguments: {}
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "getFuncNumber",
                     blockType: "reporter",
@@ -455,6 +456,7 @@ export default class WonderLensBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "setLed",
                     blockType: "command",

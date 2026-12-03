@@ -1,5 +1,6 @@
 {
     "group.online": "온라인 대형 모델",
+    "group.tts": "TTS",
     "group.face": "얼굴 인식",
     "group.face-pose": "얼굴 포즈",
     "group.expression": "표정 인식",

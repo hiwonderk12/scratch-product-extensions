@@ -1873,24 +1873,7 @@ export default class K230VisionBlocks implements NativeExtension {
                         }
                     }
                 },
-                {
-                    opcode: 'k230_tts_set_apikey', blockType: 'command', disableMonitor: true,
-                    text: this.context.t('block.k230_tts_set_apikey'),
-                    blockIconURI: this.context.asset('assets/k230.svg'),
-                    arguments: {VALUE: {type: 'string', defaultValue: ' '}}
-                },
-                {
-                    opcode: 'k230_tts_set_person', blockType: 'command', disableMonitor: true,
-                    text: this.context.t('block.k230_tts_set_person'),
-                    blockIconURI: this.context.asset('assets/k230.svg'),
-                    arguments: {VALUE: {type: 'string', menu: 'tts_person', defaultValue: 'Cherry', literal: true}}
-                },
-                {
-                    opcode: 'k230_tts_speak', blockType: 'command', disableMonitor: true,
-                    text: this.context.t('block.k230_tts_speak'),
-                    blockIconURI: this.context.asset('assets/k230.svg'),
-                    arguments: {VALUE: {type: 'string', defaultValue: ' '}}
-                },
+                {blockType: 'separator'},
                 {
                     opcode: "k230_update_detect_result",
                     blockType: "command",
@@ -1906,6 +1889,50 @@ export default class K230VisionBlocks implements NativeExtension {
                     toolboxParentId: 'sensor__k230-vision',
                     toolboxSubcategoryLabel: this.context.t('group.online')
                 },
+                ...((this.context.variant === "hiwonder-dev-mecanum") ? [
+                    {
+                    opcode: "k230_aimecanum_set_mcp_default",
+                    blockType: "command",
+                    text: this.context.t("block.k230_aimecanum_set_mcp_default"),
+                    blockIconURI: this.context.asset('assets/k230.svg'),
+                    arguments: {
+
+                    }
+                } satisfies ExtensionBlock
+                ] : []),
+                ...((this.context.variant === "hiwonder-dev-quadruped") ? [
+                    {
+                    opcode: "k230_aiquadruped_set_mcp_default",
+                    blockType: "command",
+                    text: this.context.t("block.k230_aiquadruped_set_mcp_default"),
+                    blockIconURI: this.context.asset('assets/k230.svg'),
+                    arguments: {
+
+                    }
+                } satisfies ExtensionBlock
+                ] : []),
+                ...((this.context.variant === "hiwonder-dev-quadruped-pro") ? [
+                    {
+                    opcode: "k230_aiquadrupedpro_set_mcp_default",
+                    blockType: "command",
+                    text: this.context.t("block.k230_aiquadrupedpro_set_mcp_default"),
+                    blockIconURI: this.context.asset('assets/k230.svg'),
+                    arguments: {
+
+                    }
+                } satisfies ExtensionBlock
+                ] : []),
+                ...((this.context.variant === "hiwonder-dev-hexa") ? [
+                    {
+                    opcode: "k230_aihexa_set_mcp_default",
+                    blockType: "command",
+                    text: this.context.t("block.k230_aihexa_set_mcp_default"),
+                    blockIconURI: this.context.asset('assets/k230.svg'),
+                    arguments: {
+
+                    }
+                } satisfies ExtensionBlock
+                ] : []),
                 {
                     opcode: "k230_mcp_action_setting",
                     blockType: "command",
@@ -1962,6 +1989,7 @@ export default class K230VisionBlocks implements NativeExtension {
                         }
                     }
                 },
+                {blockType: 'separator'},
                 {
                     opcode: "k230_result_exists",
                     blockType: "Boolean",
@@ -1994,50 +2022,7 @@ export default class K230VisionBlocks implements NativeExtension {
                         }
                     }
                 },
-                ...((this.context.variant === "hiwonder-dev-mecanum") ? [
-                    {
-                    opcode: "k230_aimecanum_set_mcp_default",
-                    blockType: "command",
-                    text: this.context.t("block.k230_aimecanum_set_mcp_default"),
-                    blockIconURI: this.context.asset('assets/k230.svg'),
-                    arguments: {
-
-                    }
-                } satisfies ExtensionBlock
-                ] : []),
-                ...((this.context.variant === "hiwonder-dev-quadruped") ? [
-                    {
-                    opcode: "k230_aiquadruped_set_mcp_default",
-                    blockType: "command",
-                    text: this.context.t("block.k230_aiquadruped_set_mcp_default"),
-                    blockIconURI: this.context.asset('assets/k230.svg'),
-                    arguments: {
-
-                    }
-                } satisfies ExtensionBlock
-                ] : []),
-                ...((this.context.variant === "hiwonder-dev-quadruped-pro") ? [
-                    {
-                    opcode: "k230_aiquadrupedpro_set_mcp_default",
-                    blockType: "command",
-                    text: this.context.t("block.k230_aiquadrupedpro_set_mcp_default"),
-                    blockIconURI: this.context.asset('assets/k230.svg'),
-                    arguments: {
-
-                    }
-                } satisfies ExtensionBlock
-                ] : []),
-                ...((this.context.variant === "hiwonder-dev-hexa") ? [
-                    {
-                    opcode: "k230_aihexa_set_mcp_default",
-                    blockType: "command",
-                    text: this.context.t("block.k230_aihexa_set_mcp_default"),
-                    blockIconURI: this.context.asset('assets/k230.svg'),
-                    arguments: {
-
-                    }
-                } satisfies ExtensionBlock
-                ] : []),
+                {blockType: 'separator'},
                 ...((this.context.variant === "hiwonder-dev-mecanum" || this.context.variant === "hiwonder-dev-quadruped" || this.context.variant === "hiwonder-dev-quadruped-pro" || this.context.variant === "hiwonder-dev-hexa") ? [
                     {
                     opcode: "k230_get_default_mcp_name",
@@ -2059,6 +2044,7 @@ export default class K230VisionBlocks implements NativeExtension {
                     }
                 } satisfies ExtensionBlock
                 ] : []),
+                {blockType: 'separator'},
                 {
                     opcode: "k230_get_buzzer_params",
                     blockType: "reporter",
@@ -2258,6 +2244,30 @@ export default class K230VisionBlocks implements NativeExtension {
                             literal: true
                         }
                     }
+                },
+                {
+                    subCategory: this.context.t(product.name) + ' · ' + this.context.t('group.tts'),
+                    toolboxCategoryId: 'sensor__k230-vision__tts',
+                    toolboxParentId: 'sensor__k230-vision',
+                    toolboxSubcategoryLabel: this.context.t('group.tts')
+                },
+                {
+                    opcode: 'k230_tts_set_apikey', blockType: 'command', disableMonitor: true,
+                    text: this.context.t('block.k230_tts_set_apikey'),
+                    blockIconURI: this.context.asset('assets/k230.svg'),
+                    arguments: {VALUE: {type: 'string', defaultValue: ' '}}
+                },
+                {
+                    opcode: 'k230_tts_set_person', blockType: 'command', disableMonitor: true,
+                    text: this.context.t('block.k230_tts_set_person'),
+                    blockIconURI: this.context.asset('assets/k230.svg'),
+                    arguments: {VALUE: {type: 'string', menu: 'tts_person', defaultValue: 'Cherry', literal: true}}
+                },
+                {
+                    opcode: 'k230_tts_speak', blockType: 'command', disableMonitor: true,
+                    text: this.context.t('block.k230_tts_speak'),
+                    blockIconURI: this.context.asset('assets/k230.svg'),
+                    arguments: {VALUE: {type: 'string', defaultValue: ' '}}
                 },
                 {
                     subCategory: this.context.t(product.name) + ' · ' + this.context.t('group.face'),
