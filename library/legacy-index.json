@@ -18,10 +18,6 @@
       "module": "power/xarm-series",
       "source": "src/index.ts"
     },
-    "actuator_aimech_fan_iic_set_module_speed": {
-      "module": "output/fan",
-      "source": "src/index.ts"
-    },
     "actuator_aimech_rod_arm_init": {
       "module": "power/xarm-linkage",
       "source": "src/index.ts"
@@ -1511,19 +1507,11 @@
       "source": "src/index.ts"
     },
     "display_aiblocks_fan_iic_set_module_speed": {
-      "module": "output/fan-iic",
-      "source": "src/index.ts"
-    },
-    "display_aiblocks_oled_init": {
-      "module": "output/oled",
+      "module": "output/fan",
       "source": "src/index.ts"
     },
     "display_aiblocksboard_clear_matrix_led": {
       "module": "output/dot-matrix",
-      "source": "src/index.ts"
-    },
-    "display_aiblocksboard_digit_show_num": {
-      "module": "output/digit-display",
       "source": "src/index.ts"
     },
     "display_aiblocksboard_matrix_led": {
@@ -1602,12 +1590,8 @@
       "module": "output/dot-matrix",
       "source": "src/index.ts"
     },
-    "display_aimech_digit_show_num": {
-      "module": "output/digit-display",
-      "source": "src/index.ts"
-    },
     "display_aimech_fan_iic_set_module_speed": {
-      "module": "output/fan-iic",
+      "module": "output/fan",
       "source": "src/index.ts"
     },
     "display_aimech_matrix_led": {
@@ -1628,10 +1612,6 @@
     },
     "display_aimech_matrixLed_show_str": {
       "module": "output/dot-matrix",
-      "source": "src/index.ts"
-    },
-    "display_aimech_oled_init": {
-      "module": "output/oled",
       "source": "src/index.ts"
     },
     "display_aimech_rgb_module_breath": {
@@ -1656,66 +1636,6 @@
     },
     "display_fan_module_speed": {
       "module": "output/fan",
-      "source": "src/index.ts"
-    },
-    "display_led_close": {
-      "module": "output/rgb-light",
-      "source": "src/index.ts"
-    },
-    "display_led_color_select": {
-      "module": "output/rgb-light",
-      "source": "src/index.ts"
-    },
-    "display_mp3_init": {
-      "module": "output/mp3",
-      "source": "src/index.ts"
-    },
-    "display_mp3_play_control": {
-      "module": "output/mp3",
-      "source": "src/index.ts"
-    },
-    "display_mp3_play_mode": {
-      "module": "output/mp3",
-      "source": "src/index.ts"
-    },
-    "display_mp3_play_song_num": {
-      "module": "output/mp3",
-      "source": "src/index.ts"
-    },
-    "display_mp3_set_volume": {
-      "module": "output/mp3",
-      "source": "src/index.ts"
-    },
-    "display_oled_clear": {
-      "module": "output/oled",
-      "source": "src/index.ts"
-    },
-    "display_oled_draw_ascii": {
-      "module": "output/oled",
-      "source": "src/index.ts"
-    },
-    "display_oled_draw_hline": {
-      "module": "output/oled",
-      "source": "src/index.ts"
-    },
-    "display_oled_draw_line": {
-      "module": "output/oled",
-      "source": "src/index.ts"
-    },
-    "display_oled_draw_rect": {
-      "module": "output/oled",
-      "source": "src/index.ts"
-    },
-    "display_oled_draw_vline": {
-      "module": "output/oled",
-      "source": "src/index.ts"
-    },
-    "display_oled_point": {
-      "module": "output/oled",
-      "source": "src/index.ts"
-    },
-    "display_rgb_color_set": {
-      "module": "output/rgb-light",
       "source": "src/index.ts"
     },
     "minihexa_action_run": {
@@ -2966,22 +2886,6 @@
       "module": "input/line-4",
       "source": "src/index.ts"
     },
-    "sensor_linefollower4_init": {
-      "module": "input/line-4-rotary",
-      "source": "src/index.ts"
-    },
-    "sensor_linefollower4_one_status": {
-      "module": "input/line-4-rotary",
-      "source": "src/index.ts"
-    },
-    "sensor_linefollower4_read_offset": {
-      "module": "input/line-4-rotary",
-      "source": "src/index.ts"
-    },
-    "sensor_linefollower4_status_result": {
-      "module": "input/line-4-rotary",
-      "source": "src/index.ts"
-    },
     "sensor_linefollower6_get_value": {
       "module": "input/line-6",
       "source": "src/index.ts"
@@ -3000,22 +2904,6 @@
     },
     "sensor_linefollower6_status": {
       "module": "input/line-6",
-      "source": "src/index.ts"
-    },
-    "sensor_linefollower8_get_value": {
-      "module": "input/line-8",
-      "source": "src/index.ts"
-    },
-    "sensor_linefollower8_init": {
-      "module": "input/line-8",
-      "source": "src/index.ts"
-    },
-    "sensor_linefollower8_one_status": {
-      "module": "input/line-8",
-      "source": "src/index.ts"
-    },
-    "sensor_linefollower8_status": {
-      "module": "input/line-8",
       "source": "src/index.ts"
     },
     "sensor_mcp_setting": {

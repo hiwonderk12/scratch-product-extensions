@@ -50,7 +50,7 @@ const archive = async (directory, version, {libraryVersion = '0.1.11', conflict 
 test('real products expose the initial published baseline through one hierarchical catalog source', () => {
     const options = {profile: 'wonderlab', productsDirectory: path.join(repository, 'products')};
     const histories = readNativeProductCatalogs(options);
-    assert.equal(histories.length, 57);
+    assert.equal(histories.length, 50);
     const root = JSON.parse(fs.readFileSync(path.join(repository, 'catalog.json')));
     assert.deepEqual(createNativeRootCatalog({...options, status: 'published'}), root);
     assert.equal(root.formatVersion, 3);
@@ -62,12 +62,12 @@ test('real products expose the initial published baseline through one hierarchic
         }
     }
     const flat = createNativeRootCatalog({...options, status: 'published', layout: 'flat'});
-    assert.equal(flat.packages.length, 110);
+    assert.equal(flat.packages.length, 96);
     assert.equal(validateNativeReleaseCatalog(flat, options), flat);
     assert.equal(validateNativeReleaseCatalog(root, options), root);
     const index = createNativeRootCatalog({...options, status: 'published'});
     assert.equal(index.formatVersion, 3);
-    assert.equal(index.products.length, 57);
+    assert.equal(index.products.length, 50);
     assert.equal(validateNativeReleaseCatalog(index, options), index);
 });
 
@@ -149,7 +149,7 @@ test('CLI root generation uses product catalogs without any local archives and r
     const output = execFileSync(process.execPath, [cli, 'catalog', '--products', path.join(repository, 'products'),
         '--status', 'published', '--output', outputFile], {cwd: repository, encoding: 'utf8'});
     assert.match(output, /未复验历史ZIP/);
-    assert.equal(JSON.parse(fs.readFileSync(outputFile)).products.length, 57);
+    assert.equal(JSON.parse(fs.readFileSync(outputFile)).products.length, 50);
     assert.throws(() => execFileSync(process.execPath, [cli, 'catalog', '--products', path.join(repository, 'products'),
         '--input', directory, '--output', path.join(directory, 'bad.json')], {cwd: repository, stdio: 'pipe'}));
     assert.equal(fs.existsSync(path.join(directory, 'bad.json')), false);

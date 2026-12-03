@@ -57,7 +57,13 @@ test('release prepare 区分 new/updated/unchanged、阻止回退并生成完整
     const repo = path.join(tmp, 'repo');
     copyRepoSubset(repo);
 
-    // 模拟 light-sensor 源码升至 9.0.0，aimech 保持与 catalog 一致，并新加无 catalog 的新模块。
+    // 模拟 light-sensor 源码升至 9.0.0，aimech 保持与 catalog 最新已发布版本一致，并新加无 catalog 的新模块。
+    const aimechCatalog = JSON.parse(fs.readFileSync(path.join(repo, 'products/robots/aimech/catalog.json'), 'utf8'));
+    const aimechMetaFile = path.join(repo, 'products/robots/aimech/metadata.json');
+    const aimechMeta = JSON.parse(fs.readFileSync(aimechMetaFile, 'utf8'));
+    aimechMeta.version = aimechCatalog.packages[aimechCatalog.packages.length - 1].version;
+    fs.writeFileSync(aimechMetaFile, JSON.stringify(aimechMeta, null, 2) + '\n');
+
     const lightMetaFile = path.join(repo, 'products/input/light-sensor/metadata.json');
     const lightMeta = JSON.parse(fs.readFileSync(lightMetaFile, 'utf8'));
     lightMeta.version = '9.0.0';
@@ -130,7 +136,7 @@ test('release prepare 区分 new/updated/unchanged、阻止回退并生成完整
 test('release audit 通过当前真实全库离线结构审计', async () => {
     const report = await auditReleaseCatalog({root}, JSZip);
     assert.equal(report.ok, true);
-    assert.equal(report.totalProducts >= 57, true);
+    assert.equal(report.totalProducts >= 50, true);
     assert.equal(report.alignment.regressionCount, 0);
 
     const cliJson = JSON.parse(execFileSync(process.execPath, [cliPath, 'release', 'audit', '--json'], {

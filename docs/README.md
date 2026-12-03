@@ -40,11 +40,11 @@
 
 主板直控动力模块：[主控适配边界](../products/power/README.md)。长电机、180°和 360°直接舵机的旧版支持仅为 AIBlocksBoard，不属于当前七主控的可用模块，三项已提供 class 和四语，使用 `hiwonder-direct`，不能以 IIC 转 PWM 或总线舵机实现替代。
 
-巡线系列：[四路](../products/input/line-4/docs/README.md)、[旋钮四路](../products/input/line-4-rotary/docs/README.md)、[六路](../products/input/line-6/docs/README.md)、[八路](../products/input/line-8/docs/README.md)。重点是独立 SDK 对象、位掩码与连续通道编号的区别、亮灭模板选择及 LINE shadow；八路仅保留实现，不代表公开支持已开放。
+巡线系列：[四路](../products/input/line-4/docs/README.md)、[六路](../products/input/line-6/docs/README.md)。重点是独立 SDK 对象、位掩码与连续通道编号的区别、亮灭模板选择及 LINE shadow。
 
 输入模块维护示例：[颜色识别](../products/input/color-sensor/docs/README.md)、[外接 IMU](../products/input/imu-sensor/docs/README.md)、[温湿度](../products/input/temperature-humidity/docs/README.md)、[普通超声波](../products/input/ultrasonic/docs/README.md)、[LED 超声波](../products/input/led-ultrasonic/docs/README.md)。重点区分显式初始化、主控对象隔离、菜单协议值及未开放支持。
 
-输出模块维护示例：[点阵屏](../products/output/dot-matrix/docs/README.md)说明多驱动与独立端口，[RGB 灯带](../products/output/rgb-light/docs/README.md)说明颜色与全部灯分支，[MP3](../products/output/mp3/docs/README.md)说明显式初始化和命令菜单。源码存在不代表主控支持已开放。
+输出模块维护示例：[点阵屏](../products/output/dot-matrix/docs/README.md)说明多驱动与独立端口，[风扇](../products/output/fan/docs/README.md)与[RGB 灯模块](../products/output/rgb-module/docs/README.md)说明端口与颜色分支。
 
 ## 文档约定
 

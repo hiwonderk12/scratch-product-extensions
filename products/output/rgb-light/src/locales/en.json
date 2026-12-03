@@ -1,7 +1,0 @@
-{
-    "product.name": "RGB strip",
-    "block.rgb_color_set": "Set RGB light strip port [PORT] [NUMS] red [RED] green [GREEN] blue [BLUE]",
-    "block.led_color_select": "Set RGB light strip port [PORT] [NUMS] to [COLOR]",
-    "block.led_close": "Close RGB light strip port [PORT] [NUMS]",
-    "menu.nums.all": "All"
-}

@@ -1,7 +1,0 @@
-{
-    "product.name": "4 巡線感應器",
-    "block.linefollower4_init": "初始化旋鈕四路巡線感知器IIC介面 [PORT]",
-    "block.linefollower4_one_status": "四路巡線感知器頻道 [NUM] 辨識到 [LINE]",
-    "block.linefollower4_status_result": "四路巡線感知器頻道辨識到 [VALUE]",
-    "block.linefollower4_read_offset": "取得四路巡線感知器偏差值"
-}

@@ -1,5 +1,0 @@
-{
-    "product.name": "팬 모듈",
-    "block.aiblocks_fan_iic_set_module_speed": "팬 인터페이스 [PORT] 속도 [SPEED] 설정",
-    "block.aimech_fan_iic_set_module_speed": "팬 인터페이스 [PORT] 속도 [SPEED] 설정"
-}

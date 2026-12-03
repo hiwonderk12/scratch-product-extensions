@@ -156,19 +156,6 @@
         }
       }
     },
-    "input/line-4-rotary": {
-      "variant": "hiwonder-dev-port",
-      "legacyNamespaces": [
-        "sensor"
-      ],
-      "portGroups": {
-        "sensor.aimech_iicport": {
-          "bindings": {
-            "sensor_linefollower4_init.PORT": "1"
-          }
-        }
-      }
-    },
     "input/imu-sensor": {
       "variant": "hiwonder-dev-port",
       "legacyNamespaces": [
@@ -270,12 +257,12 @@
     "output/fan": {
       "variant": "hiwonder-dev-port",
       "legacyNamespaces": [
-        "actuator"
+        "display"
       ],
       "portGroups": {
-        "actuator.aimech_iicport": {
+        "display.aimech_iicport": {
           "bindings": {
-            "actuator_aimech_fan_iic_set_module_speed.PORT": "1"
+            "display_aimech_fan_iic_set_module_speed.PORT": "1"
           }
         }
       }
@@ -325,45 +312,6 @@
             "display_aimech_rgb_module_breath_one.PORT": "1",
             "display_aimech_rgb_module_breath.PORT": "1",
             "display_aimech_rgb_module_close.PORT": "1"
-          }
-        }
-      }
-    },
-    "output/digit-display": {
-      "variant": "hiwonder-dev-port",
-      "legacyNamespaces": [
-        "display"
-      ],
-      "portGroups": {
-        "display.aimech_iicport": {
-          "bindings": {
-            "display_aimech_digit_show_num.PORT": "1"
-          }
-        }
-      }
-    },
-    "output/oled": {
-      "variant": "hiwonder-dev-port",
-      "legacyNamespaces": [
-        "display"
-      ],
-      "portGroups": {
-        "display.aimech_iicport": {
-          "bindings": {
-            "display_aimech_oled_init.PORT": "1"
-          }
-        }
-      }
-    },
-    "output/fan-iic": {
-      "variant": "hiwonder-dev-port",
-      "legacyNamespaces": [
-        "display"
-      ],
-      "portGroups": {
-        "display.aimech_iicport": {
-          "bindings": {
-            "display_aimech_fan_iic_set_module_speed.PORT": "1"
           }
         }
       }

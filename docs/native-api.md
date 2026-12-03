@@ -371,7 +371,7 @@ Python 直接内联字符串；确有独立职责的复杂资源仍可使用 `co
 
 常规输入使用单 index、集中四语和内联 Python。颜色/IMU/温湿度/LED 超声波的初始化积木收集对象，其余读取/控制不隐式创建硬件；普通超声波在 reporter 中按端口收集 sonar_PORT。外接 imu_sensor、主控 imu、LED sonar 不能互相覆盖。LED 的 COLOR.rgb 与 slider255 保留真实控件生成，呼吸周期输入秒转毫秒。产品示例从[文档入口](README.md)进入；普通超声波当前无公开主控支持项。
 
-点阵屏通过 getInfo/getPython 共同选择 DEV、AiDoggy DEV 端口或 IIC 分支；`{MATRIX.bitmap}` 生成位图，ledmatrix 的实际 Scratch shadow 为 led_matrix。RGB 灯带的 square_color 使用 `{COLOR.rgb}`，NUMS=15 为全部灯分支。MP3 的显式初始化和控制菜单分支保留旧规则。三包说明分别见[点阵屏](../products/output/dot-matrix/docs/README.md)、[灯带](../products/output/rgb-light/docs/README.md)、[MP3](../products/output/mp3/docs/README.md)，后两者没有实际主控开放配置。
+点阵屏通过 getInfo/getPython 共同选择 DEV、AiDoggy DEV 端口或 IIC 分支；`{MATRIX.bitmap}` 生成位图，ledmatrix 的实际 Scratch shadow 为 led_matrix。示例说明见[点阵屏](../products/output/dot-matrix/docs/README.md)。
 
 在配套客户端选择受支持主控，再从“用户拓展”导入压缩包。支持关系来自包内配置；暂不支持当前主控的包可先保存为未加载状态。可独立加载、移除、删除或导出每个模块，缓存按 WonderLab/WonderCode profile 隔离。
 

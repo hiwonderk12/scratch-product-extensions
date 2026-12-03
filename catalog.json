@@ -56,16 +56,8 @@
       "catalog": "products/input/line-4/catalog.json"
     },
     {
-      "moduleId": "input/line-4-rotary",
-      "catalog": "products/input/line-4-rotary/catalog.json"
-    },
-    {
       "moduleId": "input/line-6",
       "catalog": "products/input/line-6/catalog.json"
-    },
-    {
-      "moduleId": "input/line-8",
-      "catalog": "products/input/line-8/catalog.json"
     },
     {
       "moduleId": "input/p4c5",
@@ -112,10 +104,6 @@
       "catalog": "products/input/wonder-mind/catalog.json"
     },
     {
-      "moduleId": "output/digit-display",
-      "catalog": "products/output/digit-display/catalog.json"
-    },
-    {
       "moduleId": "output/dot-matrix",
       "catalog": "products/output/dot-matrix/catalog.json"
     },
@@ -126,22 +114,6 @@
     {
       "moduleId": "output/fan",
       "catalog": "products/output/fan/catalog.json"
-    },
-    {
-      "moduleId": "output/fan-iic",
-      "catalog": "products/output/fan-iic/catalog.json"
-    },
-    {
-      "moduleId": "output/mp3",
-      "catalog": "products/output/mp3/catalog.json"
-    },
-    {
-      "moduleId": "output/oled",
-      "catalog": "products/output/oled/catalog.json"
-    },
-    {
-      "moduleId": "output/rgb-light",
-      "catalog": "products/output/rgb-light/catalog.json"
     },
     {
       "moduleId": "output/rgb-module",

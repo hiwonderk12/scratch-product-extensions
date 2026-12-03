@@ -17,7 +17,7 @@ const moduleId = 'controllers/aiblocksboard';
 test('handwritten controller compiles, packs its real icon and enters the official download catalog', async () => {
     const collected = collectNativeModule(repository, moduleId, typescript);
     assert.equal(collected.descriptor.id, 'aiblocksboard');
-    assert.equal(collected.descriptor.version, '0.0.3');
+    assert.equal(collected.descriptor.version, '0.0.4');
     assert.match(collected.files['index.cjs'], /class AIBlocksBoard/);
     const library = JSON.parse(collected.files['library.json']);
     assert.equal(library.products.aiblocksboard.product, moduleId);
@@ -45,7 +45,7 @@ for (const [id, count, expectedProducts] of [
         assert.equal(collected.descriptor.namespace, 'actuator');
         assert.deepEqual(collected.descriptor.supportedLocales, ['zh-cn', 'en', 'zh-tw', 'ko']);
         const library = JSON.parse(collected.files['library.json']);
-        assert.equal(library.version, '0.0.4');
+        assert.equal(library.version, '0.0.6');
         assert.deepEqual(Object.keys(library.products).filter(productId => library.products[productId].modules[`power/${id}`]).sort(),
             expectedProducts);
         const module = {exports: {}};

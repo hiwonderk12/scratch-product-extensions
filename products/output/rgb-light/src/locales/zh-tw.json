@@ -1,7 +1,0 @@
-{
-    "product.name": "RGB 燈帶",
-    "block.rgb_color_set": "設定燈帶接口 [PORT] [NUMS] 紅色 [RED] 綠色 [GREEN] 藍色 [BLUE]",
-    "block.led_color_select": "設定燈帶接口 [PORT] [NUMS] 顏色 [COLOR]",
-    "block.led_close": "關閉燈帶接口 [PORT] [NUMS]",
-    "menu.nums.all": "全部"
-}

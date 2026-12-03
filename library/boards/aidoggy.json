@@ -144,19 +144,6 @@
     "output/fan": {
       "variant": "hiwonder-dev-port-aidoggy",
       "legacyNamespaces": [
-        "actuator"
-      ],
-      "portGroups": {
-        "actuator.aidoggy_iicport": {
-          "bindings": {
-            "actuator_aimech_fan_iic_set_module_speed.PORT": "3"
-          }
-        }
-      }
-    },
-    "output/fan-iic": {
-      "variant": "hiwonder-dev-port-aidoggy",
-      "legacyNamespaces": [
         "display"
       ],
       "portGroups": {

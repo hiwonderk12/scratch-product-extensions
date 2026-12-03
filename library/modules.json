@@ -73,18 +73,8 @@
       "sourceState": "native-source"
     },
     {
-      "moduleId": "input/line-4-rotary",
-      "metadata": "products/input/line-4-rotary/metadata.json",
-      "sourceState": "native-source"
-    },
-    {
       "moduleId": "input/line-6",
       "metadata": "products/input/line-6/metadata.json",
-      "sourceState": "native-source"
-    },
-    {
-      "moduleId": "input/line-8",
-      "metadata": "products/input/line-8/metadata.json",
       "sourceState": "native-source"
     },
     {
@@ -148,11 +138,6 @@
       "sourceState": "native-source"
     },
     {
-      "moduleId": "output/digit-display",
-      "metadata": "products/output/digit-display/metadata.json",
-      "sourceState": "native-source"
-    },
-    {
       "moduleId": "output/dot-matrix",
       "metadata": "products/output/dot-matrix/metadata.json",
       "sourceState": "native-source"
@@ -165,26 +150,6 @@
     {
       "moduleId": "output/fan",
       "metadata": "products/output/fan/metadata.json",
-      "sourceState": "native-source"
-    },
-    {
-      "moduleId": "output/fan-iic",
-      "metadata": "products/output/fan-iic/metadata.json",
-      "sourceState": "native-source"
-    },
-    {
-      "moduleId": "output/mp3",
-      "metadata": "products/output/mp3/metadata.json",
-      "sourceState": "native-source"
-    },
-    {
-      "moduleId": "output/oled",
-      "metadata": "products/output/oled/metadata.json",
-      "sourceState": "native-source"
-    },
-    {
-      "moduleId": "output/rgb-light",
-      "metadata": "products/output/rgb-light/metadata.json",
       "sourceState": "native-source"
     },
     {
