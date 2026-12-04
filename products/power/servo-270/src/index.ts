@@ -37,8 +37,8 @@ export default class Servo270Blocks implements NativeExtension {
                 aidoggy_servo: {
                     acceptReporters: false,
                     items: [
-                        {text: "S1", value: "1"},
-                        {text: "S2", value: "2"},
+                        {text: "P1", value: "1"},
+                        {text: "P2", value: "2"},
                         {text: this.context.t('menu.aidoggy_servo.0'), value: "0"}
                     ]
                 }

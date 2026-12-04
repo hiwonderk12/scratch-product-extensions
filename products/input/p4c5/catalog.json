@@ -24,11 +24,11 @@
     },
     {
       "moduleId": "input/p4c5",
-      "version": "0.0.6",
+      "version": "0.0.8",
       "libraryVersion": "0.0.7",
       "status": "published",
-      "asset": "p4c5-0.0.6.zip",
-      "downloadUrl": "https://github.com/hiwonderk12/scratch-product-extensions/releases/download/wonderlab-library-v0.0.7/p4c5-0.0.6.zip",
+      "asset": "p4c5-0.0.8.zip",
+      "downloadUrl": "https://github.com/hiwonderk12/scratch-product-extensions/releases/download/wonderlab-library-v0.0.7/p4c5-0.0.8.zip",
       "tag": "wonderlab-library-v0.0.7"
     }
   ]
