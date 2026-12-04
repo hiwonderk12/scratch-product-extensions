@@ -74,6 +74,27 @@ export default class Line4Blocks implements NativeExtension {
                     items: ['1', '2', '3', '4'].map(value => ({text: value, value})),
                     acceptReporters: false
                 },
+                linedot: {
+                    acceptReporters: false,
+                    items: [
+                        {text: '◌ ◌ ◌ ◌', value: '0'},
+                        {text: '◌ ● ● ◌', value: '6'},
+                        {text: '◌ ◌ ● ◌', value: '4'},
+                        {text: '◌ ● ◌ ◌', value: '2'},
+                        {text: '● ◌ ◌ ●', value: '9'},
+                        {text: '● ● ● ●', value: '15'},
+                        {text: '● ◌ ● ●', value: '13'},
+                        {text: '● ● ◌ ●', value: '11'},
+                        {text: '● ◌ ◌ ◌', value: '1'},
+                        {text: '● ● ● ◌', value: '7'},
+                        {text: '● ◌ ● ◌', value: '5'},
+                        {text: '● ● ◌ ◌', value: '3'},
+                        {text: '◌ ◌ ◌ ●', value: '8'},
+                        {text: '◌ ● ● ●', value: '14'},
+                        {text: '◌ ◌ ● ●', value: '12'},
+                        {text: '◌ ● ◌ ●', value: '10'}
+                    ]
+                },
                 linedot2: {
                     items: [
                         {
@@ -156,8 +177,10 @@ export default class Line4Blocks implements NativeExtension {
                     blockIconURI: this.context.asset('assets/linefollow.svg'),
                     arguments: {
                         LINE: {
-                            type: "line4",
-                            defaultValue: "00"
+                            type: "string",
+                            defaultValue: "0",
+                            menu: "linedot",
+                            literal: true
                         }
                     }
                 },
@@ -197,7 +220,7 @@ export default class Line4Blocks implements NativeExtension {
         };
     }
 
-    // 仅初始化积木收集独立设备对象；亮灭由选择器区分 == 0 与 > 0，LINE 值直接组成十六进制。
+    // 仅初始化积木收集独立设备对象；亮灭由选择器区分 == 0 与 > 0。
     getPython (): Record<string, PythonTemplate> {
         this.checkAdapter();
         const board = this.context.variant === 'hiwonder-iic';
@@ -223,7 +246,7 @@ export default class Line4Blocks implements NativeExtension {
                 }
             },
             linefollower_status: {
-                template: "linefollow.get_result_data() == 0x{LINE}"
+                template: "linefollow.get_result_data() == {LINE}"
             },
             linefollower_status_result: {
                 template: "linefollow.get_result_data() == 0x{VALUE}"

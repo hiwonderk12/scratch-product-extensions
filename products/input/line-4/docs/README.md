@@ -12,7 +12,7 @@
 | - | - |
 | aimech_linefollower_init | 显式初始化 linefollow |
 | linefollower_one_status | NUM 是 1/2/4/8 位掩码；LINE=0 为 (result & NUM) == 0，LINE=1 为 (result & NUM) > 0 |
-| linefollower_status | LINE 使用 line4，默认 00，生成 result == 0x{LINE} |
+| linefollower_status | LINE 使用 linedot 菜单，默认全空（0），生成 `result == {LINE}`，菜单值为十进制 0～15 |
 | linefollower_status_result | VALUE 使用 line4，默认 00，生成 result == 0x{VALUE} |
 | linefollower_read_offset | linefollow.read_offset() |
 

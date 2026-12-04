@@ -2985,6 +2985,10 @@
       "module": "input/p4c5-offline",
       "source": "src/index.ts"
     },
+    "sensor_p4c5_offline_face_id_update": {
+      "module": "input/p4c5-offline",
+      "source": "src/index.ts"
+    },
     "sensor_p4c5_offline_face_update": {
       "module": "input/p4c5-offline",
       "source": "src/index.ts"
@@ -3033,6 +3037,14 @@
       "module": "input/p4c5-offline",
       "source": "src/index.ts"
     },
+    "sensor_p4c5_offline_get_center_ocr_result": {
+      "module": "input/p4c5-offline",
+      "source": "src/index.ts"
+    },
+    "sensor_p4c5_offline_get_center_ocr_text": {
+      "module": "input/p4c5-offline",
+      "source": "src/index.ts"
+    },
     "sensor_p4c5_offline_get_center_pedestrian_result": {
       "module": "input/p4c5-offline",
       "source": "src/index.ts"
@@ -3062,6 +3074,14 @@
       "source": "src/index.ts"
     },
     "sensor_p4c5_offline_get_face_count": {
+      "module": "input/p4c5-offline",
+      "source": "src/index.ts"
+    },
+    "sensor_p4c5_offline_get_face_id_result": {
+      "module": "input/p4c5-offline",
+      "source": "src/index.ts"
+    },
+    "sensor_p4c5_offline_get_learned_face_count": {
       "module": "input/p4c5-offline",
       "source": "src/index.ts"
     },
@@ -3105,6 +3125,10 @@
       "module": "input/p4c5-offline",
       "source": "src/index.ts"
     },
+    "sensor_p4c5_offline_is_detect_face_id": {
+      "module": "input/p4c5-offline",
+      "source": "src/index.ts"
+    },
     "sensor_p4c5_offline_is_detect_gesture": {
       "module": "input/p4c5-offline",
       "source": "src/index.ts"
@@ -3113,7 +3137,15 @@
       "module": "input/p4c5-offline",
       "source": "src/index.ts"
     },
+    "sensor_p4c5_offline_is_detect_learned_face": {
+      "module": "input/p4c5-offline",
+      "source": "src/index.ts"
+    },
     "sensor_p4c5_offline_is_detect_line": {
+      "module": "input/p4c5-offline",
+      "source": "src/index.ts"
+    },
+    "sensor_p4c5_offline_is_detect_ocr": {
       "module": "input/p4c5-offline",
       "source": "src/index.ts"
     },
@@ -3142,6 +3174,10 @@
       "source": "src/index.ts"
     },
     "sensor_p4c5_offline_line_update": {
+      "module": "input/p4c5-offline",
+      "source": "src/index.ts"
+    },
+    "sensor_p4c5_offline_ocr_update": {
       "module": "input/p4c5-offline",
       "source": "src/index.ts"
     },

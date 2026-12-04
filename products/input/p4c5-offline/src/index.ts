@@ -14,6 +14,13 @@ export default class P4C5Offline implements NativeExtension {
     // 仅接受已登记的 AiDoggy 适配，其他主控不能借共享名字生成不同固件接口。
     getInfo (): ExtensionInfo {
         if (this.context.variant !== 'hiwonder-aidoggy') throw new Error('input/p4c5-offline: 不支持此适配');
+        const boxParams = [
+            {text: this.context.t("menu.p4c5offline_color_result.1"), value: "x"},
+            {text: this.context.t("menu.p4c5offline_color_result.2"), value: "y"},
+            {text: this.context.t("menu.p4c5offline_color_result.3"), value: "width"},
+            {text: this.context.t("menu.p4c5offline_color_result.4"), value: "height"}
+        ];
+        const boxConfidenceParams = [...boxParams, {text: this.context.t("menu.p4c5offline_confidence"), value: "confidence"}];
         return {
             id: "sensor",
             "name": this.context.t("product.name"),
@@ -425,6 +432,10 @@ export default class P4C5Offline implements NativeExtension {
                         {
                             "text": this.context.t("menu.p4c5offline_work_mode.10"),
                             "value": "MODE_QRCODE"
+                        },
+                        {
+                            "text": this.context.t("menu.p4c5offline_work_mode.11"),
+                            "value": "MODE_OCR"
                         }
                     ]
                 },
@@ -479,52 +490,9 @@ export default class P4C5Offline implements NativeExtension {
                         }
                     ]
                 },
-                "p4c5offline_color_result": {
-                    "acceptReporters": false,
-                    "items": [
-                        {
-                            "text": this.context.t("menu.p4c5offline_color_result.1"),
-                            "value": "x"
-                        },
-                        {
-                            "text": this.context.t("menu.p4c5offline_color_result.2"),
-                            "value": "y"
-                        },
-                        {
-                            "text": this.context.t("menu.p4c5offline_color_result.3"),
-                            "value": "width"
-                        },
-                        {
-                            "text": this.context.t("menu.p4c5offline_color_result.4"),
-                            "value": "height"
-                        }
-                    ]
-                },
-                "p4c5offline_color_id_result": {
-                    "acceptReporters": false,
-                    "items": [
-                        {
-                            "text": this.context.t("menu.p4c5offline_color_result.0"),
-                            "value": "index"
-                        },
-                        {
-                            "text": this.context.t("menu.p4c5offline_color_result.1"),
-                            "value": "x"
-                        },
-                        {
-                            "text": this.context.t("menu.p4c5offline_color_result.2"),
-                            "value": "y"
-                        },
-                        {
-                            "text": this.context.t("menu.p4c5offline_color_result.3"),
-                            "value": "width"
-                        },
-                        {
-                            "text": this.context.t("menu.p4c5offline_color_result.4"),
-                            "value": "height"
-                        }
-                    ]
-                },
+                "p4c5offline_color_result": {acceptReporters: false, items: boxParams},
+                "p4c5offline_face_id_result": {acceptReporters: false, items: boxConfidenceParams},
+                "p4c5offline_ocr_result": {acceptReporters: false, items: boxConfidenceParams},
                 "p4c5offline_cat_dog_list": {
                     "acceptReporters": false,
                     "items": [
@@ -1171,7 +1139,7 @@ export default class P4C5Offline implements NativeExtension {
                         PARAM: {
                             "type": "string",
                             "defaultValue": "x",
-                            "menu": "p4c5offline_color_id_result",
+                            "menu": "p4c5offline_color_result",
                             "literal": true
                         }
                     }
@@ -1408,6 +1376,65 @@ export default class P4C5Offline implements NativeExtension {
                             "type": "string",
                             "defaultValue": "x",
                             "menu": "p4c5offline_color_result",
+                            "literal": true
+                        }
+                    }
+                },
+                {
+                    subCategory: this.context.t(product.name) + ' · ' + this.context.t("group.face_id"),
+                    toolboxCategoryId: 'sensor__p4c5-offline__face-id',
+                    toolboxParentId: 'sensor__p4c5-offline',
+                    toolboxSubcategoryLabel: this.context.t("group.face_id")
+                },
+                {
+                    opcode: "p4c5_offline_face_id_update",
+                    "blockType": "command",
+                    "text": this.context.t("block.p4c5_offline_face_id_update"),
+                    "arguments": {}
+                },
+                {blockType: 'separator'},
+                {
+                    opcode: "p4c5_offline_is_detect_learned_face",
+                    "blockType": "Boolean",
+                    "text": this.context.t("block.p4c5_offline_is_detect_learned_face"),
+                    "isEdgeActivated": false,
+                    "disableMonitor": true,
+                    "arguments": {}
+                },
+                {
+                    opcode: "p4c5_offline_get_learned_face_count",
+                    "blockType": "reporter",
+                    "text": this.context.t("block.p4c5_offline_get_learned_face_count"),
+                    "disableMonitor": true,
+                    "arguments": {}
+                },
+                {
+                    opcode: "p4c5_offline_is_detect_face_id",
+                    "blockType": "Boolean",
+                    "text": this.context.t("block.p4c5_offline_is_detect_face_id"),
+                    "isEdgeActivated": false,
+                    "disableMonitor": true,
+                    "arguments": {
+                        "ID": {
+                            "type": "number",
+                            "defaultValue": 1
+                        }
+                    }
+                },
+                {
+                    opcode: "p4c5_offline_get_face_id_result",
+                    "blockType": "reporter",
+                    "text": this.context.t("block.p4c5_offline_get_face_id_result"),
+                    "disableMonitor": true,
+                    "arguments": {
+                        "ID": {
+                            "type": "number",
+                            "defaultValue": 1
+                        },
+                        "PARAM": {
+                            "type": "string",
+                            "menu": "p4c5offline_face_id_result",
+                            "defaultValue": "x",
                             "literal": true
                         }
                     }
@@ -1727,6 +1754,48 @@ export default class P4C5Offline implements NativeExtension {
                             "literal": true
                         }
                     }
+                },
+                {
+                    subCategory: this.context.t(product.name) + ' · ' + this.context.t("group.ocr"),
+                    toolboxCategoryId: 'sensor__p4c5-offline__ocr',
+                    toolboxParentId: 'sensor__p4c5-offline',
+                    toolboxSubcategoryLabel: this.context.t("group.ocr")
+                },
+                {
+                    opcode: "p4c5_offline_ocr_update",
+                    "blockType": "command",
+                    "text": this.context.t("block.p4c5_offline_ocr_update"),
+                    "arguments": {}
+                },
+                {blockType: 'separator'},
+                {
+                    opcode: "p4c5_offline_is_detect_ocr",
+                    "blockType": "Boolean",
+                    "text": this.context.t("block.p4c5_offline_is_detect_ocr"),
+                    "isEdgeActivated": false,
+                    "disableMonitor": true,
+                    "arguments": {}
+                },
+                {
+                    opcode: "p4c5_offline_get_center_ocr_text",
+                    "blockType": "reporter",
+                    "text": this.context.t("block.p4c5_offline_get_center_ocr_text"),
+                    "disableMonitor": true,
+                    "arguments": {}
+                },
+                {
+                    opcode: "p4c5_offline_get_center_ocr_result",
+                    "blockType": "reporter",
+                    "text": this.context.t("block.p4c5_offline_get_center_ocr_result"),
+                    "disableMonitor": true,
+                    "arguments": {
+                        "POINT": {
+                            "type": "string",
+                            "menu": "p4c5offline_ocr_result",
+                            "defaultValue": "x",
+                            "literal": true
+                        }
+                    }
                 }
             ]
         };
@@ -1865,6 +1934,33 @@ export default class P4C5Offline implements NativeExtension {
             },
             "p4c5_offline_get_center_face_result": {
                 "template": "P4C5offline.getResultNearCenter(\"face\",\"{PARAM}\")"
+            },
+            "p4c5_offline_face_id_update": {
+                "template": "P4C5offline.update(\"face_id\")"
+            },
+            "p4c5_offline_is_detect_learned_face": {
+                "template": "any(face.get(\"id\", -1) != -1 for face in (P4C5offline.get_face_id_result() or []))"
+            },
+            "p4c5_offline_get_learned_face_count": {
+                "template": "sum(1 for face in (P4C5offline.get_face_id_result() or []) if face.get(\"id\", -1) != -1)"
+            },
+            "p4c5_offline_is_detect_face_id": {
+                "template": "P4C5offline.getResultAssign(\"face_id\", \"id\", {ID}) is not None"
+            },
+            "p4c5_offline_get_face_id_result": {
+                "template": "P4C5offline.getResultAssignKey(\"face_id\", \"id\", {ID}, \"{PARAM}\")"
+            },
+            "p4c5_offline_ocr_update": {
+                "template": "P4C5offline.update(\"ocr\")"
+            },
+            "p4c5_offline_is_detect_ocr": {
+                "template": "P4C5offline.result_available(\"ocr\")"
+            },
+            "p4c5_offline_get_center_ocr_text": {
+                "template": "P4C5offline.getResultNearCenter(\"ocr\", \"text\")"
+            },
+            "p4c5_offline_get_center_ocr_result": {
+                "template": "P4C5offline.getResultNearCenter(\"ocr\", \"{POINT}\")"
             },
             "p4c5_offline_cat_dog_update": {
                 "template": "P4C5offline.update(\"cat\")\nP4C5offline.update(\"dog\")"
