@@ -36,8 +36,8 @@ test('handwritten controller compiles, packs its real icon and enters the offici
 
 for (const [id, expectedVersion, count, expectedProducts] of [
     ['long-motor', '0.0.3', 14, ['aiblocksboard']],
-    ['servo-180', '0.0.2', 3, ['aiblocksboard', 'aidoggy']],
-    ['servo-360', '0.0.2', 3, ['aiblocksboard']]
+    ['servo-180', '0.0.3', 3, ['aiblocksboard', 'aidoggy']],
+    ['servo-360', '0.0.3', 3, ['aiblocksboard']]
 ]) {
     test(`direct power ${id} compiles and packs only its verified controller support`, async () => {
         const collected = collectNativeModule(repository, `power/${id}`, typescript);
@@ -45,7 +45,7 @@ for (const [id, expectedVersion, count, expectedProducts] of [
         assert.equal(collected.descriptor.namespace, 'actuator');
         assert.deepEqual(collected.descriptor.supportedLocales, ['zh-cn', 'en', 'zh-tw', 'ko']);
         const library = JSON.parse(collected.files['library.json']);
-        assert.equal(library.version, '0.0.6');
+        assert.equal(library.version, '0.0.7');
         assert.deepEqual(Object.keys(library.products).filter(productId => library.products[productId].modules[`power/${id}`]).sort(),
             expectedProducts);
         const module = {exports: {}};

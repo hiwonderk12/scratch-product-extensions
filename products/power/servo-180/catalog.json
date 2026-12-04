@@ -21,6 +21,15 @@
       "asset": "servo-180-0.0.2.zip",
       "downloadUrl": "https://github.com/hiwonderk12/scratch-product-extensions/releases/download/wonderlab-library-v0.0.3/servo-180-0.0.2.zip",
       "tag": "wonderlab-library-v0.0.3"
+    },
+    {
+      "moduleId": "power/servo-180",
+      "version": "0.0.3",
+      "libraryVersion": "0.0.7",
+      "status": "published",
+      "asset": "servo-180-0.0.3.zip",
+      "downloadUrl": "https://github.com/hiwonderk12/scratch-product-extensions/releases/download/wonderlab-library-v0.0.7/servo-180-0.0.3.zip",
+      "tag": "wonderlab-library-v0.0.7"
     }
   ]
 }

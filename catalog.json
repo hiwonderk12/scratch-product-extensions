@@ -52,6 +52,10 @@
       "catalog": "products/input/light-sensor/catalog.json"
     },
     {
+      "moduleId": "input/light-sensor-io",
+      "catalog": "products/input/light-sensor-io/catalog.json"
+    },
+    {
       "moduleId": "input/line-4",
       "catalog": "products/input/line-4/catalog.json"
     },
@@ -86,6 +90,10 @@
     {
       "moduleId": "input/touch-sensor",
       "catalog": "products/input/touch-sensor/catalog.json"
+    },
+    {
+      "moduleId": "input/touch-sensor-io",
+      "catalog": "products/input/touch-sensor-io/catalog.json"
     },
     {
       "moduleId": "input/ultrasonic",

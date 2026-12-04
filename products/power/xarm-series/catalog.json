@@ -21,6 +21,15 @@
       "asset": "xarm-series-0.0.2.zip",
       "downloadUrl": "https://github.com/hiwonderk12/scratch-product-extensions/releases/download/wonderlab-library-v0.0.3/xarm-series-0.0.2.zip",
       "tag": "wonderlab-library-v0.0.3"
+    },
+    {
+      "moduleId": "power/xarm-series",
+      "version": "0.0.3",
+      "libraryVersion": "0.0.7",
+      "status": "published",
+      "asset": "xarm-series-0.0.3.zip",
+      "downloadUrl": "https://github.com/hiwonderk12/scratch-product-extensions/releases/download/wonderlab-library-v0.0.7/xarm-series-0.0.3.zip",
+      "tag": "wonderlab-library-v0.0.7"
     }
   ]
 }

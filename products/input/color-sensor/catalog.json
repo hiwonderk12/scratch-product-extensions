@@ -21,6 +21,15 @@
       "asset": "color-sensor-0.0.2.zip",
       "downloadUrl": "https://github.com/hiwonderk12/scratch-product-extensions/releases/download/wonderlab-library-v0.0.3/color-sensor-0.0.2.zip",
       "tag": "wonderlab-library-v0.0.3"
+    },
+    {
+      "moduleId": "input/color-sensor",
+      "version": "0.0.3",
+      "libraryVersion": "0.0.7",
+      "status": "published",
+      "asset": "color-sensor-0.0.3.zip",
+      "downloadUrl": "https://github.com/hiwonderk12/scratch-product-extensions/releases/download/wonderlab-library-v0.0.7/color-sensor-0.0.3.zip",
+      "tag": "wonderlab-library-v0.0.7"
     }
   ]
 }

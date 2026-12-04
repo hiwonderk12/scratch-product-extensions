@@ -12,6 +12,15 @@
       "asset": "aimechax-cannon-0.0.1.zip",
       "downloadUrl": "https://github.com/hiwonderk12/scratch-product-extensions/releases/download/wonderlab-library-v0.0.3/aimechax-cannon-0.0.1.zip",
       "tag": "wonderlab-library-v0.0.3"
+    },
+    {
+      "moduleId": "power/aimechax-cannon",
+      "version": "0.0.2",
+      "libraryVersion": "0.0.7",
+      "status": "published",
+      "asset": "aimechax-cannon-0.0.2.zip",
+      "downloadUrl": "https://github.com/hiwonderk12/scratch-product-extensions/releases/download/wonderlab-library-v0.0.7/aimechax-cannon-0.0.2.zip",
+      "tag": "wonderlab-library-v0.0.7"
     }
   ]
 }
