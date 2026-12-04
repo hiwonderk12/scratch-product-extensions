@@ -21,15 +21,15 @@
         }
       }
     },
-    "input/touch-sensor-io": {
-      "variant": "hiwonder-dev-io-aidoggy",
+    "input/touch-sensor": {
+      "variant": "hiwonder-dev-port-aidoggy",
       "legacyNamespaces": [
         "sensor"
       ],
       "portGroups": {
-        "sensor.aidoggy_io_port": {
+        "sensor.aidoggy_iicport": {
           "bindings": {
-            "sensor_aidoggy_read_touch.PORT": "5"
+            "sensor_aimech_read_touch.PORT": "1"
           }
         }
       }

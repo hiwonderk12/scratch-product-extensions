@@ -21,8 +21,8 @@ if (!command || ['--help', '-h', 'help'].includes(command)) {
         '  catalog --products products目录 --output 新根JSON [--status candidate|published] [--layout products|flat]\n' +
         '  catalog --split 已校验平铺索引JSON --output-dir 新预览目录（不修改正式索引）\n' +
         '  release add --archive 新ZIP --tag TAG --output 新产品提案JSON [--baseline-archive 已审阅参考ZIP] [--status candidate|published]\n' +
-        '  release prepare --tag TAG [--all|--changed|--modules id1,id2] [--output-dir DIR] [--dry-run] [--allow-empty]\n' +
-        '  release audit [--tag TAG] [--assets-dir DIR] [--check-remote] [--verify-checksums] [--require-aligned] [--strict-order] [--json]\n' +
+        '  release prepare --tag TAG [--all|--changed|--modules id1,id2] [--output-dir DIR] [--dry-run] [--allow-empty] [--history PATH ...] [--require-history]\n' +
+        '  release audit [--tag TAG] [--assets-dir DIR] [--history PATH ...] [--require-history] [--check-remote] [--verify-checksums] [--require-aligned] [--strict-order] [--json]\n' +
         '新增命令的规格与限制见 docs/cli.md；test/preview/build 尚未提供独立命令。');
 } else if (['support', 'pack-set'].includes(command)) {
     const {planSupportCommand, planPackageSet} = await import('./package-set.mjs');
@@ -115,14 +115,17 @@ if (!command || ['--help', '-h', 'help'].includes(command)) {
     let modules = null;
     let dryRun = false;
     let allowEmpty = false;
+    const historyInputs = [];
+    let requireHistory = false;
     let asJson = false;
     for (let index = 0; index < extra.length; index++) {
         const flag = extra[index];
-        if (flag === '--tag' || flag === '--output-dir' || flag === '--modules') {
+        if (flag === '--tag' || flag === '--output-dir' || flag === '--modules' || flag === '--history') {
             const value = extra[++index];
             if (!value || value.startsWith('--')) throw new Error(`release prepare 参数 ${flag} 缺少取值`);
             if (flag === '--tag') tag = value;
             else if (flag === '--output-dir') outputDirectory = value;
+            else if (flag === '--history') historyInputs.push(path.resolve(value));
             else modules = value.split(',').map(item => item.trim()).filter(Boolean);
         } else if (flag === '--all') {
             if (scope && scope !== 'all') throw new Error('--all 与 --changed 不能同时使用');
@@ -132,6 +135,7 @@ if (!command || ['--help', '-h', 'help'].includes(command)) {
             scope = 'changed';
         } else if (flag === '--dry-run') dryRun = true;
         else if (flag === '--allow-empty') allowEmpty = true;
+        else if (flag === '--require-history') requireHistory = true;
         else if (flag === '--json') asJson = true;
         else throw new Error(`release prepare 未知参数：${flag}`);
     }
@@ -149,7 +153,9 @@ if (!command || ['--help', '-h', 'help'].includes(command)) {
         scope: scope || 'changed',
         modules,
         dryRun,
-        allowEmpty
+        allowEmpty,
+        historyInputs,
+        requireHistory
     }, ts, JSZip);
     if (asJson) {
         console.log(JSON.stringify(report, null, 2));
@@ -162,6 +168,8 @@ if (!command || ['--help', '-h', 'help'].includes(command)) {
             console.log(`输出目录：${report.outputDirectory}（含 ${report.assets.length} 个 ZIP、SHA256SUMS.txt、release-manifest.json）`);
         }
         console.log('未修改 catalog.json，也未执行远端上传或发布。');
+        console.log(`历史身份对照：输入 ${report.identityHistory.inputs.length} 处，包记录 ${report.identityHistory.records}，payload ${report.identityHistory.payloadChecked ? '已核对' : '未核对（dry-run、无待发包或无历史证据）'}`);
+        for (const warning of report.warnings) console.warn(`警告：${warning}`);
     }
 } else if (command === 'release' && moduleId === 'audit') {
     let tag = null;
@@ -170,18 +178,22 @@ if (!command || ['--help', '-h', 'help'].includes(command)) {
     let verifyChecksums = false;
     let requireAligned = false;
     let strictOrder = false;
+    const historyInputs = [];
+    let requireHistory = false;
     let asJson = false;
     for (let index = 0; index < extra.length; index++) {
         const flag = extra[index];
-        if (flag === '--tag' || flag === '--assets-dir') {
+        if (flag === '--tag' || flag === '--assets-dir' || flag === '--history') {
             const value = extra[++index];
             if (!value || value.startsWith('--')) throw new Error(`release audit 参数 ${flag} 缺少取值`);
             if (flag === '--tag') tag = value;
+            else if (flag === '--history') historyInputs.push(path.resolve(value));
             else assetsDirectory = path.resolve(value);
         } else if (flag === '--check-remote') checkRemote = true;
         else if (flag === '--verify-checksums') verifyChecksums = true;
         else if (flag === '--require-aligned') requireAligned = true;
         else if (flag === '--strict-order') strictOrder = true;
+        else if (flag === '--require-history') requireHistory = true;
         else if (flag === '--json') asJson = true;
         else throw new Error(`release audit 未知参数：${flag}`);
     }
@@ -199,12 +211,15 @@ if (!command || ['--help', '-h', 'help'].includes(command)) {
         checkRemote,
         verifyChecksums,
         requireAligned,
-        strictOrder
+        strictOrder,
+        historyInputs,
+        requireHistory
     }, JSZip);
     if (asJson) {
         console.log(JSON.stringify(report, null, 2));
     } else {
         console.log(`发行审计${report.ok ? '通过' : '失败'}：产品=${report.totalProducts}，历史条目=${report.totalPackages}，本次核对=${report.checkedPackages}，库配置=${report.libraryVersion}`);
+        console.log(`历史身份对照：输入 ${report.identityHistory.inputs.length} 处，包记录 ${report.identityHistory.records}，本地 payload ${report.identityHistory.payloadChecked ? '已核对' : '未核对（无本地待验资产或无历史证据）'}`);
         if (report.localAssets) {
             console.log(`本地资产校验：${report.localAssets.passed}/${report.localAssets.checked} 通过`);
         }

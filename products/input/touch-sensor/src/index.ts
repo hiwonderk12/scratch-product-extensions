@@ -33,6 +33,15 @@ const PORT_MENUS: Record<string, {acceptReporters: boolean; items: Array<{text: 
             {text: 'D', value: '4'}
         ]
     },
+    aidoggy_iicport: {
+        acceptReporters: false,
+        items: [
+            {text: 'A', value: '1'},
+            {text: 'B', value: '2'},
+            {text: 'C', value: '3'},
+            {text: 'D', value: '4'}
+        ]
+    },
     aimech_iicport: {
         acceptReporters: false,
         items: [
@@ -50,13 +59,15 @@ const PORT_MENUS: Record<string, {acceptReporters: boolean; items: Array<{text: 
 export default class TouchSensorBlocks implements NativeExtension {
     constructor (private readonly context: ExtensionContext) {}
 
-    // 积木身份、端口控件和SDK共同由适配选择。
+    // AiDoggy 触摸使用 IIC 端口上的 DEV_TOUCH，与光敏 IO 的驱动和 E/F 菜单分开选择。
     private adapter (): {opcode: string; menu: string; board: boolean} {
         if (this.context.variant === 'hiwonder-iic') {
             return {opcode: 'aiblocksboard_read_touch', menu: 'aiblocks_iicport', board: true};
         }
-        if (this.context.variant === 'wonderlab') {
-            return {opcode: 'aimech_read_touch', menu: 'aimech_iicport', board: false};
+        if (['wonderlab', 'hiwonder-dev-port-aidoggy'].includes(this.context.variant)) {
+            return {opcode: 'aimech_read_touch',
+                menu: this.context.variant === 'hiwonder-dev-port-aidoggy' ? 'aidoggy_iicport' : 'aimech_iicport',
+                board: false};
         }
         throw new Error('input/touch-sensor: 未支持的主控适配 ' + this.context.variant);
     }

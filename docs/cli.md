@@ -27,17 +27,23 @@ node tools/cli/index.mjs pack ./docs/examples/handwritten-text --output ./dist/h
 追加新发行：`release add --archive 新ZIP --tag TAG --output 新产品提案JSON [--baseline-archive 已审阅参考ZIP] [--status candidate|published]`。
 检查新 ZIP 并原样保留已登记旧历史，默认输出候选提案，不直接改产品源或根。复用已登记库版本时必须给一份身份与资产名匹配的已审阅参考 ZIP，并比较完整快照；全新库版本可省略。不允许同版覆盖、现有输出覆盖或目录联接。参考来源仍由维护者确认；候选提案不能覆盖已激活正式产品历史。
 
-批量准备发版资产：`release prepare --tag TAG [--all|--changed|--modules id1,id2] [--output-dir DIR] [--dry-run] [--allow-empty] [--json]`。
+批量准备发版资产：`release prepare --tag TAG [--all|--changed|--modules id1,id2] [--output-dir DIR] [--dry-run] [--allow-empty] [--history PATH ...] [--require-history] [--json]`。
 按当前作者源码与产品 `catalog.json` 差异（默认 `--changed`，仅编译新增或升级版本；`--all` 全量重建；`--modules` 指定逗号分隔的 `分类/模块` 列表），先在内存中全量编译并校验 10 MiB 上限，再一次性写入单个模块 ZIP 以及伴随完整性文件 `SHA256SUMS.txt` 与 `release-manifest.json`（默认输出到 `dist/release-assets/<TAG>/`，拒绝覆盖已存在目录）。`--dry-run` 仅预览差异计划，不写文件；`--allow-empty` 允许无可发布变更时返回空清单；`--json` 输出结构化报告。该命令不修改 `catalog.json`，也不上传或发布；根与产品 `catalog.json` 为保持软件端兼容不写入 `sha256` 或 `productIcons` 字段，完整性清单作为 Release 伴随文件存放于 ZIP 同级目录。
 
-发行目录与资产审计：`release audit [--tag TAG] [--assets-dir DIR] [--check-remote] [--verify-checksums] [--require-aligned] [--strict-order] [--json]`。
+发行目录与资产审计：`release audit [--tag TAG] [--assets-dir DIR] [--history PATH ...] [--require-history] [--check-remote] [--verify-checksums] [--require-aligned] [--strict-order] [--json]`。
 离线校验根与所有产品 `catalog.json` 的协议、版本递增序及作者源码对齐状态；传入 `--assets-dir` 时核对本地待上传目录（支持 `<DIR>/<TAG>/<asset>` 或搭配 `--tag` 的平铺 `<DIR>/<asset>`）中 ZIP 结构、快照及伴随 `SHA256SUMS.txt`、`release-manifest.json` 的一致性；传入 `--check-remote` 时以匿名请求验证 Release 直链可达性，配合 `--verify-checksums`（须与 `--check-remote` 同用）拉取远端 `SHA256SUMS.txt` 并逐包核对 SHA-256；`--require-aligned` 将源码未登记/未发版/库版本未对齐升级为错误；`--strict-order` 将非严格递增的版本序列视为错误；`--json` 输出结构化审计结果。完整发版流水线见[发版打包、校验与 Release 运维](release-operations.md)。
 
+`--history` 可重复传入已发行 ZIP、保存的 `release-manifest.json`（必须附带同级原始 ZIP）、旧 Release 目录或保留的解包/内置资源目录；共享内置布局从输入根下 `libraries/<libraryVersion>.json` 读取快照。目录中有 manifest 时必须校验其大小、SHA-256 和包身份，缺 ZIP 或坏清单不会降级通过。无需当前 catalog 完整，也不依赖客户端仓库路径。
+
+**正式发版前 prepare 和目标 audit 必须携带 `--require-history`。** 缺历史、空目录、坏输入均失败；不传历史的兼容检查会警告未验证历史身份，不得声称已防重发。工具只能检查所提供的历史，维护者必须提供所有已公开批次与保留的旧内置。`--dry-run` 只对照 metadata/完整快照、不编译；实际 prepare 与带 `--assets-dir` 的 audit 才核对代码/资源。无 `--tag` 的 audit 会检查历史输入自身的同身份冲突；带 tag 允许新 patch 发行，不掩盖或改写旧历史。
+
 ```sh
-node tools/cli/index.mjs release prepare --tag wonderlab-library-v0.0.4 --changed --dry-run
-node tools/cli/index.mjs release prepare --tag wonderlab-library-v0.0.4 --changed
-node tools/cli/index.mjs release audit --assets-dir dist/release-assets/wonderlab-library-v0.0.4 --tag wonderlab-library-v0.0.4 --require-aligned
-node tools/cli/index.mjs release audit --check-remote --verify-checksums --tag wonderlab-library-v0.0.4
+node tools/cli/index.mjs release prepare --tag <NEW_TAG> --changed --dry-run --history /path/to/old-release-assets --history /path/to/retained-builtin --require-history
+node tools/cli/index.mjs release prepare --tag <NEW_TAG> --changed --history /path/to/old-release-assets --history /path/to/retained-builtin --require-history
+# 在隔离候选工作副本登记本批历史后核对待上传资产，不提前发布正式 catalog
+node tools/cli/index.mjs release audit --assets-dir dist/release-assets/<NEW_TAG> --tag <NEW_TAG> --history /path/to/old-release-assets --history /path/to/retained-builtin --require-history --require-aligned
+# 正式公开且目录更新后，追加匿名远端核验
+node tools/cli/index.mjs release audit --check-remote --verify-checksums --tag <NEW_TAG> --history /path/to/old-release-assets --history /path/to/retained-builtin --require-history
 ```
 
 官方多 Release 历史汇总：`catalog --releases ./products --input ./dist/release-assets --output ./dist/catalog-candidate.json --status candidate`。

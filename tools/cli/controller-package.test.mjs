@@ -14,10 +14,37 @@ import {planAuthoringCommand} from './authoring.mjs';
 const repository = fileURLToPath(new URL('../../', import.meta.url));
 const moduleId = 'controllers/aiblocksboard';
 
+test('AiDoggy selects IIC touch and IO light independently, including menus and Python SDK', () => {
+    const touch = collectNativeModule(repository, 'input/touch-sensor', typescript);
+    const library = JSON.parse(touch.files['library.json']);
+    const support = library.products.aidoggy.modules;
+    assert.equal(support['input/touch-sensor']?.variant, 'hiwonder-dev-port-aidoggy');
+    assert.equal(support['input/touch-sensor-io'], undefined);
+    assert.equal(support['input/light-sensor'], undefined);
+    assert.equal(support['input/light-sensor-io']?.variant, 'hiwonder-dev-io-aidoggy');
+    const module = {exports: {}};
+    new Function('module', 'exports', touch.files['index.cjs'])(module, module.exports);
+    const adapter = support['input/touch-sensor'];
+    const instance = new module.exports.default({variant: adapter.variant, t: key => key,
+        defaultPort: (opcode, field) => adapter.portGroups['sensor.aidoggy_iicport'].bindings[`sensor_${opcode}.${field}`]});
+    const info = instance.getInfo();
+    const block = info.blocks.find(item => item.opcode);
+    assert.equal(block.opcode, 'aimech_read_touch');
+    assert.equal(block.arguments.PORT.menu, 'aidoggy_iicport');
+    assert.equal(block.arguments.PORT.defaultValue, '1');
+    assert.deepEqual(info.menus.aidoggy_iicport.items.map(item => item.value), ['1', '2', '3', '4']);
+    const python = instance.getPython().aimech_read_touch;
+    assert.deepEqual(python.imports, ['import Hiwonder_DEV']);
+    assert.deepEqual(python.variables, ['touch = Hiwonder_DEV.DEV_TOUCH(Hiwonder_DEV.Port({PORT}))']);
+    assert.equal(python.template, 'touch.read_state()');
+    assert.doesNotMatch(JSON.stringify(python), /DEV_TOUCH_IO/);
+});
+
 test('handwritten controller compiles, packs its real icon and enters the official download catalog', async () => {
     const collected = collectNativeModule(repository, moduleId, typescript);
     assert.equal(collected.descriptor.id, 'aiblocksboard');
-    assert.equal(collected.descriptor.version, '0.0.5');
+    const metadata = JSON.parse(fs.readFileSync(path.join(repository, 'products', moduleId, 'metadata.json')));
+    assert.equal(collected.descriptor.version, metadata.version);
     assert.match(collected.files['index.cjs'], /class AIBlocksBoard/);
     const library = JSON.parse(collected.files['library.json']);
     assert.equal(library.products.aiblocksboard.product, moduleId);
@@ -34,18 +61,19 @@ test('handwritten controller compiles, packs its real icon and enters the offici
     assert.equal(catalog.packages[0].libraryVersion, library.version);
 });
 
-for (const [id, expectedVersion, count, expectedProducts] of [
-    ['long-motor', '0.0.3', 14, ['aiblocksboard']],
-    ['servo-180', '0.0.3', 3, ['aiblocksboard', 'aidoggy']],
-    ['servo-360', '0.0.3', 3, ['aiblocksboard']]
+for (const [id, count, expectedProducts] of [
+    ['long-motor', 14, ['aiblocksboard']],
+    ['servo-180', 3, ['aiblocksboard', 'aidoggy']],
+    ['servo-360', 3, ['aiblocksboard']]
 ]) {
     test(`direct power ${id} compiles and packs only its verified controller support`, async () => {
         const collected = collectNativeModule(repository, `power/${id}`, typescript);
-        assert.equal(collected.descriptor.version, expectedVersion);
+        const metadata = JSON.parse(fs.readFileSync(path.join(repository, 'products', `power/${id}`, 'metadata.json')));
+        assert.equal(collected.descriptor.version, metadata.version);
         assert.equal(collected.descriptor.namespace, 'actuator');
         assert.deepEqual(collected.descriptor.supportedLocales, ['zh-cn', 'en', 'zh-tw', 'ko']);
         const library = JSON.parse(collected.files['library.json']);
-        assert.equal(library.version, '0.0.7');
+        assert.equal(library.version, JSON.parse(fs.readFileSync(path.join(repository, 'library.config.json'))).version);
         assert.deepEqual(Object.keys(library.products).filter(productId => library.products[productId].modules[`power/${id}`]).sort(),
             expectedProducts);
         const module = {exports: {}};

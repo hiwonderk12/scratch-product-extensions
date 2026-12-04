@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {collectNativeModule, createNativeArchive} from './native-package.mjs';
 import {RELEASE_BASE_URL, plainPath, readNativeProductCatalogs} from './native-releases.mjs';
+import {loadIdentityHistory, compareSourceIdentities, compareIdentityRecord, identityFromFiles} from './release-identity.mjs';
 
 const CATEGORIES = ['robots', 'controllers', 'input', 'output', 'power', 'communication'];
 const SAFE_TAG = /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/;
@@ -158,12 +159,19 @@ const prepareReleaseAssets = async ({
     scope = 'changed',
     modules = null,
     dryRun = false,
-    allowEmpty = false
+    allowEmpty = false,
+    historyInputs = [],
+    requireHistory = false
 }, ts, JSZip) => {
     if (typeof tag !== 'string' || !SAFE_TAG.test(tag)) {
         throw new Error(`无效 Release tag：${tag}`);
     }
     const diff = computeReleaseDiff({root});
+    // 先对照真实历史快照，再选择 changed，防止漏记目录或 unchanged 状态绕过身份门禁。
+    const history = await loadIdentityHistory({historyInputs, requireHistory, profile: diff.profile}, JSZip);
+    const identityErrors = [...history.errors, ...compareSourceIdentities({root, entries: diff.entries,
+        profile: diff.profile}, history)];
+    if (identityErrors.length) throw new Error(identityErrors.join('\n'));
     let selected;
     if (Array.isArray(modules) && modules.length > 0) {
         const byId = new Map(diff.entries.map(item => [item.moduleId, item]));
@@ -220,6 +228,8 @@ const prepareReleaseAssets = async ({
             scope: effectiveScope,
             outputDirectory: resolvedOutput,
             diff: diff.summary,
+            identityHistory: {...history.report, payloadChecked: false},
+            warnings: history.warnings,
             assets: planned
         };
     }
@@ -233,6 +243,8 @@ const prepareReleaseAssets = async ({
     const compiled = [];
     for (const planItem of planned) {
         const collected = collectNativeModule(root, planItem.moduleId, ts);
+        const conflicts = compareIdentityRecord(identityFromFiles(collected, `待发行 ${planItem.moduleId}`), history);
+        if (conflicts.length) throw new Error(conflicts.join('\n'));
         const bytes = await createNativeArchive(collected, JSZip);
         if (bytes.byteLength > MAX_PACKAGE_BYTES) {
             throw new Error(`模块包体积超过 10 MiB 上限：${planItem.asset}`);
@@ -280,6 +292,8 @@ const prepareReleaseAssets = async ({
         scope: effectiveScope,
         outputDirectory: resolvedOutput,
         diff: diff.summary,
+        identityHistory: {...history.report, payloadChecked: Boolean(history.records.length && compiled.length)},
+        warnings: history.warnings,
         assets: assetsMeta
     };
 };

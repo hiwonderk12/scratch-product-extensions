@@ -8,6 +8,8 @@ import {
     validateNativeReleaseCatalog
 } from './native-releases.mjs';
 import {compareSemver, computeReleaseDiff, parseSha256Sums} from './release-prepare.mjs';
+import {loadIdentityHistory, compareSourceIdentities, compareCatalogIdentities,
+    compareIdentityRecord, compareHistoryIdentities, readIdentityArchive} from './release-identity.mjs';
 
 const MAX_PACKAGE_BYTES = 10 * 1024 * 1024;
 const MAX_MANIFEST_BYTES = 2 * 1024 * 1024;
@@ -77,7 +79,7 @@ const resolveTagCompanionFiles = ({assetsDirectory, targetTag, hasFlatLayout}) =
 };
 
 // 核对本地待上传资产目录：ZIP 内容、companion SHA256SUMS.txt 与 release-manifest.json 须完全自洽。
-const verifyLocalAssets = async ({entries, assetsDirectory, tag, profile}, JSZip) => {
+const verifyLocalAssets = async ({entries, assetsDirectory, tag, profile, identityHistory = null}, JSZip) => {
     const rootDir = plainPath(assetsDirectory);
     const errors = [];
     const warnings = [];
@@ -108,6 +110,15 @@ const verifyLocalAssets = async ({entries, assetsDirectory, tag, profile}, JSZip
         if (zipError) {
             errors.push(zipError);
             continue;
+        }
+        // 比较解包后的完整身份与资产，不只核对当前 catalog 和伴随摘要内部自洽。
+        if (identityHistory?.records.length) {
+            try {
+                const candidate = await readIdentityArchive(bytes, filePath, JSZip);
+                errors.push(...compareIdentityRecord(candidate, identityHistory));
+            } catch (error) {
+                errors.push(`${item.asset}: 身份校验失败（${error.message}）`);
+            }
         }
         verified.push({
             moduleId: item.moduleId,
@@ -310,6 +321,8 @@ const auditReleaseCatalog = async ({
     verifyChecksums = false,
     requireAligned = false,
     strictOrder = false,
+    historyInputs = [],
+    requireHistory = false,
     concurrency = 6,
     timeoutMs = 15000,
     fetchImpl = globalThis.fetch
@@ -339,6 +352,10 @@ const auditReleaseCatalog = async ({
     }
 
     const diff = computeReleaseDiff({root, profile: library.profile});
+    const identityHistory = await loadIdentityHistory({historyInputs, requireHistory, profile: library.profile}, JSZip);
+    errors.push(...identityHistory.errors, ...compareSourceIdentities({root, entries: diff.entries,
+        profile: library.profile}, identityHistory));
+    warnings.push(...identityHistory.warnings);
     const alignment = {
         aligned: [],
         unreleased: [],
@@ -372,6 +389,8 @@ const auditReleaseCatalog = async ({
     }
 
     const targetPackages = tag ? allPackages.filter(item => item.tag === tag) : allPackages;
+    if (!tag) errors.push(...compareHistoryIdentities(identityHistory));
+    errors.push(...compareCatalogIdentities(targetPackages, library.profile, identityHistory));
     if (tag && !targetPackages.length) {
         errors.push(`目录中不存在 tag 为 ${tag} 的任何包记录`);
     }
@@ -382,7 +401,8 @@ const auditReleaseCatalog = async ({
             entries: targetPackages,
             assetsDirectory,
             tag,
-            profile: library.profile
+            profile: library.profile,
+            identityHistory
         }, JSZip);
         errors.push(...localAssets.errors);
         warnings.push(...localAssets.warnings);
@@ -418,10 +438,12 @@ const auditReleaseCatalog = async ({
             details: alignment
         },
         orderIssues,
+        identityHistory: {...identityHistory.report,
+            payloadChecked: Boolean(identityHistory.records.length && assetsDirectory && targetPackages.length)},
         localAssets,
         remote,
         warnings,
-        errors
+        errors: [...new Set(errors)]
     };
 };
 

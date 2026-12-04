@@ -143,8 +143,8 @@ metadata.json 维护身份与入口，不重复填写翻译表。
 
 | 文件 | 原版本 | 示例版本 |
 | - | - | - |
-| library.config.json | 0.0.7 | 0.0.8-demo.1 |
-| products/robots/aimech/metadata.json | 0.0.4 | 0.0.5-demo.1 |
+| library.config.json | 0.0.8 | 0.0.9-demo.1 |
+| products/robots/aimech/metadata.json | 0.0.5 | 0.0.6-demo.1 |
 | products/output/hello-text/metadata.json | 新包 | 0.0.1 |
 
 在前两个文件中找到 `"version": "原版本"`，仅把值改成表中示例版本；新模块的 0.0.1 已在复制的 metadata 内，无须再改。
