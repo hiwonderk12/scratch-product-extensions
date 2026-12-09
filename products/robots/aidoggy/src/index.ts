@@ -1,6 +1,6 @@
 import type {ExtensionContext, ExtensionInfo, NativeExtension, PythonTemplate} from '../../../../tools/sdk';
 
-// 产品积木、菜单、集中 i18n 文案及 Python 规则在本文件维护；保留隐藏 set_gait 以兼容既有工程。
+// 产品积木、菜单、集中 i18n 文案及 Python 规则在本文件维护；保留隐藏 set_move 和 set_gait 以兼容既有工程。
 import locale0 from './locales/zh-cn.json';
 import locale1 from './locales/en.json';
 import locale2 from './locales/zh-tw.json';
@@ -37,7 +37,7 @@ export default class AidoggyBlocks implements NativeExtension {
                 action_name: {
                     acceptReporters: false,
                     items: [
-                        {text: this.context.t("menu.action_name.nod"), value: "nod"},
+                        {text: this.context.t("menu.action_name.push_up"), value: "push_up"},
                         {text: this.context.t("menu.action_name.sit_down"), value: "sit_down"},
                         {text: this.context.t("menu.action_name.go_prone"), value: "go_prone"},
                         {text: this.context.t("menu.action_name.shake_head"), value: "shake_head"},
@@ -45,18 +45,18 @@ export default class AidoggyBlocks implements NativeExtension {
                         {text: this.context.t("menu.action_name.action_roll_preset"), value: "action_roll_preset"},
                         {text: this.context.t("menu.action_name.action_pitch_preset"), value: "action_pitch_preset"},
                         {text: this.context.t("menu.action_name.action_yaw_preset"), value: "action_yaw_preset"},
-                        {text: this.context.t("menu.action_name.3axis_preset"), value: "3axis_preset"},
+                        {text: this.context.t("menu.action_name.head_v_preset"), value: "head_v_preset"},
                         {text: this.context.t("menu.action_name.pee_preset"), value: "pee_preset"},
                         {text: this.context.t("menu.action_name.coquetry"), value: "coquetry"},
                         {text: this.context.t("menu.action_name.handshake"), value: "handshake"},
                         {text: this.context.t("menu.action_name.stretch_oneself"), value: "stretch_oneself"},
                         {text: this.context.t("menu.action_name.sway_preset"), value: "sway_preset"},
-                        {text: this.context.t("menu.action_name.happy_trot"), value: "happy_trot"},
                         {text: this.context.t("menu.action_name.head_rubbing"), value: "head_rubbing"},
                         {text: this.context.t("menu.action_name.shake_buttocks"), value: "shake_buttocks"},
                         {text: this.context.t("menu.action_name.sitting_salute"), value: "sitting_salute"},
                         {text: this.context.t("menu.action_name.sitting_wave_hand"), value: "sitting_wave_hand"},
-                        {text: this.context.t("menu.action_name.suspicious_tilt"), value: "suspicious_tilt"}
+                        {text: this.context.t("menu.action_name.left_foot"), value: "left_foot"},
+                        {text: this.context.t("menu.action_name.right_foot"), value: "right_foot"}
                     ]
                 },
                 blocking: {
@@ -231,6 +231,7 @@ export default class AidoggyBlocks implements NativeExtension {
                         VALUE: {type: "string", defaultValue: "True", menu: "on_off", literal: true}
                     }
                 },
+                {blockType: 'separator'},
                 {
                     subCategory: this.context.t("group.2")
                 },
@@ -273,6 +274,7 @@ export default class AidoggyBlocks implements NativeExtension {
                 {
                     opcode: "set_move",
                     blockType: "command",
+                    hideFromPalette: true,
                     text: this.context.t("block.set_move"),
                     arguments: {
                         VALUE1: {type: "string", defaultValue: "0", menu: "orientation", literal: true},
@@ -408,7 +410,7 @@ export default class AidoggyBlocks implements NativeExtension {
                     blockType: "command",
                     text: this.context.t("block.run_action_name"),
                     arguments: {
-                        ACTION: {type: "string", defaultValue: "sit_down", menu: "action_name", literal: true},
+                        ACTION: {type: "string", defaultValue: "push_up", menu: "action_name", literal: true},
                         BLOCK: {type: "number", defaultValue: "True", menu: "blocking", literal: true}
                     }
                 },
