@@ -1,0 +1,11 @@
+{
+  "id": "communication/brain",
+  "name": {
+    "zh-cn": "脑控",
+    "en": "Brain control",
+    "zh-tw": "腦控",
+    "ko": "두뇌 제어"
+  },
+  "version": "0.0.4",
+  "namespace": "communication"
+}

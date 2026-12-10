@@ -1,0 +1,10 @@
+{
+  "id": "communication/communication",
+  "name": {
+    "zh-cn": "通信模块",
+    "en": "Communication module",
+    "zh-tw": "通訊模組",
+    "ko": "통신 모듈"
+  },
+  "version": "0.0.5"
+}

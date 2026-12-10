@@ -1,0 +1,11 @@
+{
+  "id": "output/rgb-module",
+  "name": {
+    "zh-cn": "RGB灯模块",
+    "en": "RGB module",
+    "zh-tw": "RGB模組",
+    "ko": "RGB 모듈"
+  },
+  "version": "0.0.5",
+  "namespace": "display"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "robots/aimecanum",
+  "name": {
+    "zh-cn": "AI机甲麦轮车",
+    "en": "AI Mecanum",
+    "zh-tw": "AI機甲麥輪車",
+    "ko": "AI 메카넘 휠 로봇"
+  },
+  "version": "0.0.5"
+}

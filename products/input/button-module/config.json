@@ -1,0 +1,11 @@
+{
+  "id": "input/button-module",
+  "name": {
+    "zh-cn": "按键模块",
+    "en": "Key module",
+    "zh-tw": "關鍵模組",
+    "ko": "버튼 모듈"
+  },
+  "version": "0.0.4",
+  "namespace": "sensor"
+}

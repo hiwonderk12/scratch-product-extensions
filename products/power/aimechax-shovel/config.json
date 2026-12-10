@@ -1,0 +1,11 @@
+{
+  "id": "power/aimechax-shovel",
+  "name": {
+    "zh-cn": "AiMecha X 铲子",
+    "en": "AiMecha X shovel",
+    "zh-tw": "AiMecha X 鏟子",
+    "ko": "AiMecha X 삽"
+  },
+  "version": "0.0.3",
+  "namespace": "actuator"
+}

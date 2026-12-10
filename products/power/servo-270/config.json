@@ -1,0 +1,11 @@
+{
+  "id": "power/servo-270",
+  "name": {
+    "zh-cn": "270° 积木舵机",
+    "en": "270° Building Block Servo",
+    "zh-tw": "270° 積木舵機",
+    "ko": "270° 브릭 서보"
+  },
+  "version": "0.0.5",
+  "namespace": "actuator"
+}

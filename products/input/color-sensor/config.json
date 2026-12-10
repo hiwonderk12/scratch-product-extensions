@@ -1,0 +1,11 @@
+{
+  "id": "input/color-sensor",
+  "name": {
+    "zh-cn": "颜色传感器",
+    "en": "Color recognition module",
+    "zh-tw": "顏色辨識模組",
+    "ko": "색깔 인식 모듈"
+  },
+  "version": "0.0.4",
+  "namespace": "sensor"
+}

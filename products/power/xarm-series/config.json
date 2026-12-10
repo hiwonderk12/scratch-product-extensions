@@ -1,0 +1,11 @@
+{
+  "id": "power/xarm-series",
+  "name": {
+    "zh-cn": "AI机甲串联机械臂",
+    "en": "AIMech 3 DOF Arm",
+    "zh-tw": "人工智慧機械手臂",
+    "ko": "AI 로봇 팔 제어"
+  },
+  "version": "0.0.4",
+  "namespace": "actuator"
+}

@@ -1,0 +1,34 @@
+{
+  "port": {
+    "IO": [
+      {
+        "text": "IO32-IO14",
+        "value": 32
+      },
+      {
+        "text": "IO18-IO19",
+        "value": 18
+      }
+    ]
+  },
+  "driver": {
+    "IIC": "hiwonder-dev-onboard",
+    "IO": "hiwonder-dev-raw-io"
+  },
+  "support": {
+    "input": [
+      "infrared-sensor",
+      "led-ultrasonic",
+      "wonder-echo",
+      "wonder-lens"
+    ],
+    "output": [],
+    "power": [],
+    "communication": []
+  },
+  "overrides": {
+    "input/infrared-sensor": {
+      "portType": "IO"
+    }
+  }
+}

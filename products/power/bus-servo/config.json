@@ -1,0 +1,11 @@
+{
+  "id": "power/bus-servo",
+  "name": {
+    "zh-cn": "总线舵机",
+    "en": "Bus servo",
+    "zh-tw": "15D總線舵機",
+    "ko": "버스 서보 모터"
+  },
+  "version": "0.0.4",
+  "namespace": "actuator"
+}

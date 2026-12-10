@@ -1,0 +1,11 @@
+{
+  "id": "communication/headband",
+  "name": {
+    "zh-cn": "头环",
+    "en": "HeadBand",
+    "zh-tw": "頭環",
+    "ko": "머리띠"
+  },
+  "version": "0.0.4",
+  "namespace": "communication"
+}

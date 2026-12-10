@@ -1,0 +1,11 @@
+{
+  "id": "power/xarm-linkage",
+  "name": {
+    "zh-cn": "AI机甲连杆机械臂",
+    "en": "AIMech Connect Arm",
+    "zh-tw": "AIMech 連接臂",
+    "ko": "AI 기계 연결 팔"
+  },
+  "version": "0.0.4",
+  "namespace": "actuator"
+}

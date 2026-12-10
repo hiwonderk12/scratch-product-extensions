@@ -1,0 +1,12 @@
+{
+  "id": "input/ultrasonic",
+  "name": {
+    "zh-cn": "超声波传感器",
+    "en": "Ultrasonic sensor",
+    "zh-tw": "超音波感測器",
+    "ko": "초음파 센서"
+  },
+  "version": "0.0.4",
+  "portType": "none",
+  "namespace": "sensor"
+}

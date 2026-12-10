@@ -1,0 +1,11 @@
+{
+  "id": "input/temperature-humidity",
+  "name": {
+    "zh-cn": "温湿度传感器",
+    "en": "Temperature humidity sensor",
+    "zh-tw": "溫濕度感測器",
+    "ko": "온습도 센서"
+  },
+  "version": "0.0.4",
+  "namespace": "sensor"
+}

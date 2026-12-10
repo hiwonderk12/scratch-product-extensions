@@ -1,0 +1,12 @@
+{
+  "id": "power/iic-pwm",
+  "name": {
+    "zh-cn": "IIC转PWM控制模块",
+    "en": "IIC to PWM module",
+    "zh-tw": "IIC轉PWM模組",
+    "ko": "IIC-PWM 제어모듈"
+  },
+  "version": "0.0.4",
+  "portType": "IIC",
+  "namespace": "actuator"
+}

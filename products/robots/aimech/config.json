@@ -1,0 +1,10 @@
+{
+  "id": "robots/aimech",
+  "name": {
+    "zh-cn": "AI机甲双驱车",
+    "en": "AI Mecha",
+    "zh-tw": "AI機甲雙驅車",
+    "ko": "AI Mech 로버"
+  },
+  "version": "0.0.5"
+}

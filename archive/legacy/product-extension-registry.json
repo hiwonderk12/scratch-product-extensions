@@ -1,9 +1,0 @@
-{
-  "formatVersion": 1,
-  "repositoryType": "scratch-product-extension-registry",
-  "provider": "github",
-  "repository": "heyanjun963/scratch-product-extensions",
-  "packageDownloadBaseUrl": "https://raw.githubusercontent.com/heyanjun963/scratch-product-extensions/main/dist",
-  "releaseDownloadBaseUrl": "https://github.com/heyanjun963/scratch-product-extensions/releases/download",
-  "releaseTag": "python-blocks-v1.0.1"
-}

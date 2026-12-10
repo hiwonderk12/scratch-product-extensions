@@ -1,0 +1,91 @@
+{
+  "port": {
+    "IIC": [
+      {
+        "text": "A",
+        "value": 1
+      },
+      {
+        "text": "B",
+        "value": 2
+      },
+      {
+        "text": "C",
+        "value": 3
+      },
+      {
+        "text": "D",
+        "value": 4
+      }
+    ],
+    "IO": [
+      {
+        "text": "E",
+        "value": 5
+      },
+      {
+        "text": "F",
+        "value": 6
+      }
+    ]
+  },
+  "driver": {
+    "IIC": "hiwonder-dev-port-aidoggy",
+    "IO": "hiwonder-dev-io-aidoggy",
+    "power": "hiwonder-actuator",
+    "communication": "ps3"
+  },
+  "support": {
+    "input": [
+      "p4c5",
+      "p4c5-offline",
+      "light-sensor-io",
+      "touch-sensor",
+      "sound-sensor",
+      "infrared-sensor",
+      "color-sensor",
+      "temperature-humidity",
+      "led-ultrasonic"
+    ],
+    "output": [
+      "fan",
+      "dot-matrix-io",
+      "rgb-module",
+      "dot-matrix"
+    ],
+    "power": [
+      "servo-180",
+      "servo-270",
+      "bus-servo",
+      "iic-pwm",
+      "xarm-series",
+      "xarm-linkage"
+    ],
+    "communication": [
+      "communication"
+    ]
+  },
+  "overrides": {
+    "input/p4c5": {
+      "driver": "hiwonder-aidoggy"
+    },
+    "input/p4c5-offline": {
+      "driver": "hiwonder-aidoggy"
+    },
+    "power/servo-180": {
+      "driver": "hiwonder-direct"
+    },
+    "power/servo-270": {
+      "driver": "hiwonder-aidoggy"
+    },
+    "power/bus-servo": {
+      "driver": "hiwonder"
+    },
+    "power/iic-pwm": {
+      "driver": "hiwonder-dev-port"
+    },
+    "output/dot-matrix": {
+      "defaultPort": 3
+    }
+  }
+}

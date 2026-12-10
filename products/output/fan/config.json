@@ -1,0 +1,11 @@
+{
+  "id": "output/fan",
+  "name": {
+    "zh-cn": "风扇",
+    "en": "Fan",
+    "zh-tw": "風扇",
+    "ko": "팬"
+  },
+  "version": "0.0.5",
+  "namespace": "display"
+}

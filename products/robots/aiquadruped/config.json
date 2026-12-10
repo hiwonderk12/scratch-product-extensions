@@ -1,0 +1,10 @@
+{
+  "id": "robots/aiquadruped",
+  "name": {
+    "zh-cn": "AI机甲四足机器人",
+    "en": "AI Quadruped",
+    "zh-tw": "AI機甲四足機器人",
+    "ko": "AI 사족 보행  로봇"
+  },
+  "version": "0.0.5"
+}

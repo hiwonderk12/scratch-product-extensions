@@ -1,0 +1,10 @@
+{
+  "id": "robots/aihexa",
+  "name": {
+    "zh-cn": "AI机甲六足机器人",
+    "en": "AI Hexapod",
+    "zh-tw": "AI機甲六足機器人",
+    "ko": "AI 메카 육각형 로봇"
+  },
+  "version": "0.0.5"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "input/soil-sensor",
+  "name": {
+    "zh-cn": "土壤传感器",
+    "en": "Soil sensor",
+    "zh-tw": "土壤感測器",
+    "ko": "토양 센서"
+  },
+  "version": "0.0.5",
+  "namespace": "sensor"
+}

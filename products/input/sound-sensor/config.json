@@ -1,0 +1,11 @@
+{
+  "id": "input/sound-sensor",
+  "name": {
+    "zh-cn": "声音传感器",
+    "en": "Sound sensor",
+    "zh-tw": "聲音感應器",
+    "ko": "음향 센서"
+  },
+  "version": "0.0.5",
+  "namespace": "sensor"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "controllers/aiblocksboard",
+  "name": {
+    "zh-cn": "AI积木控制器",
+    "en": "AI Blocks Board",
+    "zh-tw": "AI積木控制器",
+    "ko": "AI 블록형 컨트롤러"
+  },
+  "version": "0.0.6"
+}

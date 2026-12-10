@@ -1,0 +1,11 @@
+{
+  "id": "power/servo-180",
+  "name": {
+    "zh-cn": "180°积木舵机",
+    "en": "180° servo",
+    "zh-tw": "180°伺服",
+    "ko": "180° 서보 모터"
+  },
+  "version": "0.0.4",
+  "namespace": "actuator"
+}

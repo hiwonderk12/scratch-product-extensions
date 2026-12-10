@@ -1,0 +1,11 @@
+{
+  "id": "input/k230-vision",
+  "name": {
+    "zh-cn": "K230视觉模块",
+    "en": "K230 vision module",
+    "zh-tw": "K230視覺模組",
+    "ko": "K230 비전 모듈"
+  },
+  "version": "0.0.5",
+  "namespace": "sensor"
+}

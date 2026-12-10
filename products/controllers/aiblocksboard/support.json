@@ -1,0 +1,82 @@
+{
+  "port": {
+    "IIC": [
+      {
+        "text": "A",
+        "value": 1
+      },
+      {
+        "text": "B",
+        "value": 2
+      },
+      {
+        "text": "C",
+        "value": 3
+      },
+      {
+        "text": "D",
+        "value": 4
+      }
+    ]
+  },
+  "driver": {
+    "IIC": "hiwonder-iic",
+    "power": "hiwonder-direct"
+  },
+  "support": {
+    "input": [
+      "line-4",
+      "line-6",
+      "wonder-mind",
+      "k230-vision",
+      "infrared-sensor",
+      "touch-sensor",
+      "led-ultrasonic",
+      "wonder-lens",
+      "wonder-echo",
+      "knob",
+      "sound-sensor",
+      "rain-sensor",
+      "button-module",
+      "imu-sensor",
+      "temperature-humidity",
+      "color-sensor",
+      "light-sensor",
+      "soil-sensor"
+    ],
+    "output": [
+      "fan",
+      "dot-matrix",
+      "rgb-module"
+    ],
+    "power": [
+      "long-motor",
+      "motor-360",
+      "servo-180",
+      "servo-360",
+      "iic-pwm"
+    ],
+    "communication": [
+      "communication",
+      "headband",
+      "brain"
+    ]
+  },
+  "overrides": {
+    "input/wonder-mind": {
+      "driver": "mcp-iic"
+    },
+    "input/k230-vision": {
+      "driver": "hiwonder-dev-port"
+    },
+    "communication/communication": {
+      "driver": "ps3"
+    },
+    "communication/headband": {
+      "driver": "headband"
+    },
+    "communication/brain": {
+      "driver": "brain"
+    }
+  }
+}

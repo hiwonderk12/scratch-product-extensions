@@ -1,0 +1,11 @@
+{
+  "id": "input/wonder-mind",
+  "name": {
+    "zh-cn": "WonderMind AI大模型模块",
+    "en": "WonderMind AI large model module",
+    "zh-tw": "WonderMind AI大模型模組",
+    "ko": "WonderMind AI 대형 모델 모듈"
+  },
+  "version": "0.0.4",
+  "namespace": "sensor"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "input/line-4",
+  "name": {
+    "zh-cn": "四路巡线传感器",
+    "en": "4 Line follow sensor",
+    "zh-tw": "4 巡線感應器",
+    "ko": "4채널 라인 트레이싱 센서"
+  },
+  "version": "0.0.5",
+  "namespace": "sensor"
+}

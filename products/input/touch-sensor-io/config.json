@@ -1,0 +1,12 @@
+{
+  "id": "input/touch-sensor-io",
+  "name": {
+    "zh-cn": "触摸传感器(IO接口)",
+    "en": "Touch sensor (IO)",
+    "zh-tw": "觸摸模組(IO接口)",
+    "ko": "터치 모듈 (IO)"
+  },
+  "version": "0.0.3",
+  "portType": "IO",
+  "namespace": "sensor"
+}

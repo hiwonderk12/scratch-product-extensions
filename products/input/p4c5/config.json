@@ -1,0 +1,11 @@
+{
+  "id": "input/p4c5",
+  "name": {
+    "zh-cn": "WonderLLM-P4C5在线版",
+    "en": "WonderLLM-P4C5 online version",
+    "zh-tw": "WonderLLM-P4C5線上版",
+    "ko": "WonderLLM-P4C5 온라인 버전"
+  },
+  "version": "0.0.8",
+  "namespace": "sensor"
+}

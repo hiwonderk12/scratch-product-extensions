@@ -1,0 +1,11 @@
+{
+  "id": "power/aimechax-arm",
+  "name": {
+    "zh-cn": "AiMecha X 机械臂",
+    "en": "AiMecha X robotic arm",
+    "zh-tw": "AiMecha X 機械臂",
+    "ko": "AiMecha X 로봇 팔"
+  },
+  "version": "0.0.3",
+  "namespace": "actuator"
+}

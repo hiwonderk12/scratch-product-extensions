@@ -1,0 +1,11 @@
+{
+  "id": "input/knob",
+  "name": {
+    "zh-cn": "旋钮模块",
+    "en": "Knob module",
+    "zh-tw": "旋鈕",
+    "ko": "노브"
+  },
+  "version": "0.0.4",
+  "namespace": "sensor"
+}

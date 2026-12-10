@@ -1,0 +1,10 @@
+{
+  "id": "power/xarm",
+  "name": {
+    "zh-cn": "AI机甲机械臂",
+    "en": "AiMecha Robot arm",
+    "zh-tw": "愛機甲機械手臂",
+    "ko": "AI 로봇 팔 제어"
+  },
+  "version": "0.0.4"
+}

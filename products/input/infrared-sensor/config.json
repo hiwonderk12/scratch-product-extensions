@@ -1,0 +1,11 @@
+{
+  "id": "input/infrared-sensor",
+  "name": {
+    "zh-cn": "红外避障传感器",
+    "en": "Avoid obstacle sensor",
+    "zh-tw": "紅外避障感測器",
+    "ko": "장애물 회피 센서"
+  },
+  "version": "0.0.4",
+  "namespace": "sensor"
+}

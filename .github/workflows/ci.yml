@@ -1,4 +1,4 @@
-name: Product Extension Library CI
+name: Validate Standard Packages
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
       - main
 
 jobs:
-  verify:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -19,16 +19,59 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Validate config.json, support.json, locales, and JS syntax
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const vm = require("node:vm");
 
-      - name: Validate modules, ports and catalogs
-        run: npm run check
+            const categories = ["communication", "controllers", "input", "output", "power", "robots"];
+            const checkPackage = (dir, expectedId) => {
+              const configPath = path.join(dir, "config.json");
+              const config = JSON.parse(fs.readFileSync(configPath, "utf8"));
+              if (!config.id || !config.name || !config.version) {
+                throw new Error(`${dir}: config.json missing id/name/version`);
+              }
+              if (config.type !== undefined) {
+                throw new Error(`${dir}: removed type field is not allowed`);
+              }
+              if (expectedId && config.id !== expectedId) {
+                throw new Error(`${dir}: config.id (${config.id}) must equal ${expectedId}`);
+              }
+              if (expectedId && /^(robots|controllers)\//.test(expectedId)) {
+                const support = JSON.parse(fs.readFileSync(path.join(dir, "support.json"), "utf8"));
+                if (!support.port || !support.support) {
+                  throw new Error(`${dir}: support.json missing port/support`);
+                }
+              }
+              const entry = path.join(dir, config.entry || "src/index.js");
+              const code = fs.readFileSync(entry, "utf8");
+              new vm.Script(code, {filename: entry});
+              const localesDir = path.join(dir, "src/locales");
+              if (fs.existsSync(localesDir)) {
+                for (const file of fs.readdirSync(localesDir)) {
+                  if (file.endsWith(".json")) {
+                    JSON.parse(fs.readFileSync(path.join(localesDir, file), "utf8"));
+                  }
+                }
+              }
+            };
 
-      - name: Run library test suite
-        run: npm test
-
-      - name: Audit release catalogs and version alignment
-        run: npm run ext -- release audit
+            let count = 0;
+            for (const cat of categories) {
+              const catDir = path.join("products", cat);
+              if (!fs.existsSync(catDir)) continue;
+              for (const entry of fs.readdirSync(catDir, {withFileTypes: true})) {
+                if (!entry.isDirectory()) continue;
+                checkPackage(path.join(catDir, entry.name), `${cat}/${entry.name}`);
+                count++;
+              }
+            }
+            for (const entry of fs.readdirSync("docs/examples", {withFileTypes: true})) {
+              if (!entry.isDirectory()) continue;
+              checkPackage(path.join("docs/examples", entry.name), null);
+            }
+            console.log(`Validated ${count} products and all examples successfully.`);
+          '

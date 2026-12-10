@@ -1,0 +1,9 @@
+{
+  "id": "hello-text",
+  "name": {
+    "zh-cn": "问候积木示例",
+    "en": "Hello Text Example"
+  },
+  "version": "1.0.0",
+  "portType": "none"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "power/aimechax-cannon",
+  "name": {
+    "zh-cn": "AiMecha X 炮台",
+    "en": "AiMecha X turret",
+    "zh-tw": "AiMecha X 炮臺",
+    "ko": "AiMecha X 포탑"
+  },
+  "version": "0.0.3",
+  "namespace": "actuator"
+}

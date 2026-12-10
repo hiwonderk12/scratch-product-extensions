@@ -1,0 +1,11 @@
+{
+  "id": "input/line-6",
+  "name": {
+    "zh-cn": "六路巡线传感器",
+    "en": "6 Line follow sensor",
+    "zh-tw": "6 巡線感應器",
+    "ko": "6채널 라인 트레이싱 센서"
+  },
+  "version": "0.0.4",
+  "namespace": "sensor"
+}

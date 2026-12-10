@@ -1,0 +1,11 @@
+{
+  "id": "output/dot-matrix",
+  "name": {
+    "zh-cn": "点阵模块(IIC接口)",
+    "en": "Dot matrix module (IIC)",
+    "zh-tw": "點陣屏(IIC接口)",
+    "ko": "도트 매트릭스 화면 (IIC)"
+  },
+  "version": "0.0.5",
+  "namespace": "display"
+}

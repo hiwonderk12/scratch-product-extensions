@@ -1,0 +1,10 @@
+{
+  "id": "robots/aiquadrupedpro",
+  "name": {
+    "zh-cn": "AI机甲四足竞赛版",
+    "en": "AI Quadruped Pro",
+    "zh-tw": "AI四足Pro",
+    "ko": "AI 사족보행 프로"
+  },
+  "version": "0.0.5"
+}

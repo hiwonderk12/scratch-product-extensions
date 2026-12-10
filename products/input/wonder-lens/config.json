@@ -1,0 +1,11 @@
+{
+  "id": "input/wonder-lens",
+  "name": {
+    "zh-cn": "WonderLens AI视觉模块",
+    "en": "WonderLens module",
+    "zh-tw": "WonderLens視覺模組",
+    "ko": "WonderLens 모듈"
+  },
+  "version": "0.0.6",
+  "namespace": "sensor"
+}

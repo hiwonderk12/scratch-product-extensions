@@ -1,0 +1,11 @@
+{
+  "id": "input/rain-sensor",
+  "name": {
+    "zh-cn": "雨滴传感器",
+    "en": "Rain drop sensor",
+    "zh-tw": "雨滴感測器",
+    "ko": "빗방울 센서"
+  },
+  "version": "0.0.4",
+  "namespace": "sensor"
+}

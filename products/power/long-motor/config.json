@@ -1,0 +1,11 @@
+{
+  "id": "power/long-motor",
+  "name": {
+    "zh-cn": "360°积木长电机",
+    "en": "Long motor",
+    "zh-tw": "長馬達",
+    "ko": "장축 모터"
+  },
+  "version": "0.0.4",
+  "namespace": "actuator"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "input/wonder-echo",
+  "name": {
+    "zh-cn": "WonderEcho AI语音交互模块",
+    "en": "WonderEcho speech module",
+    "zh-tw": "WonderEcho語音模組",
+    "ko": "WonderEcho 음성 모듈"
+  },
+  "version": "0.0.4",
+  "namespace": "sensor"
+}
