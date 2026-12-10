@@ -6,5 +6,13 @@
     "zh-tw": "愛機甲機械手臂",
     "ko": "AI 로봇 팔 제어"
   },
-  "version": "0.0.4"
+  "version": "0.0.4",
+  "support": [
+    "aimech"
+  ],
+  "overrides": {
+    "aimech": {
+      "driver": "hiwonder"
+    }
+  }
 }

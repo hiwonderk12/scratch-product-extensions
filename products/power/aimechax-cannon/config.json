@@ -7,5 +7,13 @@
     "ko": "AiMecha X 포탑"
   },
   "version": "0.0.3",
-  "namespace": "actuator"
+  "namespace": "actuator",
+  "support": [
+    "aimechax"
+  ],
+  "overrides": {
+    "aimechax": {
+      "driver": "aimechax"
+    }
+  }
 }

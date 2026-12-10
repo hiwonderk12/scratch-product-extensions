@@ -17,10 +17,11 @@ description: 编写或维护 WonderLab 标准自包含纯 JS 积木拓展包（c
    - 必填仅 `id`、`name`、`version`。
    - 官方包 `id` 使用 `"<category>/<slug>"`（与目录及后台 `product_name` 一致，省略 `category`）；第三方自定义包直接写短 `id`（如 `"my-sensor"`）。
    - 禁止使用已废弃的 `type` 字段；传感器（`input`/`output` 及无分类前缀自定义包）默认 `portType: "IIC"` 可省略，IO 传感器显式写 `"portType": "IO"`，无端口写 `"none"`；`power`/`communication`/主控包默认无端口可省略（IIC 动力如 `power/iic-pwm` 显式写 `"IIC"`）。
+   - **支持关系由外设模块自身声明**：官方外设包在 `config.json` 中声明 `"support": ["aiblocksboard", "aidoggy", ...]`（支持的主控短 id 数组）以及可选的按主控 `"overrides": { "<board>": { driver, portType, defaultPort, ports, namespace } }`，新增模块无需修改任何主控包；第三方小白自定义包**省略 `support` 时默认允许在所有主控下加载**。
    - 共享分类官方包保留 `"namespace": "sensor" | "display" | "actuator" | "communication" | "xarm"`；其余包省略自动使用短 `id` 去除 `-`。
 3. **主控包自包含 `support.json`**：
    - 仅 `robots/*` 与 `controllers/*` 提供同级 `support.json`，禁止 `extends`。
-   - 声明 `port`（`IIC` / `IO` 数组 `{text, value}`，无该接口则省略）、`support`（支持模块短 `id` 分类数组）、可选 `driver` 与 `overrides`（`driver` / `portType` / `defaultPort` / `ports`）。
+   - 仅声明自身硬件属性：`port`（`IIC` / `IO` 数组 `{text, value}`，无该接口则省略）与可选默认 `driver` 映射，**不再维护下游传感器清单或按模块 `overrides`**。
 4. **固定资产与显式图标**：
    - `assets/logo.png` 自动加载为 `context.logo`。
    - `assets/block.svg` 自动加载为 `context.blockIcon`，**不会自动注入到积木**，在需要图标的积木上显式写 `blockIconURI: this.context.blockIcon`。

@@ -13,7 +13,7 @@ hello-text/
     └── index.js
 ```
 
-### `config.json`（仅 3 个必填字段）
+### `config.json`（仅 3 个必填字段，省略 `support` 默认适配全部主控）
 
 ```json
 {
@@ -73,5 +73,5 @@ module.exports = HelloTextBlocks;
 
 ## 下一步
 
-- 需要适配主控板端口（IIC / IO 自动跟随当前主控）或多语言、图标？查看 [标准包目录与 API 规范](package-spec.md) 与 [硬件传感器模板](examples/my-iic-sensor)。
+- 需要适配主控板端口（IIC / IO 自动跟随当前主控）、指定支持的 `support` 主控列表或多语言、图标？查看 [标准包目录与 API 规范](package-spec.md) 与 [硬件传感器模板](examples/my-iic-sensor)。
 - 需要生成 `import`、初始化变量或辅助函数？查看 [Python 代码生成指南](python-codegen.md)。

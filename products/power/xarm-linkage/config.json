@@ -7,5 +7,14 @@
     "ko": "AI 기계 연결 팔"
   },
   "version": "0.0.4",
-  "namespace": "actuator"
+  "namespace": "actuator",
+  "support": [
+    "aidoggy",
+    "aihexa",
+    "aimecanum",
+    "aimech",
+    "aimechax",
+    "aiquadruped",
+    "aiquadrupedpro"
+  ]
 }

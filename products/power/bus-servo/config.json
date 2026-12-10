@@ -7,5 +7,37 @@
     "ko": "버스 서보 모터"
   },
   "version": "0.0.4",
-  "namespace": "actuator"
+  "namespace": "actuator",
+  "support": [
+    "aidoggy",
+    "aihexa",
+    "aimecanum",
+    "aimech",
+    "aimechax",
+    "aiquadruped",
+    "aiquadrupedpro"
+  ],
+  "overrides": {
+    "aidoggy": {
+      "driver": "hiwonder"
+    },
+    "aihexa": {
+      "driver": "hiwonder"
+    },
+    "aimecanum": {
+      "driver": "hiwonder"
+    },
+    "aimech": {
+      "driver": "hiwonder"
+    },
+    "aimechax": {
+      "driver": "hiwonder"
+    },
+    "aiquadruped": {
+      "driver": "hiwonder"
+    },
+    "aiquadrupedpro": {
+      "driver": "hiwonder"
+    }
+  }
 }

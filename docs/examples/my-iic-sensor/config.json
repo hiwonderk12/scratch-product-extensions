@@ -4,5 +4,15 @@
     "zh-cn": "自定义 IIC 传感器示例",
     "en": "My IIC Sensor Example"
   },
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "support": [
+    "aiblocksboard",
+    "aidoggy",
+    "aihexa",
+    "aimecanum",
+    "aimech",
+    "aimechax",
+    "aiquadruped",
+    "aiquadrupedpro"
+  ]
 }

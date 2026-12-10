@@ -7,5 +7,20 @@
     "ko": "도트 매트릭스 화면 (IIC)"
   },
   "version": "0.0.5",
-  "namespace": "display"
+  "namespace": "display",
+  "support": [
+    "aiblocksboard",
+    "aidoggy",
+    "aihexa",
+    "aimecanum",
+    "aimech",
+    "aimechax",
+    "aiquadruped",
+    "aiquadrupedpro"
+  ],
+  "overrides": {
+    "aidoggy": {
+      "defaultPort": 3
+    }
+  }
 }

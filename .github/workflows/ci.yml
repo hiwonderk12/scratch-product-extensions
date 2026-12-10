@@ -28,6 +28,16 @@ jobs:
             const vm = require("node:vm");
 
             const categories = ["communication", "controllers", "input", "output", "power", "robots"];
+            const boardIdPattern = /^(?:(?:robots|controllers)\/)?[a-z][a-z0-9-]*$/;
+            const knownBoards = new Set();
+            for (const controllerCat of ["controllers", "robots"]) {
+              const catDir = path.join("products", controllerCat);
+              if (!fs.existsSync(catDir)) continue;
+              for (const entry of fs.readdirSync(catDir, {withFileTypes: true})) {
+                if (entry.isDirectory()) knownBoards.add(entry.name);
+              }
+            }
+
             const checkPackage = (dir, expectedId) => {
               const configPath = path.join(dir, "config.json");
               const config = JSON.parse(fs.readFileSync(configPath, "utf8"));
@@ -40,10 +50,49 @@ jobs:
               if (expectedId && config.id !== expectedId) {
                 throw new Error(`${dir}: config.id (${config.id}) must equal ${expectedId}`);
               }
-              if (expectedId && /^(robots|controllers)\//.test(expectedId)) {
+              const isController = Boolean(expectedId && /^(robots|controllers)\//.test(expectedId));
+              if (isController) {
+                if (config.support !== undefined || config.overrides !== undefined) {
+                  throw new Error(`${dir}: controller config.json must not declare support/overrides`);
+                }
                 const support = JSON.parse(fs.readFileSync(path.join(dir, "support.json"), "utf8"));
-                if (!support.port || !support.support) {
-                  throw new Error(`${dir}: support.json missing port/support`);
+                if (!support.port || typeof support.port !== "object" || Array.isArray(support.port)) {
+                  throw new Error(`${dir}: support.json missing port`);
+                }
+                if (support.support !== undefined || support.overrides !== undefined) {
+                  throw new Error(`${dir}: controller support.json must not keep downstream support/overrides`);
+                }
+              } else {
+                if (expectedId && !Array.isArray(config.support)) {
+                  throw new Error(`${dir}: official module config.json must declare support array`);
+                }
+                if (config.support !== undefined) {
+                  if (!Array.isArray(config.support)) {
+                    throw new Error(`${dir}: config.support must be an array`);
+                  }
+                  for (const board of config.support) {
+                    if (typeof board !== "string" || !boardIdPattern.test(board)) {
+                      throw new Error(`${dir}: invalid board id in config.support: ${board}`);
+                    }
+                    const slug = board.includes("/") ? board.split("/")[1] : board;
+                    if (expectedId && !knownBoards.has(slug)) {
+                      throw new Error(`${dir}: unknown board id in config.support: ${board}`);
+                    }
+                  }
+                }
+                if (config.overrides !== undefined) {
+                  if (!config.overrides || typeof config.overrides !== "object" || Array.isArray(config.overrides)) {
+                    throw new Error(`${dir}: config.overrides must be an object`);
+                  }
+                  for (const [board, patch] of Object.entries(config.overrides)) {
+                    if (!boardIdPattern.test(board) || !patch || typeof patch !== "object" || Array.isArray(patch)) {
+                      throw new Error(`${dir}: invalid override entry for ${board}`);
+                    }
+                    const slug = board.includes("/") ? board.split("/")[1] : board;
+                    if (expectedId && !knownBoards.has(slug)) {
+                      throw new Error(`${dir}: unknown board id in config.overrides: ${board}`);
+                    }
+                  }
                 }
               }
               const entry = path.join(dir, config.entry || "src/index.js");

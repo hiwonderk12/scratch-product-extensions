@@ -7,5 +7,14 @@
     "ko": "180° 서보 모터"
   },
   "version": "0.0.4",
-  "namespace": "actuator"
+  "namespace": "actuator",
+  "support": [
+    "aiblocksboard",
+    "aidoggy"
+  ],
+  "overrides": {
+    "aidoggy": {
+      "driver": "hiwonder-direct"
+    }
+  }
 }

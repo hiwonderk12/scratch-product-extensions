@@ -7,5 +7,8 @@
     "ko": "360° 모터"
   },
   "version": "0.0.3",
-  "namespace": "actuator"
+  "namespace": "actuator",
+  "support": [
+    "aiblocksboard"
+  ]
 }

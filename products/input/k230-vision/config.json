@@ -7,5 +7,37 @@
     "ko": "K230 비전 모듈"
   },
   "version": "0.0.5",
-  "namespace": "sensor"
+  "namespace": "sensor",
+  "support": [
+    "aiblocksboard",
+    "aihexa",
+    "aimecanum",
+    "aimech",
+    "aimechax",
+    "aiquadruped",
+    "aiquadrupedpro"
+  ],
+  "overrides": {
+    "aiblocksboard": {
+      "driver": "hiwonder-dev-port"
+    },
+    "aihexa": {
+      "driver": "hiwonder-dev-hexa"
+    },
+    "aimecanum": {
+      "driver": "hiwonder-dev-mecanum"
+    },
+    "aimech": {
+      "driver": "hiwonder-dev-dual-drive"
+    },
+    "aimechax": {
+      "driver": "hiwonder-dev-dual-drive"
+    },
+    "aiquadruped": {
+      "driver": "hiwonder-dev-quadruped"
+    },
+    "aiquadrupedpro": {
+      "driver": "hiwonder-dev-quadruped-pro"
+    }
+  }
 }

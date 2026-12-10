@@ -7,5 +7,14 @@
     "ko": "4채널 라인 트레이싱 센서"
   },
   "version": "0.0.5",
-  "namespace": "sensor"
+  "namespace": "sensor",
+  "support": [
+    "aiblocksboard",
+    "aihexa",
+    "aimecanum",
+    "aimech",
+    "aimechax",
+    "aiquadruped",
+    "aiquadrupedpro"
+  ]
 }

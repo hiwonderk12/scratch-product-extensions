@@ -8,5 +8,13 @@
   },
   "version": "0.0.8",
   "portType": "none",
-  "namespace": "sensor"
+  "namespace": "sensor",
+  "support": [
+    "aidoggy"
+  ],
+  "overrides": {
+    "aidoggy": {
+      "driver": "hiwonder-aidoggy"
+    }
+  }
 }

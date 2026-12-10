@@ -7,5 +7,13 @@
     "ko": "270° 브릭 서보"
   },
   "version": "0.0.5",
-  "namespace": "actuator"
+  "namespace": "actuator",
+  "support": [
+    "aidoggy"
+  ],
+  "overrides": {
+    "aidoggy": {
+      "driver": "hiwonder-aidoggy"
+    }
+  }
 }

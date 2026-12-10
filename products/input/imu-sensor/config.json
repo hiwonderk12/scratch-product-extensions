@@ -7,5 +7,14 @@
     "ko": "IMU 센서"
   },
   "version": "0.0.4",
-  "namespace": "sensor"
+  "namespace": "sensor",
+  "support": [
+    "aiblocksboard",
+    "aihexa",
+    "aimecanum",
+    "aimech",
+    "aimechax",
+    "aiquadruped",
+    "aiquadrupedpro"
+  ]
 }

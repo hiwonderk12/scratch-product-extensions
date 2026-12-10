@@ -14,21 +14,5 @@
   "driver": {
     "IIC": "hiwonder-dev-onboard",
     "IO": "hiwonder-dev-raw-io"
-  },
-  "support": {
-    "input": [
-      "infrared-sensor",
-      "led-ultrasonic",
-      "wonder-echo",
-      "wonder-lens"
-    ],
-    "output": [],
-    "power": [],
-    "communication": []
-  },
-  "overrides": {
-    "input/infrared-sensor": {
-      "portType": "IO"
-    }
   }
 }

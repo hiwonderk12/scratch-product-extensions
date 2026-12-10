@@ -7,5 +7,39 @@
     "ko": "장애물 회피 센서"
   },
   "version": "0.0.4",
-  "namespace": "sensor"
+  "namespace": "sensor",
+  "support": [
+    "aiblocksboard",
+    "aidoggy",
+    "aihexa",
+    "aimecanum",
+    "aimech",
+    "aimechax",
+    "aiquadruped",
+    "aiquadrupedpro",
+    "minihexa"
+  ],
+  "overrides": {
+    "aihexa": {
+      "driver": "wonderlab"
+    },
+    "aimecanum": {
+      "driver": "wonderlab"
+    },
+    "aimech": {
+      "driver": "wonderlab"
+    },
+    "aimechax": {
+      "driver": "wonderlab"
+    },
+    "aiquadruped": {
+      "driver": "wonderlab"
+    },
+    "aiquadrupedpro": {
+      "driver": "wonderlab"
+    },
+    "minihexa": {
+      "portType": "IO"
+    }
+  }
 }

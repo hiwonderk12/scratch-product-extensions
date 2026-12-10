@@ -7,5 +7,15 @@
     "ko": "WonderLens 모듈"
   },
   "version": "0.0.6",
-  "namespace": "sensor"
+  "namespace": "sensor",
+  "support": [
+    "aiblocksboard",
+    "aihexa",
+    "aimecanum",
+    "aimech",
+    "aimechax",
+    "aiquadruped",
+    "aiquadrupedpro",
+    "minihexa"
+  ]
 }

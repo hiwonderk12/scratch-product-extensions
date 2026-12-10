@@ -27,3 +27,4 @@ WonderLab 原生支持直接导入标准自包含包 ZIP，**无需任何打包 
 | `标准包已取消 type 字段` | 删除 `config.json` 中的 `type`，改用 `portType`（传感器默认 `IIC` 可省略） |
 | `原生包缺少文件：src/index.js` | 确认 `src/index.js` 路径拼写正确且已打包进 ZIP |
 | 导入后端口下拉为空 | 当前未选中带对应接口的主控板（如在无 `IO` 接口的主控上加载了 `portType: "IO"` 模块） |
+| 切换主控后提示当前主控不支持该模块 | 检查 `config.json` 中的 `support` 数组是否包含目标主控短 id；若希望所有主控通用，直接省略 `support` 字段即可 |

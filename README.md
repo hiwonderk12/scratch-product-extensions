@@ -17,15 +17,15 @@ WonderLab 标准自包含积木拓展包仓库（纯 JS / JSON，**免 Node、�
 
 ```text
 products/
-├── robots/          # 机器人主控包（含 config.json + support.json + src/index.js）
-├── controllers/     # 积木主控板包（含 config.json + support.json + src/index.js）
-├── input/           # 输入传感器包（默认 IIC，IO 传感器显式声明 portType: "IO"）
-├── output/          # 输出/显示模块包（默认 IIC，IO 模块显式声明 portType: "IO"）
-├── power/           # 动力/执行器模块包
-└── communication/   # 通信模块包
+├── robots/          # 机器人主控包（config.json + support.json 声明自身端口与默认驱动 + src/index.js）
+├── controllers/     # 积木主控板包（config.json + support.json 声明自身端口与默认驱动 + src/index.js）
+├── input/           # 输入传感器包（config.json 声明 support 主控列表与按主控 overrides，默认 portType: "IIC"）
+├── output/          # 输出/显示模块包（config.json 声明 support 主控列表，默认 portType: "IIC"）
+├── power/           # 动力/执行器模块包（config.json 声明 support 主控列表）
+└── communication/   # 通信模块包（config.json 声明 support 主控列表）
 ```
 
-每个子目录都是完全独立的标准拓展包，互不依赖，不依赖外部总表或构建脚本。
+每个子目录都是完全独立的标准拓展包，新增模块只需在自身 `config.json` 声明支持的主控列表即可生效，**无需修改任何主控包**，也不依赖外部总表或构建脚本。
 
 ## 文档导航
 

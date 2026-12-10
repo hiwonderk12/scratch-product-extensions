@@ -7,5 +7,15 @@
     "ko": "팬"
   },
   "version": "0.0.5",
-  "namespace": "display"
+  "namespace": "display",
+  "support": [
+    "aiblocksboard",
+    "aidoggy",
+    "aihexa",
+    "aimecanum",
+    "aimech",
+    "aimechax",
+    "aiquadruped",
+    "aiquadrupedpro"
+  ]
 }

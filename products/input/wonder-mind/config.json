@@ -7,5 +7,37 @@
     "ko": "WonderMind AI 대형 모델 모듈"
   },
   "version": "0.0.4",
-  "namespace": "sensor"
+  "namespace": "sensor",
+  "support": [
+    "aiblocksboard",
+    "aihexa",
+    "aimecanum",
+    "aimech",
+    "aimechax",
+    "aiquadruped",
+    "aiquadrupedpro"
+  ],
+  "overrides": {
+    "aiblocksboard": {
+      "driver": "mcp-iic"
+    },
+    "aihexa": {
+      "driver": "wonderlab"
+    },
+    "aimecanum": {
+      "driver": "wonderlab"
+    },
+    "aimech": {
+      "driver": "wonderlab"
+    },
+    "aimechax": {
+      "driver": "wonderlab"
+    },
+    "aiquadruped": {
+      "driver": "wonderlab"
+    },
+    "aiquadrupedpro": {
+      "driver": "wonderlab"
+    }
+  }
 }
