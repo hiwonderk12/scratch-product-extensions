@@ -7,6 +7,7 @@
     "ko": "AI 로봇 팔 제어"
   },
   "version": "0.0.4",
+  "namespace": "actuator",
   "support": [
     "aimech"
   ]

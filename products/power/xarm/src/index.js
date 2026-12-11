@@ -7,7 +7,7 @@ class RobotArmBlocks {
 
     getInfo () {
         return {
-            id: "xarm",
+            id: "actuator",
             name: this.context.name,
             color1: "#00B2EE",
             color2: "#00B2EE",

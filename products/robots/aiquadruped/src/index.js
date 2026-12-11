@@ -1036,7 +1036,13 @@ class AiquadrupedBlocks {
                 ]
             },
             close_led: {
-                template: "rgb.setRGB(0,0,0)"
+                template: "rgb.setRGB(0,0,0,0)",
+                imports: [
+                    "import Hiwonder"
+                ],
+                variables: [
+                    "rgb = Hiwonder.RGB()"
+                ]
             },
             print_str: {
                 template: `print({STR})

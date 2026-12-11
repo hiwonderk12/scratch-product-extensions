@@ -1527,7 +1527,7 @@ class AimecanumBlocks {
                 ]
             },
             set_led_color: {
-                template: "rgb.setRGB(0, {COLOR.rgb})",
+                template: "rgb.setRGB(0,{COLOR.rgb})",
                 imports: [
                     "import Hiwonder"
                 ],
@@ -1563,7 +1563,7 @@ class AimecanumBlocks {
                 ]
             },
             close_led: {
-                template: "rgb.setRGB(0,0,0)",
+                template: "rgb.setRGB(0,0,0,0)",
                 imports: [
                     "import Hiwonder"
                 ],
@@ -1881,7 +1881,7 @@ time.sleep(0.05)`,
                 ]
             },
             set_led_ultrasonic_color: {
-                template: "mecanumCar.sonar.setRGB({NUMS}, {COLOR.rgb})",
+                template: "mecanumCar.sonar.setRGB({NUMS},{COLOR.rgb})",
                 imports: [
                     "import Hiwonder_DEV"
                 ],
