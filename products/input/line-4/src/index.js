@@ -54,27 +54,6 @@ class Line4Blocks {
                         }
                     ],
                     acceptReporters: false
-                },
-                linefollows4Mask: {
-                    items: [
-                        {
-                            text: "1",
-                            value: "1"
-                        },
-                        {
-                            text: "2",
-                            value: "2"
-                        },
-                        {
-                            text: "3",
-                            value: "4"
-                        },
-                        {
-                            text: "4",
-                            value: "8"
-                        }
-                    ],
-                    acceptReporters: false
                 }
             },
             blocks: [
@@ -105,7 +84,7 @@ class Line4Blocks {
                         NUM: {
                             type: "string",
                             defaultValue: "1",
-                            menu: "linefollows4Mask",
+                            menu: "linefollows",
                             literal: true
                         },
                         LINE: {
@@ -182,12 +161,12 @@ class Line4Blocks {
                 ]
             },
             linefollower_one_status: {
-                template: "(linefollow.get_result_data() & {NUM}) > {LINE}",
+                template: "(linefollow.get_result_data() & {NUM.bitMask}) > {LINE}",
                 templateSelector: {
                     argument: "LINE",
                     cases: {
-                        "0": "(linefollow.get_result_data() & {NUM}) == 0",
-                        "1": "(linefollow.get_result_data() & {NUM}) > 0"
+                        "0": "(linefollow.get_result_data() & {NUM.bitMask}) == 0",
+                        "1": "(linefollow.get_result_data() & {NUM.bitMask}) > 0"
                     }
                 }
             },

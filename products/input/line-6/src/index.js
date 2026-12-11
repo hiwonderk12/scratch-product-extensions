@@ -58,35 +58,6 @@ class Line6Blocks {
                         }
                     ],
                     acceptReporters: false
-                },
-                linefollows6Mask: {
-                    items: [
-                        {
-                            text: "1",
-                            value: "1"
-                        },
-                        {
-                            text: "2",
-                            value: "2"
-                        },
-                        {
-                            text: "3",
-                            value: "4"
-                        },
-                        {
-                            text: "4",
-                            value: "8"
-                        },
-                        {
-                            text: "5",
-                            value: "16"
-                        },
-                        {
-                            text: "6",
-                            value: "32"
-                        }
-                    ],
-                    acceptReporters: false
                 }
             },
             blocks: [
@@ -117,7 +88,7 @@ class Line6Blocks {
                         NUM: {
                             type: "string",
                             defaultValue: "1",
-                            menu: "linefollows6Mask",
+                            menu: "linefollows6",
                             literal: true
                         },
                         LINE: {
@@ -195,12 +166,12 @@ class Line6Blocks {
                 ]
             },
             linefollower6_one_status: {
-                template: "(linefollow6.get_result_data() & {NUM}) > {LINE}",
+                template: "(linefollow6.get_result_data() & {NUM.bitMask}) > {LINE}",
                 templateSelector: {
                     argument: "LINE",
                     cases: {
-                        "0": "(linefollow6.get_result_data() & {NUM}) == 0",
-                        "1": "(linefollow6.get_result_data() & {NUM}) > 0"
+                        "0": "(linefollow6.get_result_data() & {NUM.bitMask}) == 0",
+                        "1": "(linefollow6.get_result_data() & {NUM.bitMask}) > 0"
                     }
                 }
             },

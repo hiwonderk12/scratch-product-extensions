@@ -442,35 +442,6 @@ class AimecanumBlocks {
                         }
                     ]
                 },
-                line6Mask: {
-                    acceptReporters: false,
-                    items: [
-                        {
-                            text: "1",
-                            value: "1"
-                        },
-                        {
-                            text: "2",
-                            value: "2"
-                        },
-                        {
-                            text: "3",
-                            value: "4"
-                        },
-                        {
-                            text: "4",
-                            value: "8"
-                        },
-                        {
-                            text: "5",
-                            value: "16"
-                        },
-                        {
-                            text: "6",
-                            value: "32"
-                        }
-                    ]
-                },
                 linefollows6: {
                     acceptReporters: false,
                     items: [
@@ -709,7 +680,7 @@ class AimecanumBlocks {
                     arguments: {
                         COLOR: {
                             type: "square_color",
-                            defaultValue: "#ffbf00"
+                            defaultValue: "#ff0000"
                         }
                     }
                 },
@@ -1176,7 +1147,7 @@ class AimecanumBlocks {
                         NUM: {
                             type: "string",
                             defaultValue: "1",
-                            menu: "line6Mask",
+                            menu: "linefollows6",
                             literal: true
                         },
                         LINE: {
@@ -1280,7 +1251,7 @@ class AimecanumBlocks {
                         },
                         COLOR: {
                             type: "square_color",
-                            defaultValue: "#ffbf00"
+                            defaultValue: "#ff0000"
                         }
                     }
                 },
@@ -1820,12 +1791,12 @@ time.sleep(0.05)`,
                 ]
             },
             linefollower6_one_status: {
-                template: "(mecanumCar.{SENSOR}.get_result_data() & {NUM}) == 0",
+                template: "(mecanumCar.{SENSOR}.get_result_data() & {NUM.bitMask}) == 0",
                 templateSelector: {
                     argument: "LINE",
                     cases: {
-                        "0": "(mecanumCar.{SENSOR}.get_result_data() & {NUM}) == 0",
-                        "1": "(mecanumCar.{SENSOR}.get_result_data() & {NUM}) > 0"
+                        "0": "(mecanumCar.{SENSOR}.get_result_data() & {NUM.bitMask}) == 0",
+                        "1": "(mecanumCar.{SENSOR}.get_result_data() & {NUM.bitMask}) > 0"
                     }
                 },
                 imports: [

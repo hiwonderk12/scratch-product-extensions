@@ -294,6 +294,10 @@ class WonderMindBlocks {
                         {
                             "text": this.context.t("menu.speak_llm.1"),
                             "value": "aliyun"
+                        },
+                        {
+                            "text": this.context.t("menu.speak_llm.2"),
+                            "value": "hiwonder"
                         }
                     ]
                 },

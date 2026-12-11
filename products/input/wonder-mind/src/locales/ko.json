@@ -37,6 +37,7 @@
     "menu.aitv_actions.2": "대화 메시지 출력 끄기",
     "menu.speak_llm.0": "콩주머니",
     "menu.speak_llm.1": "알리",
+    "menu.speak_llm.2": "hiwonder",
     "block.aitv_aimech_init": "모듈 초기화 [PORT]",
     "block.init_mcp_setting": "MCP 기본 구성 수행",
     "block.aitv_mcps": "_[CMD] MCP 구성",

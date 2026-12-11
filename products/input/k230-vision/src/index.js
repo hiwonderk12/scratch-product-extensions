@@ -2110,7 +2110,7 @@ class K230VisionBlocks {
                         },
                         VALUE: {
                             type: "string",
-                            defaultValue: "x",
+                            defaultValue: board === 'aiquadruped' ? "state" : "x",
                             menu: board === 'aiquadruped' ? "robot_move_params2" : "robot_move_params",
                             literal: true
                         }
