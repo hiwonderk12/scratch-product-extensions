@@ -6,7 +6,7 @@
     "zh-tw": "頭環",
     "ko": "머리띠"
   },
-  "version": "0.0.4",
+  "version": "0.0.0",
   "namespace": "communication",
   "support": [
     "aiblocksboard"

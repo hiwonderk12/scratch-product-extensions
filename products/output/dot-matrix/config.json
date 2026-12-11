@@ -6,7 +6,7 @@
     "zh-tw": "點陣屏(IIC接口)",
     "ko": "도트 매트릭스 화면 (IIC)"
   },
-  "version": "0.0.5",
+  "version": "0.0.0",
   "namespace": "display",
   "support": [
     "aiblocksboard",

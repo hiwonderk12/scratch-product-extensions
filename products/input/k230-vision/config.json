@@ -6,7 +6,7 @@
     "zh-tw": "K230視覺模組",
     "ko": "K230 비전 모듈"
   },
-  "version": "0.0.5",
+  "version": "0.0.0",
   "namespace": "sensor",
   "support": [
     "aiblocksboard",

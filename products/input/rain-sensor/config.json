@@ -6,7 +6,7 @@
     "zh-tw": "雨滴感測器",
     "ko": "빗방울 센서"
   },
-  "version": "0.0.4",
+  "version": "0.0.0",
   "namespace": "sensor",
   "support": [
     "aiblocksboard",

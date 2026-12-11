@@ -6,7 +6,7 @@
     "zh-tw": "紅外避障感測器",
     "ko": "장애물 회피 센서"
   },
-  "version": "0.0.4",
+  "version": "0.0.0",
   "namespace": "sensor",
   "support": [
     "aiblocksboard",

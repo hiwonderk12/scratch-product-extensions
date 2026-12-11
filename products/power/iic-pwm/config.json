@@ -6,7 +6,7 @@
     "zh-tw": "IIC轉PWM模組",
     "ko": "IIC-PWM 제어모듈"
   },
-  "version": "0.0.4",
+  "version": "0.0.0",
   "portType": "IIC",
   "namespace": "actuator",
   "support": [

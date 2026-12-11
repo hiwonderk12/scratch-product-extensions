@@ -6,7 +6,7 @@
     "zh-tw": "AIMech 連接臂",
     "ko": "AI 기계 연결 팔"
   },
-  "version": "0.0.4",
+  "version": "0.0.0",
   "namespace": "actuator",
   "support": [
     "aidoggy",

@@ -6,7 +6,7 @@
     "zh-tw": "顏色辨識模組",
     "ko": "색깔 인식 모듈"
   },
-  "version": "0.0.4",
+  "version": "0.0.0",
   "namespace": "sensor",
   "support": [
     "aiblocksboard",

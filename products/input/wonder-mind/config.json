@@ -6,7 +6,7 @@
     "zh-tw": "WonderMind AI大模型模組",
     "ko": "WonderMind AI 대형 모델 모듈"
   },
-  "version": "0.0.4",
+  "version": "0.0.0",
   "namespace": "sensor",
   "support": [
     "aiblocksboard",

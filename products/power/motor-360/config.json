@@ -6,7 +6,7 @@
     "zh-tw": "360°馬達",
     "ko": "360° 모터"
   },
-  "version": "0.0.3",
+  "version": "0.0.0",
   "namespace": "actuator",
   "support": [
     "aiblocksboard"

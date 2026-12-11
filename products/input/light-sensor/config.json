@@ -6,7 +6,7 @@
     "zh-tw": "光線感測器(IIC接口)",
     "ko": "광센서 (IIC)"
   },
-  "version": "0.0.6",
+  "version": "0.0.0",
   "namespace": "sensor",
   "support": [
     "aiblocksboard",

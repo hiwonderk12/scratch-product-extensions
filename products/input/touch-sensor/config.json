@@ -6,7 +6,7 @@
     "zh-tw": "觸摸模組(IIC接口)",
     "ko": "터치 모듈 (IIC)"
   },
-  "version": "0.0.5",
+  "version": "0.0.0",
   "namespace": "sensor",
   "support": [
     "aiblocksboard",

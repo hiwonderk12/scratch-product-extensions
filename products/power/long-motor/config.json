@@ -6,7 +6,7 @@
     "zh-tw": "長馬達",
     "ko": "장축 모터"
   },
-  "version": "0.0.4",
+  "version": "0.0.0",
   "namespace": "actuator",
   "support": [
     "aiblocksboard"

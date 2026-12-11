@@ -6,7 +6,7 @@
     "zh-tw": "360°舵機",
     "ko": "360° 서보"
   },
-  "version": "0.0.4",
+  "version": "0.0.0",
   "namespace": "actuator",
   "support": [
     "aiblocksboard"

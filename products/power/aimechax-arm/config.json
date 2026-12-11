@@ -6,7 +6,7 @@
     "zh-tw": "AiMecha X 機械臂",
     "ko": "AiMecha X 로봇 팔"
   },
-  "version": "0.0.3",
+  "version": "0.0.0",
   "namespace": "actuator",
   "support": [
     "aimechax"

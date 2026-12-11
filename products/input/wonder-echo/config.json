@@ -6,7 +6,7 @@
     "zh-tw": "WonderEcho語音模組",
     "ko": "WonderEcho 음성 모듈"
   },
-  "version": "0.0.4",
+  "version": "0.0.0",
   "namespace": "sensor",
   "support": [
     "aiblocksboard",

@@ -6,7 +6,7 @@
     "zh-tw": "WonderLens視覺模組",
     "ko": "WonderLens 모듈"
   },
-  "version": "0.0.6",
+  "version": "0.0.0",
   "namespace": "sensor",
   "support": [
     "aiblocksboard",

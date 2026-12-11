@@ -6,7 +6,7 @@
     "zh-tw": "風扇",
     "ko": "팬"
   },
-  "version": "0.0.5",
+  "version": "0.0.0",
   "namespace": "display",
   "support": [
     "aiblocksboard",

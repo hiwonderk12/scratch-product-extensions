@@ -6,7 +6,7 @@
     "zh-tw": "180°伺服",
     "ko": "180° 서보 모터"
   },
-  "version": "0.0.4",
+  "version": "0.0.0",
   "namespace": "actuator",
   "support": [
     "aiblocksboard",

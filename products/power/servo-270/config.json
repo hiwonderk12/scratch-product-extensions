@@ -6,7 +6,7 @@
     "zh-tw": "270° 積木舵機",
     "ko": "270° 브릭 서보"
   },
-  "version": "0.0.5",
+  "version": "0.0.0",
   "namespace": "actuator",
   "support": [
     "aidoggy"

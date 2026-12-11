@@ -6,7 +6,7 @@
     "zh-tw": "聲音感應器",
     "ko": "음향 센서"
   },
-  "version": "0.0.5",
+  "version": "0.0.0",
   "namespace": "sensor",
   "support": [
     "aiblocksboard",

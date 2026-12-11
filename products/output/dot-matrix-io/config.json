@@ -6,7 +6,7 @@
     "zh-tw": "點陣屏(IO接口)",
     "ko": "도트 매트릭스 화면 (IO)"
   },
-  "version": "0.0.3",
+  "version": "0.0.0",
   "portType": "IO",
   "namespace": "display",
   "support": [

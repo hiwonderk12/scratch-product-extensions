@@ -6,7 +6,7 @@
     "zh-tw": "WonderLLM-P4C5離線版",
     "ko": "WonderLLM-P4C5 오프라인 버전"
   },
-  "version": "0.0.8",
+  "version": "0.0.0",
   "portType": "none",
   "namespace": "sensor",
   "support": [

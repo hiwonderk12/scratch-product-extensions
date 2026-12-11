@@ -6,7 +6,7 @@
     "zh-tw": "光線感測器(IO接口)",
     "ko": "광센서 (IO)"
   },
-  "version": "0.0.3",
+  "version": "0.0.0",
   "portType": "IO",
   "namespace": "sensor",
   "support": [

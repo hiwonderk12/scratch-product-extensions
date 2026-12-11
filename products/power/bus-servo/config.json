@@ -6,7 +6,7 @@
     "zh-tw": "15D總線舵機",
     "ko": "버스 서보 모터"
   },
-  "version": "0.0.4",
+  "version": "0.0.0",
   "namespace": "actuator",
   "support": [
     "aidoggy",

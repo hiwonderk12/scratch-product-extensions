@@ -6,7 +6,7 @@
     "zh-tw": "旋鈕",
     "ko": "노브"
   },
-  "version": "0.0.4",
+  "version": "0.0.0",
   "namespace": "sensor",
   "support": [
     "aiblocksboard",

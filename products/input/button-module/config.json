@@ -6,7 +6,7 @@
     "zh-tw": "關鍵模組",
     "ko": "버튼 모듈"
   },
-  "version": "0.0.4",
+  "version": "0.0.0",
   "namespace": "sensor",
   "support": [
     "aiblocksboard",

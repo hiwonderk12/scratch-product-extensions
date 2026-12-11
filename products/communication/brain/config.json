@@ -6,7 +6,7 @@
     "zh-tw": "腦控",
     "ko": "두뇌 제어"
   },
-  "version": "0.0.4",
+  "version": "0.0.0",
   "namespace": "communication",
   "support": [
     "aiblocksboard"
