@@ -18,9 +18,5 @@
         "value": 4
       }
     ]
-  },
-  "driver": {
-    "IIC": "hiwonder-iic",
-    "power": "hiwonder-direct"
   }
 }

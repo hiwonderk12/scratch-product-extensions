@@ -5,15 +5,8 @@ class Servo270Blocks {
         this.context = context;
     }
 
-    checkVariant () {
-        if (this.context.variant !== 'hiwonder-aidoggy') {
-            throw new Error('power/servo-270: 未支持的主控适配 ' + this.context.variant);
-        }
-    }
-
     // S1/S2/全部为直连PWM通道协议，不读取IIC端口表。
     getInfo () {
-        this.checkVariant();
         return {
             id: "actuator",
             name: this.context.name,
@@ -62,7 +55,6 @@ class Servo270Blocks {
 
     // 使用 AiDoggy 主对象输出 270° 舵机控制语句，与主控共享 Hiwonder.AIDoggy() 去重初始化。
     getPython () {
-        this.checkVariant();
         return {
             aidoggy_set_servo270_angle_time: {
                 template: "aidoggy.set_pwm_servo_angle({SERVO}, {ANGLE}, {TIME}, 270)",

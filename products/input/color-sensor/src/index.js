@@ -5,18 +5,15 @@ class ColorSensorBlocks {
         this.context = context;
     }
 
-    // 驱动由库配置选择；拒绝未知适配，避免仅更换端口却调用错误 SDK。
+    // 按主控选择初始化积木、端口菜单与驱动；其余主控默认使用通用 DEV 端口驱动。
     adapter () {
-        if (this.context.variant === 'hiwonder-iic') {
+        if (this.context.board === 'aiblocksboard') {
             return {opcode: 'aiblocks_colorsensor_init', menu: 'aiblocks_iicport', board: true};
         }
-        if (this.context.variant === 'hiwonder-dev-port') {
-            return {opcode: 'aimech_colorsensor_init', menu: 'aimech_iicport', board: false};
-        }
-        if (this.context.variant === 'hiwonder-dev-port-aidoggy') {
+        if (this.context.board === 'aidoggy') {
             return {opcode: 'aidoggy_colorsensor_init', menu: 'aidoggy_iicport', board: false};
         }
-        throw new Error('input/color-sensor: 未知适配 ' + this.context.variant);
+        return {opcode: 'aimech_colorsensor_init', menu: 'aimech_iicport', board: false};
     }
 
     getInfo () {

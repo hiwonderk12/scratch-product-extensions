@@ -5,19 +5,16 @@ class SoundSensorBlocks {
         this.context = context;
     }
 
-    // 同时选择积木身份、端口菜单和驱动；wonderlab与aidoggy均使用DEV接口，不作默认回退。
+    // 按主控选择积木身份、端口菜单与驱动；AiDoggy 与其他机器人均使用 DEV 端口驱动。
     adapter () {
-        if (this.context.variant === 'hiwonder-iic') {
+        if (this.context.board === 'aiblocksboard') {
             return {opcode: 'aiblocksboard_read_sound', portMenu: 'aiblocks_iicport', board: true};
         }
-        if (['wonderlab', 'hiwonder-dev-port-aidoggy'].includes(this.context.variant)) {
-            return {
-                opcode: 'aimech_read_sound',
-                portMenu: this.context.variant === 'hiwonder-dev-port-aidoggy' ? 'aidoggy_iicport' : 'aimech_iicport',
-                board: false
-            };
-        }
-        throw new Error('input/sound-sensor: 未知适配 ' + this.context.variant);
+        return {
+            opcode: 'aimech_read_sound',
+            portMenu: this.context.board === 'aidoggy' ? 'aidoggy_iicport' : 'aimech_iicport',
+            board: false
+        };
     }
 
     getInfo () {

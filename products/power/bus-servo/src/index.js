@@ -5,12 +5,7 @@ class BusServoBlocks {
         this.context = context;
     }
 
-    checkVariant () {
-        if (this.context.variant !== 'hiwonder') throw new Error('power/bus-servo: 未支持的主控适配 ' + this.context.variant);
-    }
-
     getInfo () {
-        this.checkVariant();
         return {
             id: "actuator",
             name: this.context.name,
@@ -105,7 +100,6 @@ class BusServoBlocks {
 
     // 按使用积木收集共享总线设备，生成器负责去重。
     getPython () {
-        this.checkVariant();
         return {
             set_bus_servo: {
                 template: "busservos.run({SERVO},{POS},{TIME})",

@@ -7,15 +7,14 @@ class TouchSensorBlocks {
 
     // AiDoggy 触摸使用 IIC 端口上的 DEV_TOUCH，与光敏 IO 的驱动和 E/F 菜单分开选择。
     adapter () {
-        if (this.context.variant === 'hiwonder-iic') {
+        if (this.context.board === 'aiblocksboard') {
             return {opcode: 'aiblocksboard_read_touch', menu: 'aiblocks_iicport', board: true};
         }
-        if (['wonderlab', 'hiwonder-dev-port-aidoggy'].includes(this.context.variant)) {
-            return {opcode: 'aimech_read_touch',
-                menu: this.context.variant === 'hiwonder-dev-port-aidoggy' ? 'aidoggy_iicport' : 'aimech_iicport',
-                board: false};
-        }
-        throw new Error('input/touch-sensor: 未支持的主控适配 ' + this.context.variant);
+        return {
+            opcode: 'aimech_read_touch',
+            menu: this.context.board === 'aidoggy' ? 'aidoggy_iicport' : 'aimech_iicport',
+            board: false
+        };
     }
 
     getInfo () {

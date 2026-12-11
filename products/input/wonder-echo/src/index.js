@@ -5,16 +5,9 @@ class WonderEchoBlocks {
         this.context = context;
     }
 
-    checkVariant () {
-        if (!['hiwonder-dev-port', 'hiwonder-dev-onboard', 'hiwonder-iic'].includes(this.context.variant)) {
-            throw new Error('input/wonder-echo: 未支持的主控适配 ' + this.context.variant);
-        }
-    }
-
     getInfo () {
-        this.checkVariant();
-        const onboard = this.context.variant === 'hiwonder-dev-onboard';
-        const board = this.context.variant === 'hiwonder-iic';
+        const onboard = !this.context.hasPorts;
+        const board = this.context.board === 'aiblocksboard';
         const {opcode} = board ? {opcode: 'aiblocks_wonderecho_init'} : {opcode: 'aimech_wonderecho_init'};
         const menu = board ? 'aiblocks_iicport' : 'aimech_iicport';
         return {
@@ -597,7 +590,6 @@ class WonderEchoBlocks {
 
     // 仅初始化积木创建 asr2；ASR_CMDMAND 是设备 API 的原始常量名。
     getPython () {
-        this.checkVariant();
         const templates = {
             aimech_wonderecho_init: {
                 template: "",
@@ -631,14 +623,13 @@ class WonderEchoBlocks {
             }
         };
         // 板端沿用asr2对象与共享读取规则，仅初始化使用IIC的asr_module。
-        if (this.context.variant === 'hiwonder-iic') {
+        if (this.context.board === 'aiblocksboard') {
             templates.aiblocks_wonderecho_init = {
                 template: '', imports: ['import Hiwonder_IIC'],
                 variables: ['iic = Hiwonder_IIC.IIC()', 'asr2 = Hiwonder_IIC.asr_module(iic,{PORT})']
             };
             delete templates.aimech_wonderecho_init;
-        }
-        if (this.context.variant === 'hiwonder-dev-onboard') {
+        } else if (!this.context.hasPorts) {
             templates.aimech_wonderecho_init.variables = ["asr2 = Hiwonder_DEV.DEV_ASR()"];
             templates.minihexa_wonderecho_init = templates.aimech_wonderecho_init;
         }

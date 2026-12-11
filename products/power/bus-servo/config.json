@@ -16,28 +16,5 @@
     "aimechax",
     "aiquadruped",
     "aiquadrupedpro"
-  ],
-  "overrides": {
-    "aidoggy": {
-      "driver": "hiwonder"
-    },
-    "aihexa": {
-      "driver": "hiwonder"
-    },
-    "aimecanum": {
-      "driver": "hiwonder"
-    },
-    "aimech": {
-      "driver": "hiwonder"
-    },
-    "aimechax": {
-      "driver": "hiwonder"
-    },
-    "aiquadruped": {
-      "driver": "hiwonder"
-    },
-    "aiquadrupedpro": {
-      "driver": "hiwonder"
-    }
-  }
+  ]
 }

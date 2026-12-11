@@ -5,14 +5,7 @@ class BrainBlocks {
         this.context = context;
     }
 
-    checkVariant () {
-        if (this.context.variant !== 'brain') {
-            throw new Error('communication/brain: 未支持的主控适配 ' + this.context.variant);
-        }
-    }
-
     getInfo () {
-        this.checkVariant();
         return {
             id: 'communication',
             name: this.context.name,
@@ -85,7 +78,6 @@ class BrainBlocks {
 
     // 仅初始化积木按波特率创建 headband 对象（沿用 1.4.0 Hiwonder.HEADBAND 接口）；指令读取不隐式初始化。
     getPython () {
-        this.checkVariant();
         return {
             brain_init: {
                 template: '',

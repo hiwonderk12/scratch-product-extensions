@@ -11,10 +11,5 @@
   "namespace": "sensor",
   "support": [
     "aidoggy"
-  ],
-  "overrides": {
-    "aidoggy": {
-      "driver": "hiwonder-aidoggy"
-    }
-  }
+  ]
 }

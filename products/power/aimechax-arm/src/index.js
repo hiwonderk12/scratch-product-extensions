@@ -5,15 +5,7 @@ class AimechaxArmBlocks {
         this.context = context;
     }
 
-    // 仅允许 AiMecha X 主控适配加载本配件积木。
-    checkVariant () {
-        if (this.context.variant !== 'aimechax') {
-            throw new Error('power/aimechax-arm: 未支持的主控适配 ' + this.context.variant);
-        }
-    }
-
     getInfo () {
-        this.checkVariant();
         return {
             id: 'actuator',
             name: this.context.name,
@@ -62,7 +54,6 @@ class AimechaxArmBlocks {
 
     // 升降固定控制 2 号总线舵机，机械爪固定控制 1 号总线舵机；统一限幅在 [0, 1000]。
     getPython () {
-        this.checkVariant();
         return {
             aimechax_arm_lift: {
                 imports: ['import Hiwonder'],

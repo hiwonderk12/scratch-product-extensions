@@ -5,20 +5,12 @@ class LedUltrasonicBlocks {
         this.context = context;
     }
 
-    // 驱动由库配置选择；拒绝未知适配，避免仅更换端口却调用错误 SDK。
-    checkAdapter () {
-        if (!['hiwonder-dev-port', 'hiwonder-dev-port-aidoggy', 'hiwonder-dev-onboard', 'hiwonder-iic'].includes(this.context.variant)) {
-            throw new Error('input/led-ultrasonic: 未知适配 ' + this.context.variant);
-        }
-    }
-
     getInfo () {
-        this.checkAdapter();
-        const onboard = this.context.variant === 'hiwonder-dev-onboard';
-        const board = this.context.variant === 'hiwonder-iic';
+        const onboard = !this.context.hasPorts;
+        const board = this.context.board === 'aiblocksboard';
         const {opcode} = board ? {opcode: 'aiblocksboard_led_ultrasonic_init'} : {opcode: 'aimech_led_ultrasonic_init'};
         const portMenu = board ? 'aiblocks_iicport' :
-            this.context.variant === 'hiwonder-dev-port-aidoggy' ? 'aidoggy_iicport' : 'aimech_iicport';
+            this.context.board === 'aidoggy' ? 'aidoggy_iicport' : 'aimech_iicport';
         return {
             id: "sensor",
             name: this.context.name,
@@ -206,7 +198,6 @@ class LedUltrasonicBlocks {
 
     // 初始化只由初始化积木收集；读取和控制不隐式补默认端口。
     getPython () {
-        this.checkAdapter();
         const templates = {
             aimech_led_ultrasonic_init: {
                 template: "",
@@ -236,14 +227,13 @@ class LedUltrasonicBlocks {
                 template: "sonar.startSymphony()"
             }
         };
-        if (this.context.variant === 'hiwonder-iic') {
+        if (this.context.board === 'aiblocksboard') {
             templates.aiblocksboard_led_ultrasonic_init = {
                 template: '', imports: ['import Hiwonder_IIC'],
                 variables: ['iic = Hiwonder_IIC.IIC()', 'sonar = Hiwonder_IIC.DEV_SONAR(iic,{PORT})']
             };
             delete templates.aimech_led_ultrasonic_init;
-        }
-        if (this.context.variant === 'hiwonder-dev-onboard') {
+        } else if (!this.context.hasPorts) {
             templates.aimech_led_ultrasonic_init.variables = ["sonar = Hiwonder_DEV.DEV_SONAR()"];
             templates.minihexa_led_ultrasonic_init = templates.aimech_led_ultrasonic_init;
         }

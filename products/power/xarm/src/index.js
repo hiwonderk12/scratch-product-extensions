@@ -5,14 +5,7 @@ class RobotArmBlocks {
         this.context = context;
     }
 
-    checkVariant () {
-        if (this.context.variant !== 'hiwonder') {
-            throw new Error('xarm: 未支持的主控适配 ' + this.context.variant);
-        }
-    }
-
     getInfo () {
-        this.checkVariant();
         return {
             id: "xarm",
             name: this.context.name,
@@ -148,7 +141,6 @@ class RobotArmBlocks {
 
     // ID 设置保留 setup 顺序；机械臂对象仅由相应使用或初始化积木收集。
     getPython () {
-        this.checkVariant();
         return {
             aimech_set_arm_id: {
                 template: "",

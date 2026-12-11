@@ -11,10 +11,5 @@
   "support": [
     "aiblocksboard",
     "aidoggy"
-  ],
-  "overrides": {
-    "aidoggy": {
-      "driver": "hiwonder-direct"
-    }
-  }
+  ]
 }

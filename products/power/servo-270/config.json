@@ -10,10 +10,5 @@
   "namespace": "actuator",
   "support": [
     "aidoggy"
-  ],
-  "overrides": {
-    "aidoggy": {
-      "driver": "hiwonder-aidoggy"
-    }
-  }
+  ]
 }

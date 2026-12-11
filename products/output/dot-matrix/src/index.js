@@ -3,12 +3,13 @@ class DotMatrixBlocks {
         this.context = context; }
 
     adapter() {
-        switch (this.context.variant) {
-            case 'hiwonder-dev-port': return { usesIic: false, portMenu: 'aiblocks_iicport' };
-            case 'hiwonder-dev-port-aidoggy': return { usesIic: false, portMenu: 'aidoggy_iicport' };
-            case 'hiwonder-iic': return { usesIic: true, portMenu: 'aiblocks_iicport' };
-            default: throw new Error('dot-matrix: 未支持的主控适配 ' + this.context.variant);
+        if (this.context.board === 'aiblocksboard') {
+            return { usesIic: true, portMenu: 'aiblocks_iicport' };
         }
+        if (this.context.board === 'aidoggy') {
+            return { usesIic: false, portMenu: 'aidoggy_iicport' };
+        }
+        return { usesIic: false, portMenu: 'aiblocks_iicport' };
     }
 
     getInfo() {

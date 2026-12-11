@@ -5,97 +5,7 @@ class SerialArmBlocks {
         this.context = context;
     }
 
-    checkVariant () {
-        if (!['hiwonder-actuator', 'hiwonder-xarm'].includes(this.context.variant)) {
-            throw new Error('xarm-series: 未支持的主控适配 ' + this.context.variant);
-        }
-    }
-
     getInfo () {
-        this.checkVariant();
-        if (this.context.variant === 'hiwonder-xarm') {
-            return {
-                id: "xarm",
-                name: this.context.name,
-                color1: "#00B2EE",
-                color2: "#00B2EE",
-                color3: "#00B2EE",
-                menus: {
-                    arm_3dof: {
-                        acceptReporters: false,
-                        items: [
-                            {
-                                text: this.context.t('menu.arm_3dof.0'),
-                                value: "0"
-                            },
-                            {
-                                text: this.context.t('menu.arm_3dof.1'),
-                                value: "1"
-                            }
-                        ]
-                    }
-                },
-                blocks: [
-                    {
-                        subCategory: this.context.t('group.arm')
-                    },
-                    {
-                        opcode: "aimech_3dof_arm_init",
-                        blockType: "command",
-                        text: this.context.t('block.aimech_3dof_arm_init'),
-                        blockIconURI: this.context.blockIcon,
-                        arguments: {
-                            ARM: {
-                                type: "string",
-                                defaultValue: "0",
-                                menu: "arm_3dof",
-                                literal: true
-                            },
-                            VALUE1: {
-                                type: "number",
-                                defaultValue: 55
-                            },
-                            VALUE2: {
-                                type: "number",
-                                defaultValue: 76
-                            },
-                            VALUE3: {
-                                type: "number",
-                                defaultValue: 27
-                            },
-                            VALUE4: {
-                                type: "number",
-                                defaultValue: 120
-                            }
-                        }
-                    },
-                    {
-                        opcode: "aimech_3dof_arm_move",
-                        blockType: "command",
-                        text: this.context.t('block.aimech_3dof_arm_move'),
-                        blockIconURI: this.context.blockIcon,
-                        arguments: {
-                            VALUE1: {
-                                type: "number",
-                                defaultValue: 0
-                            },
-                            VALUE2: {
-                                type: "number",
-                                defaultValue: 0
-                            },
-                            VALUE3: {
-                                type: "number",
-                                defaultValue: 0
-                            },
-                            VALUE4: {
-                                type: "number",
-                                defaultValue: 1000
-                            }
-                        }
-                    }
-                ]
-            };
-        }
         return {
             id: "actuator",
             name: this.context.name,
@@ -179,9 +89,8 @@ class SerialArmBlocks {
         };
     }
 
-    // 两前缀使用同一 SDK；仅初始化积木收集对象，读取和运动不隐式初始化。
+    // 仅初始化积木收集对象，读取和运动不隐式初始化。
     getPython () {
-        this.checkVariant();
         return {
             aimech_3dof_arm_init: {
                 template: "",

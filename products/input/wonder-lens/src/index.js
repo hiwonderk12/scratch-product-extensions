@@ -5,39 +5,11 @@ class WonderLensBlocks {
         this.context = context;
     }
 
-    checkVariant () {
-        if (!['hiwonder-dev-port', 'hiwonder-dev-onboard', 'hiwonder-iic'].includes(this.context.variant)) {
-            throw new Error('wonder-lens: 未支持的主控适配 ' + this.context.variant);
-        }
-    }
-
     getInfo () {
-        this.checkVariant();
+        const isAiblocks = this.context.board === 'aiblocksboard';
+        const onboard = !this.context.hasPorts;
         let initialization;
-        if (this.context.variant === 'hiwonder-dev-port') {
-            initialization = {
-                opcode: "aimech_wondercamInitI2c",
-                blockType: "command",
-                text: this.context.t('block.aimech_wondercamInitI2c'),
-                blockIconURI: this.context.blockIcon,
-                arguments: {
-                    IICPORT: {
-                        type: "string",
-                        defaultValue: this.context.defaultPort('aimech_wondercamInitI2c', 'IICPORT'),
-                        menu: "aimech_iicport",
-                        literal: true
-                    }
-                }
-            };
-        } else if (this.context.variant === 'hiwonder-dev-onboard') {
-            initialization = {
-                opcode: "minihexa_wondercamInitI2c",
-                blockType: "command",
-                text: this.context.t('block.minihexa_wondercamInitI2c'),
-                blockIconURI: this.context.blockIcon,
-                arguments: {}
-            };
-        } else {
+        if (isAiblocks) {
             initialization = {
                 opcode: "aiblocks_wondercamInitI2c",
                 blockType: "command",
@@ -48,6 +20,29 @@ class WonderLensBlocks {
                         type: "string",
                         defaultValue: this.context.defaultPort('aiblocks_wondercamInitI2c', 'IICPORT'),
                         menu: "aiblocks_iicport",
+                        literal: true
+                    }
+                }
+            };
+        } else if (onboard) {
+            initialization = {
+                opcode: "minihexa_wondercamInitI2c",
+                blockType: "command",
+                text: this.context.t('block.minihexa_wondercamInitI2c'),
+                blockIconURI: this.context.blockIcon,
+                arguments: {}
+            };
+        } else {
+            initialization = {
+                opcode: "aimech_wondercamInitI2c",
+                blockType: "command",
+                text: this.context.t('block.aimech_wondercamInitI2c'),
+                blockIconURI: this.context.blockIcon,
+                arguments: {
+                    IICPORT: {
+                        type: "string",
+                        defaultValue: this.context.defaultPort('aimech_wondercamInitI2c', 'IICPORT'),
+                        menu: "aimech_iicport",
                         literal: true
                     }
                 }
@@ -355,8 +350,8 @@ class WonderLensBlocks {
                 ]
             }
         };
-        if (this.context.variant !== 'hiwonder-dev-onboard') {
-            const menu = this.context.variant === 'hiwonder-dev-port' ? 'aimech_iicport' : 'aiblocks_iicport';
+        if (!onboard) {
+            const menu = isAiblocks ? 'aiblocks_iicport' : 'aimech_iicport';
             menus[menu] = (this.context.hasPorts ? this.context.portMenu() : {acceptReporters: false, items: [{text: 'A', value: '1'}]});
         }
         return {
@@ -1036,21 +1031,21 @@ class WonderLensBlocks {
 
     // 每个适配只注册自己的初始化；读取和更新不隐式创建 cam，也不执行硬件操作。
     getPython () {
-        this.checkVariant();
         let initialization;
-        if (this.context.variant === 'hiwonder-dev-port') {
+        if (this.context.board === 'aiblocksboard') {
             initialization = {
-                aimech_wondercamInitI2c: {
+                aiblocks_wondercamInitI2c: {
                     template: "",
                     imports: [
-                        "import Hiwonder_DEV"
+                        "import Hiwonder_IIC"
                     ],
                     variables: [
-                        "cam = Hiwonder_DEV.WonderCam(Hiwonder_DEV.Port({IICPORT}))"
+                        "iic = Hiwonder_IIC.IIC()",
+                        "cam = Hiwonder_IIC.WonderCam(iic,{IICPORT})"
                     ]
                 }
             };
-        } else if (this.context.variant === 'hiwonder-dev-onboard') {
+        } else if (!this.context.hasPorts) {
             initialization = {
                 minihexa_wondercamInitI2c: {
                     template: "",
@@ -1064,14 +1059,13 @@ class WonderLensBlocks {
             };
         } else {
             initialization = {
-                aiblocks_wondercamInitI2c: {
+                aimech_wondercamInitI2c: {
                     template: "",
                     imports: [
-                        "import Hiwonder_IIC"
+                        "import Hiwonder_DEV"
                     ],
                     variables: [
-                        "iic = Hiwonder_IIC.IIC()",
-                        "cam = Hiwonder_IIC.WonderCam(iic,{IICPORT})"
+                        "cam = Hiwonder_DEV.WonderCam(Hiwonder_DEV.Port({IICPORT}))"
                     ]
                 }
             };

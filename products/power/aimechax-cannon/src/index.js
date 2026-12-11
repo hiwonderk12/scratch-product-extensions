@@ -5,15 +5,7 @@ class AimechaxCannonBlocks {
         this.context = context;
     }
 
-    // 仅允许 AiMecha X 主控适配加载本配件积木。
-    checkVariant () {
-        if (this.context.variant !== 'aimechax') {
-            throw new Error('power/aimechax-cannon: 未支持的主控适配 ' + this.context.variant);
-        }
-    }
-
     getInfo () {
-        this.checkVariant();
         return {
             id: 'actuator',
             name: this.context.name,
@@ -73,7 +65,6 @@ class AimechaxCannonBlocks {
 
     // 升降固定控制 3 号舵机；发射固定控制 4 号舵机，由菜单实际值选择 1000 或默认停止 500。
     getPython () {
-        this.checkVariant();
         return {
             aimechax_cannon_lift: {
                 imports: ['import Hiwonder'],

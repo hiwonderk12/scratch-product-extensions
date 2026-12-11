@@ -36,11 +36,11 @@ getPython () {
 
 ## 3. 跨主控差异写法
 
-根据当前主控驱动 `this.context.driver`（或端口可用性 `this.context.hasPorts`）返回不同驱动代码：
+根据当前主控 `this.context.board`、接口类型 `this.context.portType` 或端口可用性 `this.context.hasPorts` 返回不同 Python 代码：
 
 ```js
 getPython () {
-    if (this.context.driver === 'hiwonder-iic') {
+    if (this.context.board === 'aiblocksboard') {
         return {
             init_sensor: {
                 template: '',

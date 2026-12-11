@@ -5,21 +5,14 @@ class InfraredSensorBlocks {
         this.context = context;
     }
 
-    // miniHexa保留原始IO；板端、AiDoggy与五AI分别使用IIC、aidoggy_iicport与DEV端口。
-    usesRawIo () {
-        if (!['wonderlab', 'hiwonder-dev-raw-io', 'hiwonder-iic', 'hiwonder-dev-port-aidoggy'].includes(this.context.variant)) {
-            throw new Error('input/infrared-sensor: 未支持的主控适配 ' + this.context.variant);
-        }
-        return this.context.variant === 'hiwonder-dev-raw-io';
-    }
-
+    // miniHexa使用原始IO端口；板端、AiDoggy与五AI分别使用IIC、aidoggy_iicport与DEV端口。
     getInfo () {
-        const usesRawIo = this.usesRawIo();
-        const board = this.context.variant === 'hiwonder-iic';
+        const usesRawIo = this.context.portType === 'IO';
+        const board = this.context.board === 'aiblocksboard';
         const {opcode} = board ? {opcode: 'aiblocks_get_avoid_value'} : {opcode: 'aimech_get_avoid_value'};
         const portMenu = board ? 'aiblocks_iicport' :
             usesRawIo ? 'minihexa_io_single_port' :
-            this.context.variant === 'hiwonder-dev-port-aidoggy' ? 'aidoggy_iicport' : 'aimech_iicport';
+            this.context.board === 'aidoggy' ? 'aidoggy_iicport' : 'aimech_iicport';
         const block = {
             opcode,
             blockType: "Boolean",
@@ -58,8 +51,8 @@ class InfraredSensorBlocks {
 
     // 仅使用积木时收集初始化；对象名、端口字面值及生成接口保持旧工程语义。
     getPython () {
-        const usesRawIo = this.usesRawIo();
-        if (this.context.variant === 'hiwonder-iic') {
+        const usesRawIo = this.context.portType === 'IO';
+        if (this.context.board === 'aiblocksboard') {
             return {aiblocks_get_avoid_value: {
                 template: 'ir_{PORT}.read_state()', imports: ['import Hiwonder_IIC'],
                 variables: ['iic = Hiwonder_IIC.IIC()', 'ir_{PORT} = Hiwonder_IIC.DEV_IR(iic,{PORT})']

@@ -5,15 +5,12 @@ class SoilSensorBlocks {
         this.context = context;
     }
 
-    // 未声明的适配不能静默落到机器人DEV驱动。
+    // 按主控选择积木身份与端口菜单；非板端默认使用通用 DEV 端口驱动。
     adapter () {
-        if (this.context.variant === 'hiwonder-iic') {
+        if (this.context.board === 'aiblocksboard') {
             return {opcode: 'aiblocksboard_get_soil_moisture_value', portMenu: 'aiblocks_iicport'};
         }
-        if (this.context.variant === 'wonderlab') {
-            return {opcode: 'aimech_get_soil_value', portMenu: 'aimech_iicport'};
-        }
-        throw new Error('soil-sensor: 未支持的主控适配 ' + this.context.variant);
+        return {opcode: 'aimech_get_soil_value', portMenu: 'aimech_iicport'};
     }
 
     getInfo () {
@@ -52,9 +49,8 @@ class SoilSensorBlocks {
 
     // 独立模板保留原 IIC 地址及 read_value API。
     getPython () {
-        this.adapter();
         // 板端先建立共享IIC；设备地址保留在传感器构造参数，不套用DEV.Port。
-        if (this.context.variant === 'hiwonder-iic') {
+        if (this.context.board === 'aiblocksboard') {
             return {
                 aiblocksboard_get_soil_moisture_value: {
                     imports: ['import Hiwonder_IIC'],

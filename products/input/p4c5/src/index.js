@@ -5,9 +5,7 @@ class P4C5Online {
         this.context = context;
     }
 
-    // 仅接受已登记的 AiDoggy 适配，其他主控不能借共享名字生成不同固件接口。
     getInfo () {
-        if (this.context.variant !== 'hiwonder-aidoggy') throw new Error('input/p4c5: 不支持此适配');
         return {
             id: "sensor",
             "name": this.context.name,

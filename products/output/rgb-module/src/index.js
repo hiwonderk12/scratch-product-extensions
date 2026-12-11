@@ -5,17 +5,16 @@ class RgbModuleBlocks {
         this.context = context;
     }
 
-    // 根据主控适配选择 IIC 端口菜单与驱动分支，拒绝未登记适配。
+    // 根据主控选择 IIC 端口菜单；其余主控默认使用通用 DEV 端口菜单。
     portMenu () {
-        if (this.context.variant === 'hiwonder-iic') return 'aiblocks_iicport';
-        if (this.context.variant === 'hiwonder-dev-port-aidoggy') return 'aidoggy_iicport';
-        if (this.context.variant === 'wonderlab') return 'aimech_iicport';
-        throw new Error('output/rgb-module: 未支持的主控适配 ' + this.context.variant);
+        if (this.context.board === 'aiblocksboard') return 'aiblocks_iicport';
+        if (this.context.board === 'aidoggy') return 'aidoggy_iicport';
+        return 'aimech_iicport';
     }
 
     getInfo () {
         const portMenu = this.portMenu();
-        const usesIic = this.context.variant === 'hiwonder-iic';
+        const usesIic = this.context.board === 'aiblocksboard';
         const rgbIcon = this.context.blockIcon;
         const makeIicBlocks = () => [
             {
@@ -259,8 +258,7 @@ class RgbModuleBlocks {
 
     // 仅使用积木时收集初始化；对象名、端口字面值及生成接口保持旧工程语义。
     getPython () {
-        this.portMenu();
-        if (this.context.variant === 'hiwonder-iic') {
+        if (this.context.board === 'aiblocksboard') {
             const imports = ["import Hiwonder_IIC"];
             const variables = [
                 "iic = Hiwonder_IIC.IIC()",

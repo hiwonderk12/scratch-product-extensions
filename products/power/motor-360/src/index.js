@@ -5,14 +5,8 @@ class Motor360Blocks {
         this.context = context;
     }
 
-    // 仅允许 AIBlocksBoard 直控适配，避免在未支持主控上静默生成错误接口。
-    checkVariant () {
-        if (this.context.variant !== 'hiwonder-direct') throw new Error('power/motor-360: 未支持的主控适配 ' + this.context.variant);
-    }
-
     // 菜单值保留旧工程协议；S1-S4 为板载直控通道，不读取机器人 IIC 端口表。
     getInfo () {
-        this.checkVariant();
         return {
             id: "actuator",
             name: this.context.name,
@@ -121,7 +115,6 @@ class Motor360Blocks {
 
     // 入口由主板提供 import；按所用通道收集对象与归零 setup，生成器负责去重。
     getPython () {
-        this.checkVariant();
         return {
             set_servo_motor_speed: {
                 variables: [

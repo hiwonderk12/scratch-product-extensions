@@ -5,15 +5,7 @@ class TouchSensorIoBlocks {
         this.context = context;
     }
 
-    // 仅允许 AiDoggy IO 端口适配，避免与其他主控的 IIC/DEV 触摸传感器混用。
-    checkVariant () {
-        if (this.context.variant !== 'hiwonder-dev-io-aidoggy') {
-            throw new Error('input/touch-sensor-io: 未支持的主控适配 ' + this.context.variant);
-        }
-    }
-
     getInfo () {
-        this.checkVariant();
         return {
             id: 'sensor',
             name: this.context.name,
@@ -47,7 +39,6 @@ class TouchSensorIoBlocks {
 
     // IO 读取按端口创建独立对象，E/F 同时使用不会互相覆盖。
     getPython () {
-        this.checkVariant();
         return {
             aidoggy_read_touch: {
                 template: 'touch_{PORT}.read()',

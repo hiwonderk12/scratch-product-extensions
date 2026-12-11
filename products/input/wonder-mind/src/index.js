@@ -5,15 +5,9 @@ class WonderMindBlocks {
         this.context = context;
     }
 
-    // 板端与 AI 主控共用 MCP_Tools，端口集合由各自支持配置提供。
-    checkVariant () {
-        if (!['wonderlab', 'mcp-iic'].includes(this.context.variant)) throw new Error('input/wonder-mind: 未支持的主控适配 ' + this.context.variant);
-    }
-
     // AI 主控保留原菜单，板端严格绑定 A–D，不引入 Hiwonder_IIC 驱动。
     getInfo () {
-        this.checkVariant();
-        const board = this.context.variant === 'mcp-iic';
+        const board = this.context.board === 'aiblocksboard';
         const {opcode: initOpcode} = board ? {opcode: 'aitv_aiblocksboard_init'} : {opcode: 'aitv_aimech_init'};
         return {
             id: "sensor",
@@ -686,9 +680,8 @@ class WonderMindBlocks {
 
     // MCP 下拉只收集所选工具的变量；初始化、发送和读取保留旧执行次序。
     getPython () {
-        this.checkVariant();
         return {
-            [this.context.variant === 'mcp-iic' ? 'aitv_aiblocksboard_init' : 'aitv_aimech_init']: {
+            [this.context.board === 'aiblocksboard' ? 'aitv_aiblocksboard_init' : 'aitv_aimech_init']: {
                 "template": "",
                 "imports": [
                     "from mcp_tools import MCP_Tools"

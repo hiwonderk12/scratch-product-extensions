@@ -17,8 +17,8 @@ WonderLab 标准自包含积木拓展包仓库（纯 JS / JSON，**免 Node、�
 
 ```text
 products/
-├── robots/          # 机器人主控包（config.json + support.json 声明自身端口与默认驱动 + src/index.js）
-├── controllers/     # 积木主控板包（config.json + support.json 声明自身端口与默认驱动 + src/index.js）
+├── robots/          # 机器人主控包（config.json + support.json 声明自身端口表 + src/index.js）
+├── controllers/     # 积木主控板包（config.json + support.json 声明自身端口表 + src/index.js）
 ├── input/           # 输入传感器包（config.json 声明 support 主控列表与按主控 overrides，默认 portType: "IIC"）
 ├── output/          # 输出/显示模块包（config.json 声明 support 主控列表，默认 portType: "IIC"）
 ├── power/           # 动力/执行器模块包（config.json 声明 support 主控列表）

@@ -5,14 +5,8 @@ class IicPwmBlocks {
         this.context = context;
     }
 
-    usesIicDriver () {
-        if (this.context.variant === 'hiwonder-iic') return true;
-        if (this.context.variant === 'hiwonder-dev-port') return false;
-        throw new Error('power/iic-pwm: 未支持的主控适配 ' + this.context.variant);
-    }
-
     getInfo () {
-        const usesIic = this.usesIicDriver();
+        const usesIic = this.context.board === 'aiblocksboard';
         const portMenu = usesIic ? 'aiblocks_iicport' : 'aimech_iicport';
         const initOpcode = usesIic ? 'aiblocks_iicpwm_init' : 'aimecha_iicpwm_init';
         return {
@@ -104,7 +98,7 @@ class IicPwmBlocks {
 
     // 仅初始化积木声明驱动对象，后续控制不自动补初始化。
     getPython () {
-        const usesIic = this.usesIicDriver();
+        const usesIic = this.context.board === 'aiblocksboard';
         return {
             ...(usesIic ? {
                 aiblocks_iicpwm_init: {

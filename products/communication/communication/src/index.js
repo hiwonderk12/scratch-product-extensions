@@ -5,14 +5,7 @@ class CommunicationBlocks {
         this.context = context;
     }
 
-    checkVariant () {
-        if (this.context.variant !== 'ps3') {
-            throw new Error('communication/communication: 未支持的主控适配 ' + this.context.variant);
-        }
-    }
-
     getInfo () {
-        this.checkVariant();
         return {
             id: "communication",
             name: this.context.name,
@@ -273,7 +266,6 @@ class CommunicationBlocks {
 
     // 仅初始化积木导入 PS3；其他控制和读取不隐式初始化连接。
     getPython () {
-        this.checkVariant();
         return {
             ps3_init: {
                 template: "PS3.init({STR})",

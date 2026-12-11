@@ -5,17 +5,16 @@ class TemperatureHumidityBlocks {
         this.context = context;
     }
 
-    // 驱动由库配置选择；拒绝未知适配，避免仅更换端口却调用错误 SDK。
+    // 按主控选择初始化积木、端口菜单与驱动；其余主控默认使用通用 DEV 端口驱动。
     adapter () {
-        if (this.context.variant === 'hiwonder-iic') {
+        if (this.context.board === 'aiblocksboard') {
             return {opcode: 'aiblocksboard_temphumi_init', portMenu: 'aiblocks_iicport', board: true};
         }
-        if (['hiwonder-dev-port', 'hiwonder-dev-port-aidoggy'].includes(this.context.variant)) {
-            return {opcode: 'aimech_temphumi_init',
-                portMenu: this.context.variant === 'hiwonder-dev-port-aidoggy' ? 'aidoggy_iicport' : 'aimech_iicport',
-                board: false};
-        }
-        throw new Error('input/temperature-humidity: 未知适配 ' + this.context.variant);
+        return {
+            opcode: 'aimech_temphumi_init',
+            portMenu: this.context.board === 'aidoggy' ? 'aidoggy_iicport' : 'aimech_iicport',
+            board: false
+        };
     }
 
     getInfo () {

@@ -5,13 +5,8 @@ class Servo360Blocks {
         this.context = context;
     }
 
-    checkVariant () {
-        if (this.context.variant !== 'hiwonder-direct') throw new Error('power/servo-360: 未支持的主控适配 ' + this.context.variant);
-    }
-
     // 菜单值保留旧工程协议；M/S 通道不是 IIC 端口，不读取机器人端口表。
     getInfo () {
-        this.checkVariant();
         return {
             id: "actuator",
             name: this.context.name,
@@ -153,7 +148,6 @@ class Servo360Blocks {
 
     // 入口由主板提供 import；按所用通道收集对象，生成器负责初始化去重。
     getPython () {
-        this.checkVariant();
         return {
             set_servo360_angle_time: {
                 template: "servos.set_angle_speed({SERVO},{ANGLE},{SPEED},{DELAY},360)",

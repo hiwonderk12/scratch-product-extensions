@@ -10,10 +10,5 @@
   "namespace": "communication",
   "support": [
     "aiblocksboard"
-  ],
-  "overrides": {
-    "aiblocksboard": {
-      "driver": "brain"
-    }
-  }
+  ]
 }

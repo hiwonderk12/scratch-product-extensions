@@ -5,14 +5,7 @@ class HeadbandBlocks {
         this.context = context;
     }
 
-    checkVariant () {
-        if (this.context.variant !== 'headband') {
-            throw new Error('communication/headband: 未支持的主控适配 ' + this.context.variant);
-        }
-    }
-
     getInfo () {
-        this.checkVariant();
         return {
             id: 'communication',
             name: this.context.name,
@@ -68,7 +61,6 @@ class HeadbandBlocks {
 
     // 仅初始化积木创建全局 headband 对象（固定 115200 波特率）；读取积木不隐式初始化。
     getPython () {
-        this.checkVariant();
         return {
             headband_init: {
                 template: '',

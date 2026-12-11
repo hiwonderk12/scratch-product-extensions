@@ -18,10 +18,5 @@
     "aimechax",
     "aiquadruped",
     "aiquadrupedpro"
-  ],
-  "overrides": {
-    "aidoggy": {
-      "driver": "hiwonder-dev-port"
-    }
-  }
+  ]
 }

@@ -5,15 +5,12 @@ class ButtonModuleBlocks {
         this.context = context;
     }
 
-    // 同时选择积木身份、端口菜单和驱动；wonderlab是已登记的五AI适配，不作默认回退。
+    // 按主控选择积木身份、端口菜单和驱动；非板端默认使用通用 DEV 端口驱动。
     adapter () {
-        if (this.context.variant === 'hiwonder-iic') {
+        if (this.context.board === 'aiblocksboard') {
             return {opcode: 'aiblocks_key_is_pressed', portMenu: 'aiblocks_iicport', board: true};
         }
-        if (this.context.variant === 'wonderlab') {
-            return {opcode: 'aimech_key_is_pressed', portMenu: 'aimech_iicport', board: false};
-        }
-        throw new Error('input/button-module: 未知适配 ' + this.context.variant);
+        return {opcode: 'aimech_key_is_pressed', portMenu: 'aimech_iicport', board: false};
     }
 
     getInfo () {

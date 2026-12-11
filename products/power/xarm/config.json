@@ -9,10 +9,5 @@
   "version": "0.0.4",
   "support": [
     "aimech"
-  ],
-  "overrides": {
-    "aimech": {
-      "driver": "hiwonder"
-    }
-  }
+  ]
 }

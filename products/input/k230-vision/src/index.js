@@ -5,16 +5,10 @@ class K230VisionBlocks {
         this.context = context;
     }
 
-    // 板端使用 DEV_K230 + Port，驱动导入由初始化模板显式收集。
-    checkVariant () {
-        if (!["hiwonder-dev-port","hiwonder-dev-dual-drive","hiwonder-dev-mecanum","hiwonder-dev-quadruped","hiwonder-dev-quadruped-pro","hiwonder-dev-hexa"].includes(this.context.variant)) {
-            throw new Error('k230-vision: 未支持的主控适配 ' + this.context.variant);
-        }
-    }
-
+    // 按当前主控切换端口菜单及专属 MCP/动作参数积木；驱动导入由初始化模板显式收集。
     getInfo () {
-        this.checkVariant();
-        const portMenu = this.context.variant === 'hiwonder-dev-port' ? 'aiblocks_iicport' : 'aimech_iicport';
+        const board = this.context.board;
+        const portMenu = board === 'aiblocksboard' ? 'aiblocks_iicport' : 'aimech_iicport';
         const menus = {
             [portMenu]: (this.context.hasPorts ? this.context.portMenu() : {acceptReporters: false, items: [{text: 'A', value: '1'}]}),
             tts_person: {
@@ -1849,7 +1843,7 @@ class K230VisionBlocks {
                     toolboxParentId: 'sensor__k230-vision',
                     toolboxSubcategoryLabel: this.context.t('group.online')
                 },
-                ...((this.context.variant === "hiwonder-dev-mecanum") ? [
+                ...((board === 'aimecanum') ? [
                     {
                     opcode: "k230_aimecanum_set_mcp_default",
                     blockType: "command",
@@ -1860,7 +1854,7 @@ class K230VisionBlocks {
                     }
                 }
                 ] : []),
-                ...((this.context.variant === "hiwonder-dev-quadruped") ? [
+                ...((board === 'aiquadruped') ? [
                     {
                     opcode: "k230_aiquadruped_set_mcp_default",
                     blockType: "command",
@@ -1871,7 +1865,7 @@ class K230VisionBlocks {
                     }
                 }
                 ] : []),
-                ...((this.context.variant === "hiwonder-dev-quadruped-pro") ? [
+                ...((board === 'aiquadrupedpro') ? [
                     {
                     opcode: "k230_aiquadrupedpro_set_mcp_default",
                     blockType: "command",
@@ -1882,7 +1876,7 @@ class K230VisionBlocks {
                     }
                 }
                 ] : []),
-                ...((this.context.variant === "hiwonder-dev-hexa") ? [
+                ...((board === 'aihexa') ? [
                     {
                     opcode: "k230_aihexa_set_mcp_default",
                     blockType: "command",
@@ -1983,7 +1977,7 @@ class K230VisionBlocks {
                     }
                 },
                 {blockType: 'separator'},
-                ...((this.context.variant === "hiwonder-dev-mecanum" || this.context.variant === "hiwonder-dev-quadruped" || this.context.variant === "hiwonder-dev-quadruped-pro" || this.context.variant === "hiwonder-dev-hexa") ? [
+                ...((['aimecanum', 'aiquadruped', 'aiquadrupedpro', 'aihexa'].includes(board)) ? [
                     {
                     opcode: "k230_get_default_mcp_name",
                     blockType: "Boolean",
@@ -1998,7 +1992,7 @@ class K230VisionBlocks {
                         VALUE: {
                             type: "string",
                             defaultValue: "Bat_Battery_power",
-                            menu: this.context.variant === "hiwonder-dev-mecanum" ? "mcp_names3" : this.context.variant === "hiwonder-dev-quadruped" ? "mcp_names2" : "mcp_names",
+                            menu: board === 'aimecanum' ? "mcp_names3" : board === 'aiquadruped' ? "mcp_names2" : "mcp_names",
                             literal: true
                         }
                     }
@@ -2081,7 +2075,7 @@ class K230VisionBlocks {
                         }
                     }
                 },
-                ...((this.context.variant === "hiwonder-dev-quadruped-pro" || this.context.variant === "hiwonder-dev-hexa") ? [
+                ...((board === 'aiquadrupedpro' || board === 'aihexa') ? [
                     {
                     opcode: "k230_get_robot_set_pose_params",
                     blockType: "reporter",
@@ -2102,7 +2096,7 @@ class K230VisionBlocks {
                     }
                 }
                 ] : []),
-                ...((this.context.variant === "hiwonder-dev-quadruped" || this.context.variant === "hiwonder-dev-quadruped-pro" || this.context.variant === "hiwonder-dev-hexa") ? [
+                ...((['aiquadruped', 'aiquadrupedpro', 'aihexa'].includes(board)) ? [
                     {
                     opcode: "k230_get_robot_move_params",
                     blockType: "reporter",
@@ -2117,13 +2111,13 @@ class K230VisionBlocks {
                         VALUE: {
                             type: "string",
                             defaultValue: "x",
-                            menu: this.context.variant === "hiwonder-dev-quadruped" ? "robot_move_params2" : "robot_move_params",
+                            menu: board === 'aiquadruped' ? "robot_move_params2" : "robot_move_params",
                             literal: true
                         }
                     }
                 }
                 ] : []),
-                ...((this.context.variant === "hiwonder-dev-port" || this.context.variant === "hiwonder-dev-dual-drive" || this.context.variant === "hiwonder-dev-quadruped" || this.context.variant === "hiwonder-dev-quadruped-pro" || this.context.variant === "hiwonder-dev-hexa") ? [
+                ...((board !== 'aimecanum') ? [
                     {
                     opcode: "k230_get_robot_runAction_params",
                     blockType: "reporter",
@@ -2144,7 +2138,7 @@ class K230VisionBlocks {
                     }
                 }
                 ] : []),
-                ...((this.context.variant === "hiwonder-dev-mecanum") ? [
+                ...((board === 'aimecanum') ? [
                     {
                     opcode: "k230_motor_speed_params",
                     blockType: "reporter",
@@ -2165,7 +2159,7 @@ class K230VisionBlocks {
                     }
                 }
                 ] : []),
-                ...((this.context.variant === "hiwonder-dev-mecanum") ? [
+                ...((board === 'aimecanum') ? [
                     {
                     opcode: "k230_get_move_distance_params",
                     blockType: "reporter",
@@ -2200,7 +2194,7 @@ class K230VisionBlocks {
                         VALUE: {
                             type: "string",
                             defaultValue: "y",
-                            menu: this.context.variant === "hiwonder-dev-mecanum" ? "arm_move_to_yz_params2" : "arm_move_to_yz_params",
+                            menu: board === 'aimecanum' ? "arm_move_to_yz_params2" : "arm_move_to_yz_params",
                             literal: true
                         }
                     }
@@ -3649,7 +3643,6 @@ class K230VisionBlocks {
     }
 
     getPython () {
-        this.checkVariant();
         const templates = {
             k230_aimech_init: {
                 template: "",

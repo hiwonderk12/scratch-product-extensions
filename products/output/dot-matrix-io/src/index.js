@@ -12,15 +12,7 @@ class DotMatrixIoBlocks {
         this.context = context;
     }
 
-    // 仅允许 AiDoggy IO 端口适配，避免与其他主控的 IIC/DEV 点阵混用。
-    checkVariant () {
-        if (this.context.variant !== 'hiwonder-dev-io-aidoggy') {
-            throw new Error('output/dot-matrix-io: 未支持的主控适配 ' + this.context.variant);
-        }
-    }
-
     getInfo () {
-        this.checkVariant();
         const icon = this.context.blockIcon;
         return {
             id: 'display',
@@ -183,7 +175,6 @@ class DotMatrixIoBlocks {
 
     // 按实际使用的 IO 端口实例化 DEV_LEDMatrix_IO，E/F 端口互不覆盖。
     getPython () {
-        this.checkVariant();
         const imports = ['import Hiwonder_DEV'];
         const variables = ['ledMatrix_{PORT} = Hiwonder_DEV.DEV_LEDMatrix_IO(Hiwonder_DEV.Port({PORT}))'];
         return {

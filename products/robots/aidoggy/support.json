@@ -28,11 +28,5 @@
         "value": 6
       }
     ]
-  },
-  "driver": {
-    "IIC": "hiwonder-dev-port-aidoggy",
-    "IO": "hiwonder-dev-io-aidoggy",
-    "power": "hiwonder-actuator",
-    "communication": "ps3"
   }
 }

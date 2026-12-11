@@ -5,16 +5,8 @@ class Line4Blocks {
         this.context = context;
     }
 
-    // 库配置选择真实驱动；不接受只改端口而不匹配 SDK 的未知适配。
-    checkAdapter () {
-        if (!['hiwonder-dev-port', 'hiwonder-iic'].includes(this.context.variant)) {
-            throw new Error('input/line-4: 未知适配 ' + this.context.variant);
-        }
-    }
-
     getInfo () {
-        this.checkAdapter();
-        const board = this.context.variant === 'hiwonder-iic';
+        const board = this.context.board === 'aiblocksboard';
         const {opcode: initOpcode} = board ? {opcode: 'aiblocks_linefollower_init'} : {opcode: 'aimech_linefollower_init'};
         const portMenu = board ? 'aiblocks_iicport' : 'aimech_iicport';
         return {
@@ -177,8 +169,7 @@ class Line4Blocks {
 
     // 仅初始化积木收集独立设备对象；亮灭由选择器区分 == 0 与 > 0。
     getPython () {
-        this.checkAdapter();
-        const board = this.context.variant === 'hiwonder-iic';
+        const board = this.context.board === 'aiblocksboard';
         return {
             [board ? 'aiblocks_linefollower_init' : 'aimech_linefollower_init']: {
                 template: "",

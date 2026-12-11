@@ -29,7 +29,7 @@ class MyIicSensorBlocks {
     }
 
     getPython () {
-        if (this.context.driver === 'hiwonder-iic') {
+        if (this.context.board === 'aiblocksboard') {
             return {
                 read_value: {
                     imports: ['import Hiwonder_IIC'],

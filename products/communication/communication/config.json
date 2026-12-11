@@ -16,10 +16,5 @@
     "aimechax",
     "aiquadruped",
     "aiquadrupedpro"
-  ],
-  "overrides": {
-    "aiblocksboard": {
-      "driver": "ps3"
-    }
-  }
+  ]
 }

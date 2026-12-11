@@ -16,28 +16,5 @@
     "aimechax",
     "aiquadruped",
     "aiquadrupedpro"
-  ],
-  "overrides": {
-    "aiblocksboard": {
-      "driver": "mcp-iic"
-    },
-    "aihexa": {
-      "driver": "wonderlab"
-    },
-    "aimecanum": {
-      "driver": "wonderlab"
-    },
-    "aimech": {
-      "driver": "wonderlab"
-    },
-    "aimechax": {
-      "driver": "wonderlab"
-    },
-    "aiquadruped": {
-      "driver": "wonderlab"
-    },
-    "aiquadrupedpro": {
-      "driver": "wonderlab"
-    }
-  }
+  ]
 }

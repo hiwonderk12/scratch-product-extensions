@@ -10,10 +10,5 @@
   "namespace": "actuator",
   "support": [
     "aimechax"
-  ],
-  "overrides": {
-    "aimechax": {
-      "driver": "aimechax"
-    }
-  }
+  ]
 }

@@ -7,7 +7,7 @@
 ```text
 my-sensor/
 ├── config.json          # 必填：包元数据（外设包在此声明 support 主控列表与可选 overrides）
-├── support.json         # 仅主控包（robots/*、controllers/*）必填：自身端口表与默认驱动基线
+├── support.json         # 仅主控包（robots/*、controllers/*）必填：自身端口表
 ├── assets/              # 可选：固定文件名自动识别
 │   ├── logo.png         # 扩展中心卡片图标（自动加载为 context.logo）
 │   └── block.svg        # 积木图标（自动加载为 context.blockIcon，按需显式引用）
@@ -29,7 +29,7 @@ my-sensor/
 | `version` | **必填** | `string` | 语义化版本号（如 `"1.0.0"`） |
 | `portType` | 按规则可选 | `"IIC" \| "IO" \| "none"` | 传感器（`input`、`output` 及无分类前缀的自定义包）**省略默认 `"IIC"`**；IO 传感器显式写 `"IO"`；无端口写 `"none"`；`power`、`communication` 与主控包省略（默认无端口，IIC 动力模块如 `power/iic-pwm` 显式写 `"IIC"`） |
 | `support` | 按规则可选（官方外设必填，小白包可省略） | `string[]` | 声明该外设模块支持的主控短 id 数组（如 `["aiblocksboard", "aidoggy", "aimech"]`）。新增模块无需修改任何主控包；自定义小白包**省略 `support` 时默认允许在所有主控下加载**；空数组 `[]` 表示暂不挂载到任何主控 |
-| `overrides` | 进阶可选（仅外设包） | `Record<string, Override>` | 按主控短 id 对偏离默认行为的少数特例做局部覆写，支持 `driver`、`portType`、`defaultPort`、`ports`、`namespace`（例如 `minihexa` 上 `infrared-sensor` 覆写 `{"portType": "IO"}`、`aidoggy` 上 `dot-matrix` 覆写 `{"defaultPort": 3}`） |
+| `overrides` | 进阶可选（仅外设包） | `Record<string, Override>` | 按主控短 id 对偏离默认行为的少数特例做局部覆写，支持 `portType`、`defaultPort`、`ports`、`namespace`（例如 `minihexa` 上 `infrared-sensor` 覆写 `{"portType": "IO"}`、`aidoggy` 上 `dot-matrix` 覆写 `{"defaultPort": 3}`） |
 | `namespace` | 进阶可选 | `string` | Scratch 积木扩展 ID（如官方共享分类 `"sensor"` / `"display"` / `"actuator"` / `"communication"`）；省略时默认取短 id 去除 `-`（如 `"my-sensor"` → `"mysensor"`） |
 | `category` | 进阶可选 | `string` | 当 `id` 已包含 `"<category>/"` 前缀时自动推导、无需重复填写 |
 | `description` | 进阶可选 | `string \| LocalizedMap` | 扩展卡片简介 |
@@ -40,7 +40,7 @@ my-sensor/
 
 ## 3. 主控 `support.json`（仅 `robots/*` 与 `controllers/*`）
 
-每个主控包完全自包含，只维护自身硬件属性（端口表与默认驱动基线），**不再维护下游传感器清单**，后续新增任意外设模块均无需修改主控包：
+每个主控包完全自包含，只维护自身硬件属性（端口表），**不再维护下游传感器清单**，后续新增任意外设模块均无需修改主控包：
 
 ```json
 {
@@ -53,18 +53,11 @@ my-sensor/
       { "text": "E", "value": 5 },
       { "text": "F", "value": 6 }
     ]
-  },
-  "driver": {
-    "IIC": "hiwonder-dev-port-aidoggy",
-    "IO": "hiwonder-dev-io-aidoggy",
-    "power": "hiwonder-actuator",
-    "communication": "ps3"
   }
 }
 ```
 
 - `port`：声明本主控拥有的 `IIC` / `IO` 端口数组（每项 `{ text, value }`，`value` 支持数字或字符串，宿主自动统一为字符串）。无某类端口时省略该键（如 AI 机甲无 `IO`、`miniHexa` 无多路 `IIC`）。
-- `driver`：按接口或分类指定默认驱动标识（解析顺序：模块 `config.overrides[board].driver` → 主控 `driver[portType]` → `driver[category]` → `driver.default` → `'default'`）。
 - **模块反向声明示例**（外设 `config.json`）：
   ```json
   {
@@ -91,8 +84,7 @@ my-sensor/
 | `context.logo` | `string \| undefined` | `assets/logo.png` 的 Data URI |
 | `context.blockIcon` | `string \| undefined` | `assets/block.svg` 的 Data URI（**不会自动注入积木**，需要图标的积木显式写 `blockIconURI: this.context.blockIcon`） |
 | `context.asset(relPath)` | `string \| undefined` | 读取 `assets/` 下任意额外图片（如菜单图标）的 Data URI |
-| `context.board` | `string \| null` | 当前主控短 id（如 `'aidoggy'`、`'minihexa'`、`'aiblocksboard'`） |
-| `context.driver`（别名 `variant`） | `string` | 当前主控解析出的驱动标识 |
+| `context.board` | `string \| null` | 当前主控短 id（如 `'aidoggy'`、`'minihexa'`、`'aiblocksboard'`），无主控时为 `null` |
 | `context.portType` | `'IIC' \| 'IO' \| null` | 当前模块生效接口类型 |
 | `context.ports(type?)` | `Array<{text, value}>` | 当前主控对应端口列表（无端口返回 `[]`） |
 | `context.hasPorts` | `boolean` | 等价于 `context.ports().length > 0` |

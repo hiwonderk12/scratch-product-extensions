@@ -5,9 +5,7 @@ class P4C5Offline {
         this.context = context;
     }
 
-    // 仅接受已登记的 AiDoggy 适配，其他主控不能借共享名字生成不同固件接口。
     getInfo () {
-        if (this.context.variant !== 'hiwonder-aidoggy') throw new Error('input/p4c5-offline: 不支持此适配');
         const boxParams = [
             {text: this.context.t("menu.p4c5offline_color_result.1"), value: "x"},
             {text: this.context.t("menu.p4c5offline_color_result.2"), value: "y"},

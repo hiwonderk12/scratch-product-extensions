@@ -10,9 +10,5 @@
         "value": 18
       }
     ]
-  },
-  "driver": {
-    "IIC": "hiwonder-dev-onboard",
-    "IO": "hiwonder-dev-raw-io"
   }
 }
