@@ -290,5 +290,13 @@
     "block.p4c5_offline_get_center_ocr_text": "인식 결과의 텍스트 매개변수 가져오기",
     "block.p4c5_offline_get_center_ocr_result": "인식 결과의 [POINT] 매개변수 값을 가져옵니다.",
     "menu.p4c5offline_confidence": "신뢰",
-    "menu.p4c5offline_work_mode.11": "OCR 문자 인식"
+    "menu.p4c5offline_work_mode.11": "OCR 문자 인식",
+    "menu.p4c5offline_work_mode.12": "사용자 정의 모델",
+    "group.custom_model": "사용자 정의 모델",
+    "block.p4c5_offline_set_custom_model": "사용자 정의 모델 인덱스를 [INDEX]로 설정",
+    "block.p4c5_offline_get_extra_result": "추가 정보의 [INDEX]번째 요소 가져오기",
+    "block.p4c5_offline_near_center_result": "화면 중심에 가까운 대상 가져오기",
+    "block.p4c5_offline_near_center_extra_result": "중앙에 가까운 대상의 [INDEX]번째 추가 정보 가져오기",
+    "block.p4c5_offline_find_result": "결과 [KEY]의 [VALUE] 필드 값이 존재하는가?",
+    "block.p4c5_offline_get_key_result": "결과 [KEY]의 [VALUE] 필드 값 가져오기"
 }

@@ -290,5 +290,13 @@
     "block.p4c5_offline_get_center_ocr_text": "Get the text parameters of the recognition result",
     "block.p4c5_offline_get_center_ocr_result": "Get the [POINT] parameter value of the recognition result",
     "menu.p4c5offline_confidence": "Confidence",
-    "menu.p4c5offline_work_mode.11": "OCR text recognition"
+    "menu.p4c5offline_work_mode.11": "OCR text recognition",
+    "menu.p4c5offline_work_mode.12": "Custom model",
+    "group.custom_model": "Custom model",
+    "block.p4c5_offline_set_custom_model": "Set custom model index to [INDEX]",
+    "block.p4c5_offline_get_extra_result": "Get element [INDEX] of extra info",
+    "block.p4c5_offline_near_center_result": "Get the object near the center of the view",
+    "block.p4c5_offline_near_center_extra_result": "Get extra info [INDEX] of the object near the center",
+    "block.p4c5_offline_find_result": "Does field [VALUE] of result [KEY] exist?",
+    "block.p4c5_offline_get_key_result": "Get field [VALUE] of result [KEY]"
 }
