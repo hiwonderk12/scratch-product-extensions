@@ -7,6 +7,7 @@
     "ko": "광센서 (IIC)"
   },
   "version": "0.0.0",
+  "portType": "IIC",
   "namespace": "sensor",
   "support": [
     "aiblocksboard",

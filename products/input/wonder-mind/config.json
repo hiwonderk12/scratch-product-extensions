@@ -7,6 +7,7 @@
     "ko": "WonderMind AI 대형 모델 모듈"
   },
   "version": "0.0.0",
+  "portType": "IIC",
   "namespace": "sensor",
   "support": [
     "aiblocksboard",

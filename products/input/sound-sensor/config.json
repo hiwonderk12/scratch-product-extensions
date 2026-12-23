@@ -7,6 +7,7 @@
     "ko": "음향 센서"
   },
   "version": "0.0.0",
+  "portType": "IIC",
   "namespace": "sensor",
   "support": [
     "aiblocksboard",
