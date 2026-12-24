@@ -290,13 +290,5 @@
     "block.p4c5_offline_get_center_ocr_text": "取得識別結果的文字參數",
     "block.p4c5_offline_get_center_ocr_result": "取得辨識結果的 [POINT] 參數值",
     "menu.p4c5offline_confidence": "置信度",
-    "menu.p4c5offline_work_mode.11": "OCR 文字辨識",
-    "menu.p4c5offline_work_mode.12": "自訂模型",
-    "group.custom_model": "自訂模型",
-    "block.p4c5_offline_set_custom_model": "設定自訂模型索引為 [INDEX]",
-    "block.p4c5_offline_get_extra_result": "取得附加資訊的第 [INDEX] 個元素",
-    "block.p4c5_offline_near_center_result": "取得靠近畫面中心的目標",
-    "block.p4c5_offline_near_center_extra_result": "取得靠近中心目標的第 [INDEX] 個附加資訊",
-    "block.p4c5_offline_find_result": "識別到結果 [KEY] 的 [VALUE] 欄位值存在?",
-    "block.p4c5_offline_get_key_result": "取得結果 [KEY] 的 [VALUE] 欄位值"
+    "menu.p4c5offline_work_mode.11": "OCR 文字辨識"
 }

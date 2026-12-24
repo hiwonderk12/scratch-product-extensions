@@ -428,10 +428,6 @@ class P4C5Offline {
                         {
                             "text": this.context.t("menu.p4c5offline_work_mode.11"),
                             "value": "MODE_OCR"
-                        },
-                        {
-                            "text": this.context.t("menu.p4c5offline_work_mode.12"),
-                            "value": "28"
                         }
                     ]
                 },
@@ -1792,92 +1788,6 @@ class P4C5Offline {
                             "literal": true
                         }
                     }
-                },
-                {
-                    subCategory: this.context.name + ' · ' + this.context.t("group.custom_model"),
-                    toolboxCategoryId: 'sensor__p4c5-offline__custom-model',
-                    toolboxParentId: 'sensor__p4c5-offline',
-                    toolboxSubcategoryLabel: this.context.t("group.custom_model")
-                },
-                {
-                    opcode: "p4c5_offline_set_custom_model",
-                    "blockType": "command",
-                    "text": this.context.t("block.p4c5_offline_set_custom_model"),
-                    "arguments": {
-                        INDEX: {
-                            "type": "number",
-                            "defaultValue": 0
-                        }
-                    }
-                },
-                {blockType: 'separator'},
-                {
-                    opcode: "p4c5_offline_get_extra_result",
-                    "blockType": "reporter",
-                    "text": this.context.t("block.p4c5_offline_get_extra_result"),
-                    "isEdgeActivated": false,
-                    "disableMonitor": true,
-                    "arguments": {
-                        INDEX: {
-                            "type": "number",
-                            "defaultValue": 1
-                        }
-                    }
-                },
-                {
-                    opcode: "p4c5_offline_near_center_result",
-                    "blockType": "reporter",
-                    "text": this.context.t("block.p4c5_offline_near_center_result"),
-                    "isEdgeActivated": false,
-                    "disableMonitor": true,
-                    "arguments": {}
-                },
-                {
-                    opcode: "p4c5_offline_near_center_extra_result",
-                    "blockType": "reporter",
-                    "text": this.context.t("block.p4c5_offline_near_center_extra_result"),
-                    "isEdgeActivated": false,
-                    "disableMonitor": true,
-                    "arguments": {
-                        INDEX: {
-                            "type": "number",
-                            "defaultValue": 1
-                        }
-                    }
-                },
-                {
-                    opcode: "p4c5_offline_find_result",
-                    "blockType": "Boolean",
-                    "text": this.context.t("block.p4c5_offline_find_result"),
-                    "isEdgeActivated": false,
-                    "disableMonitor": true,
-                    "arguments": {
-                        KEY: {
-                            "type": "string",
-                            "defaultValue": " "
-                        },
-                        VALUE: {
-                            "type": "string",
-                            "defaultValue": " "
-                        }
-                    }
-                },
-                {
-                    opcode: "p4c5_offline_get_key_result",
-                    "blockType": "reporter",
-                    "text": this.context.t("block.p4c5_offline_get_key_result"),
-                    "isEdgeActivated": false,
-                    "disableMonitor": true,
-                    "arguments": {
-                        KEY: {
-                            "type": "string",
-                            "defaultValue": " "
-                        },
-                        VALUE: {
-                            "type": "string",
-                            "defaultValue": " "
-                        }
-                    }
                 }
             ]
         };
@@ -1896,13 +1806,7 @@ class P4C5Offline {
                 ]
             },
             "p4c5_offline_set_mode": {
-                "template": "P4C5offline.set_mode(P4C5offline.{MODE})",
-                "templateSelector": {
-                    "argument": "MODE",
-                    "cases": {
-                        "28": "P4C5offline.set_mode(28)"
-                    }
-                }
+                "template": "P4C5offline.set_mode(P4C5offline.{MODE})"
             },
             "p4c5_offline_speech_update": {
                 "template": "P4C5offline.update(\"speech\")"
@@ -2124,24 +2028,6 @@ class P4C5Offline {
             },
             "p4c5_offline_get_center_qrcode_result": {
                 "template": "P4C5offline.getResultNearCenter(\"qrcode\",\"{PARAM}\")"
-            },
-            "p4c5_offline_set_custom_model": {
-                "template": "P4C5offline.set_custom_model({INDEX})"
-            },
-            "p4c5_offline_get_extra_result": {
-                "template": "P4C5offline.result_get(0,\"extra\",{INDEX}-1)"
-            },
-            "p4c5_offline_near_center_result": {
-                "template": "P4C5offline.near_center_result()"
-            },
-            "p4c5_offline_near_center_extra_result": {
-                "template": "P4C5offline.near_center_result(\"extra\",{INDEX}-1)"
-            },
-            "p4c5_offline_find_result": {
-                "template": "P4C5offline.find_result({KEY},{VALUE})"
-            },
-            "p4c5_offline_get_key_result": {
-                "template": "P4C5offline.get_key_result({KEY},{VALUE})"
             }
         };
     }
