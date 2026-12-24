@@ -831,6 +831,10 @@ class K230VisionBlocks {
                     {
                         text: this.context.t("menu.k230_mode.27"),
                         value: "27"
+                    },
+                    {
+                        text: this.context.t("menu.k230_mode.28"),
+                        value: "28"
                     }
                 ]
             },
@@ -3627,6 +3631,95 @@ class K230VisionBlocks {
                             literal: true
                         }
                     }
+                },
+                {
+                    subCategory: this.context.name + ' · ' + this.context.t('group.custom-model'),
+                    toolboxCategoryId: 'sensor__k230-vision__custom-model',
+                    toolboxParentId: 'sensor__k230-vision',
+                    toolboxSubcategoryLabel: this.context.t('group.custom-model')
+                },
+                {
+                    opcode: "k230_custom_model_set_index",
+                    blockType: "command",
+                    text: this.context.t("block.k230_custom_model_set_index"),
+                    blockIconURI: this.context.blockIcon,
+                    arguments: {
+                        INDEX: {
+                            type: "number",
+                            defaultValue: 0
+                        }
+                    }
+                },
+                {blockType: 'separator'},
+                {
+                    opcode: "k230_custom_model_get_extra",
+                    blockType: "reporter",
+                    disableMonitor: true,
+                    text: this.context.t("block.k230_custom_model_get_extra"),
+                    blockIconURI: this.context.blockIcon,
+                    arguments: {
+                        INDEX: {
+                            type: "number",
+                            defaultValue: 1
+                        }
+                    }
+                },
+                {
+                    opcode: "k230_custom_model_near_center",
+                    blockType: "reporter",
+                    disableMonitor: true,
+                    text: this.context.t("block.k230_custom_model_near_center"),
+                    blockIconURI: this.context.blockIcon,
+                    arguments: {
+
+                    }
+                },
+                {
+                    opcode: "k230_custom_model_near_center_get_extra",
+                    blockType: "reporter",
+                    disableMonitor: true,
+                    text: this.context.t("block.k230_custom_model_near_center_get_extra"),
+                    blockIconURI: this.context.blockIcon,
+                    arguments: {
+                        INDEX: {
+                            type: "number",
+                            defaultValue: 1
+                        }
+                    }
+                },
+                {
+                    opcode: "k230_custom_model_find_result",
+                    blockType: "Boolean",
+                    disableMonitor: true,
+                    text: this.context.t("block.k230_custom_model_find_result"),
+                    blockIconURI: this.context.blockIcon,
+                    arguments: {
+                        KEY: {
+                            type: "string",
+                            defaultValue: " "
+                        },
+                        VALUE: {
+                            type: "string",
+                            defaultValue: " "
+                        }
+                    }
+                },
+                {
+                    opcode: "k230_custom_model_get_key_result",
+                    blockType: "reporter",
+                    disableMonitor: true,
+                    text: this.context.t("block.k230_custom_model_get_key_result"),
+                    blockIconURI: this.context.blockIcon,
+                    arguments: {
+                        KEY: {
+                            type: "string",
+                            defaultValue: " "
+                        },
+                        VALUE: {
+                            type: "string",
+                            defaultValue: " "
+                        }
+                    }
                 }
         ];
         const usedMenus = new Set(blocks.flatMap(block => 'opcode' in block ?
@@ -4404,6 +4497,24 @@ class K230VisionBlocks {
             },
             k230_result_barcode_get_pos_arg: {
                 template: "k230.near_center_result('{POS}')"
+            },
+            k230_custom_model_set_index: {
+                template: "k230.set_custom_model({INDEX})"
+            },
+            k230_custom_model_get_extra: {
+                template: "k230.result_get(0,'extra',{INDEX}-1)"
+            },
+            k230_custom_model_near_center: {
+                template: "k230.near_center_result()"
+            },
+            k230_custom_model_near_center_get_extra: {
+                template: "k230.near_center_result('extra',{INDEX}-1)"
+            },
+            k230_custom_model_find_result: {
+                template: "k230.find_result({KEY},{VALUE})"
+            },
+            k230_custom_model_get_key_result: {
+                template: "k230.get_key_result({KEY},{VALUE})"
             }
         };
         return Object.fromEntries(this.getInfo().blocks.flatMap(block => 'opcode' in block ?
